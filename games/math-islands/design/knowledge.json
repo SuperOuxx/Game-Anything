@@ -1,0 +1,895 @@
+{
+  "version": 2,
+  "goal": "用上一次建立的关系与真实资源完成下一次任务，并在条件改变后检验旧结论。",
+  "player": "小学四至六年级核心知识精选；可从开放的发现入口探索，后续依赖实际实验验证。",
+  "exampleNote": "数值示例来自默认部署路线；实际任务由上游首次成功记录动态生成。依赖仅描述本游戏路径，不等同于完整课程标准或学习掌握结论。",
+  "strands": [
+    {
+      "id": "whole",
+      "name": "关系与整体",
+      "idea": "先认清整体，再比较部分，最后在新情境里作决定。",
+      "stations": [
+        10,
+        12,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "space",
+      "name": "空间与度量",
+      "idea": "从面积分成体积与圆两路，最后汇合到圆柱与圆锥。",
+      "stations": [
+        8,
+        11,
+        13,
+        17
+      ],
+      "layers": [
+        [
+          8
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          17
+        ]
+      ]
+    },
+    {
+      "id": "planning",
+      "name": "守恒与规划",
+      "idea": "记录数量的来去，同时检查总量、单位与限制。",
+      "stations": [
+        0,
+        3,
+        6,
+        7,
+        16
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "K1",
+      "statement": "两种箱子的质量要分别计算再相加，同时满足总质量与箱数限制。不同搭配也可能到达同一总量。",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "exact",
+      "boundaryNote": "原创情境，约束由关卡明确给出，教材提供数学规则。",
+      "misconception": "只比较箱数忽略质量",
+      "misconceptionSource": "hypothesised",
+      "source": "用户提供的人教版义务教育教科书·数学四年级上册，三位数乘两位数；除数是两位数的除法，正文第47–55、71–93页；本地原件 D:/教育/教材/数学。",
+      "dependsOn": [],
+      "mechanic": "港口需要一船恰好180千克的物资。选用24千克和36千克两种箱子，一共最多装6箱。怎样装船？",
+      "verification": "tests/engine.test.mjs 全数值轮次独立交叉检查；tests/journey.test.mjs 依赖、真实输入、变式与存档；tests/browser.mjs真实点击28轮",
+      "transfer": [
+        "如果每只箱子都更轻，是否一定能少运几箱？"
+      ],
+      "asOf": "2026-12-15",
+      "resourceDependsOn": [],
+      "gateRequires": [],
+      "relatedTo": [],
+      "connection": "先用实物搭配表示总量；这张物资单会变成花园的采购条件。",
+      "transferTo": [
+        "K4"
+      ],
+      "experiments": [
+        {
+          "stage": 0,
+          "name": "修复与迁移",
+          "exampleGoal": "港口需要一船恰好180千克的物资。选用24千克和36千克两种箱子，一共最多装6箱。怎样装船？",
+          "exampleInputs": []
+        }
+      ]
+    },
+    {
+      "id": "K2",
+      "statement": "角的大小取决于两条边张开的程度。起始边、转动方向和角度共同决定光束的方向，135°是一个钝角。",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "exact",
+      "boundaryNote": "原创情境，约束由关卡明确给出，教材提供数学规则。",
+      "misconception": "角不需要起始边与方向",
+      "misconceptionSource": "hypothesised",
+      "source": "用户提供的人教版义务教育教科书·数学四年级上册，角的度量，正文第38–46页；本地原件 D:/教育/教材/数学。",
+      "dependsOn": [],
+      "mechanic": "灯塔原本朝东。入口浮标在正北方向再向西偏45°的位置。调整从东边起的逆时针转角，让光束照亮入口。",
+      "verification": "tests/engine.test.mjs 全数值轮次独立交叉检查；tests/journey.test.mjs 依赖、真实输入、变式与存档；tests/browser.mjs真实点击28轮",
+      "transfer": [
+        "如果从北边开始量同样的角，光束还会朝这里吗？"
+      ],
+      "asOf": "2026-12-15",
+      "resourceDependsOn": [],
+      "gateRequires": [],
+      "relatedTo": [],
+      "connection": "先辨认角的起始边与方向，再到海平面两边研究位置与位移。",
+      "transferTo": [
+        "K16"
+      ],
+      "experiments": [
+        {
+          "stage": 0,
+          "name": "修复与迁移",
+          "exampleGoal": "灯塔原本朝东。入口浮标在正北方向再向西偏45°的位置。调整从东边起的逆时针转角，让光束照亮入口。",
+          "exampleInputs": []
+        }
+      ]
+    },
+    {
+      "id": "K3",
+      "statement": "浸泡与锯木可以同时进行，但装配必须等待二者。总耗时不是把所有时间相加，而是看依赖关系与资源是否冲突。",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "exact",
+      "boundaryNote": "原创情境，约束由关卡明确给出，教材提供数学规则。",
+      "misconception": "所有耗时必须直接相加",
+      "misconceptionSource": "hypothesised",
+      "source": "用户提供的人教版义务教育教科书·数学四年级上册，数学广角—优化，正文第104–105页；本地原件 D:/教育/教材/数学。",
+      "dependsOn": [],
+      "mechanic": "修码头：浸泡木料6分钟（自动进行）、锯木4分钟、装配3分钟。装配要等前两项完成；锯木和装配共用一位工人。安排开始时间，让码头在9分钟内修好。",
+      "verification": "tests/engine.test.mjs 全数值轮次独立交叉检查；tests/journey.test.mjs 依赖、真实输入、变式与存档；tests/browser.mjs真实点击28轮",
+      "transfer": [
+        "如果锯木需要8分钟，原来的安排还合适吗？"
+      ],
+      "asOf": "2026-12-15",
+      "resourceDependsOn": [],
+      "gateRequires": [],
+      "relatedTo": [],
+      "connection": "这是独立的规划支线：留意等待时间、工序先后和工人的安排。",
+      "transferTo": [],
+      "experiments": [
+        {
+          "stage": 0,
+          "name": "修复与迁移",
+          "exampleGoal": "修码头：浸泡木料6分钟（自动进行）、锯木4分钟、装配3分钟。装配要等前两项完成；锯木和装配共用一位工人。安排开始时间，让码头在9分钟内修好。",
+          "exampleInputs": []
+        }
+      ]
+    },
+    {
+      "id": "K4",
+      "statement": "1.50元与0.80元可以分别按150分和80分累计，再换回元。先分组计算、再相加，结果与逐件购买一致。",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "exact",
+      "boundaryNote": "原创情境，约束由关卡明确给出，教材提供数学规则。",
+      "misconception": "忽略小数位值与总费用",
+      "misconceptionSource": "hypothesised",
+      "source": "用户提供的人教版义务教育教科书·数学四年级下册，小数的意义和性质；小数的加法和减法，正文第32–56、69–78页；本地原件 D:/教育/教材/数学。",
+      "dependsOn": [
+        "K1"
+      ],
+      "mechanic": "花园共有9个空位，每处放1株树苗或1块石头，树苗至少4株。树苗1.50元/株、石头0.80元/块。用10元填满，不多买、不超支。",
+      "verification": "tests/engine.test.mjs 全数值轮次独立交叉检查；tests/journey.test.mjs 依赖、真实输入、变式与存档；tests/browser.mjs真实点击28轮",
+      "transfer": [
+        "如果有一张减1元的券，买东西的先后会影响费用吗？"
+      ],
+      "asOf": "2026-12-15",
+      "resourceDependsOn": [],
+      "gateRequires": [
+        "K1"
+      ],
+      "relatedTo": [],
+      "connection": "沿用装船时的“分别累计、检查总量”，把质量换成小数金额。",
+      "transferTo": [
+        "K7",
+        "K17"
+      ],
+      "experiments": [
+        {
+          "stage": 0,
+          "name": "修复与迁移",
+          "exampleGoal": "花园共有9个空位，每处放1株树苗或1块石头，树苗至少4株。树苗1.50元/株、石头0.80元/块。用10元填满，不多买、不超支。",
+          "exampleInputs": [
+            {
+              "from": 0,
+              "text": "你运来 6 箱物资；每箱腾出1个位置，花园另有3个空位。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K5",
+      "statement": "三角形任意两边之和必须大于第三边。两边之和等于第三边时，只能摊成直线，并没有形成三角形。",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "exact",
+      "boundaryNote": "原创情境，约束由关卡明确给出，教材提供数学规则。",
+      "misconception": "两边之和等于第三边也能成三角形",
+      "misconceptionSource": "hypothesised",
+      "source": "用户提供的人教版义务教育教科书·数学四年级下册，三角形，正文第60–62页；本地原件 D:/教育/教材/数学。",
+      "dependsOn": [],
+      "mechanic": "用三根木杆做三角形桥架，底边跨度至少5米，三根木杆总长恰好12米。调整三边，让桥架真正闭合，而不是摊成一条线。",
+      "verification": "tests/engine.test.mjs 全数值轮次独立交叉检查；tests/journey.test.mjs 依赖、真实输入、变式与存档；tests/browser.mjs真实点击28轮",
+      "transfer": [
+        "如果总长度不变，最长的一根最多能接近多长？"
+      ],
+      "asOf": "2026-12-15",
+      "resourceDependsOn": [],
+      "gateRequires": [],
+      "relatedTo": [],
+      "connection": "总长度合适，结构就一定可行吗？试着把长度限制与能否围合一起检查。",
+      "transferTo": [],
+      "experiments": [
+        {
+          "stage": 0,
+          "name": "修复与迁移",
+          "exampleGoal": "用三根木杆做三角形桥架，底边跨度至少5米，三根木杆总长恰好12米。调整三边，让桥架真正闭合，而不是摊成一条线。",
+          "exampleInputs": []
+        }
+      ]
+    },
+    {
+      "id": "K6",
+      "statement": "轴对称图形的对应点在同一条垂线上，且到对称轴距离相等。镜像不是把左侧图案原样平移到右侧。",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "exact",
+      "boundaryNote": "原创情境，约束由关卡明确给出，教材提供数学规则。",
+      "misconception": "镜像等同于平移",
+      "misconceptionSource": "hypothesised",
+      "source": "用户提供的人教版义务教育教科书·数学四年级下册，图形的运动（二）—轴对称，正文第79–80页；本地原件 D:/教育/教材/数学。",
+      "dependsOn": [],
+      "mechanic": "左半边是旧花园留下的图案。点击右边地砖，补出沿虚线对折后能完全重合的另一半。再次点击可以擦除。",
+      "verification": "tests/engine.test.mjs 全数值轮次独立交叉检查；tests/journey.test.mjs 依赖、真实输入、变式与存档；tests/browser.mjs真实点击28轮",
+      "transfer": [
+        "如果把对称轴移到另一列，伙伴的位置会怎样变化？"
+      ],
+      "asOf": "2026-12-15",
+      "resourceDependsOn": [],
+      "gateRequires": [],
+      "relatedTo": [
+        "K9"
+      ],
+      "connection": "先观察对应点；以后在田地切拼中，也可以问问图形变了什么、保留了什么。",
+      "transferTo": [],
+      "experiments": [
+        {
+          "stage": 0,
+          "name": "修复与迁移",
+          "exampleGoal": "左半边是旧花园留下的图案。点击右边地砖，补出沿虚线对折后能完全重合的另一半。再次点击可以擦除。",
+          "exampleInputs": []
+        }
+      ]
+    },
+    {
+      "id": "K7",
+      "statement": "卷数×每卷长度与段数×每段长度描述同一份材料。换单位不改变总长度；需求改变时，要重新检查整卷购买能否无余料。",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "exact",
+      "boundaryNote": "原创情境，约束由关卡明确给出，教材提供数学规则。",
+      "misconception": "小数乘除不满足材料守恒",
+      "misconceptionSource": "hypothesised",
+      "source": "用户提供的人教版义务教育教科书·数学五年级上册，小数乘法；小数除法，正文第2–18、24–43页；本地原件 D:/教育/教材/数学。",
+      "dependsOn": [
+        "K4"
+      ],
+      "mechanic": "先为试验区布置9面风旗：需要9段绳，每段0.8米。只卖2.4米整卷。购买、裁切，让每面旗有绳，且没有余绳。",
+      "verification": "tests/engine.test.mjs 全数值轮次独立交叉检查；tests/journey.test.mjs 依赖、真实输入、变式与存档；tests/browser.mjs真实点击28轮",
+      "transfer": [
+        "如果每段改成0.9米，只买整卷还可能完全没有余绳吗？"
+      ],
+      "asOf": "2026-12-15",
+      "resourceDependsOn": [],
+      "gateRequires": [
+        "K4"
+      ],
+      "relatedTo": [],
+      "connection": "把采购的分组累计迁移到绳长：同一材料换一种单位和分组方式。",
+      "transferTo": [
+        "K8"
+      ],
+      "experiments": [
+        {
+          "stage": 0,
+          "name": "发现关系",
+          "exampleGoal": "先为试验区布置9面风旗：需要9段绳，每段0.8米。只卖2.4米整卷。购买、裁切，让每面旗有绳，且没有余绳。",
+          "exampleInputs": [
+            {
+              "from": 3,
+              "text": "花园实际种下 4 株树苗，正式布置时每株要挂3面风旗。"
+            }
+          ]
+        },
+        {
+          "stage": 1,
+          "name": "变式验证",
+          "exampleGoal": "现在按花园实际树苗数正式布置：需要12段绳，每段0.8米。只卖2.4米整卷。购买、裁切，让每面旗有绳，且没有余绳。",
+          "exampleInputs": [
+            {
+              "from": 3,
+              "text": "花园实际种下 4 株树苗，正式布置时每株要挂3面风旗。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K8",
+      "statement": "总量相等不代表每一部分都相等。用“盒数×每盒质量＋配重＝右盘质量”表示关系；盒数或配重改变时，必须重建等式。",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "exact",
+      "boundaryNote": "原创情境，约束由关卡明确给出，教材提供数学规则。",
+      "misconception": "把单只箱子与整盘质量混淆",
+      "misconceptionSource": "hypothesised",
+      "source": "用户提供的人教版义务教育教科书·数学五年级上册，简易方程，正文第52–83页；本地原件 D:/教育/教材/数学。",
+      "dependsOn": [
+        "K7"
+      ],
+      "mechanic": "先校准样品天平：左盘3只相同器材盒和2kg配重，右盘17kg。调整每只盒的质量，让天平平衡。",
+      "verification": "tests/engine.test.mjs 全数值轮次独立交叉检查；tests/journey.test.mjs 依赖、真实输入、变式与存档；tests/browser.mjs真实点击28轮",
+      "transfer": [
+        "如果两边同时多放一只相同货箱，原来的平衡会被打破吗？"
+      ],
+      "asOf": "2026-12-15",
+      "resourceDependsOn": [],
+      "gateRequires": [
+        "K7"
+      ],
+      "relatedTo": [],
+      "connection": "绳卷与绳段的等量关系，迁移为相同器材盒与配重的等量关系。",
+      "transferTo": [
+        "K17"
+      ],
+      "experiments": [
+        {
+          "stage": 0,
+          "name": "发现关系",
+          "exampleGoal": "先校准样品天平：左盘3只相同器材盒和2kg配重，右盘17kg。调整每只盒的质量，让天平平衡。",
+          "exampleInputs": [
+            {
+              "from": 6,
+              "text": "绳卷与绳段表示同一总长度；这次用相同思想表示天平两侧的总质量。"
+            }
+          ]
+        },
+        {
+          "stage": 1,
+          "name": "变式验证",
+          "exampleGoal": "器材单换了一种装箱方式：左盘2只相同器材盒和3kg配重，右盘11kg。调整每只盒的质量，让天平平衡。",
+          "exampleInputs": [
+            {
+              "from": 6,
+              "text": "绳卷与绳段表示同一总长度；这次用相同思想表示天平两侧的总质量。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K9",
+      "statement": "沿高切下三角形并平移，可以把平行四边形转化成长方形，面积是底×高。这里的高是垂直距离，不是倾斜的边长。",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "exact",
+      "boundaryNote": "原创情境，约束由关卡明确给出，教材提供数学规则。",
+      "misconception": "把斜边当成垂直高度",
+      "misconceptionSource": "hypothesised",
+      "source": "用户提供的人教版义务教育教科书·数学五年级上册，多边形的面积—平行四边形，正文第84–86页；本地原件 D:/教育/教材/数学。",
+      "dependsOn": [],
+      "mechanic": "修复底6米、面积24平方米的平行四边形田地。上边缘向右错开1至3米避开树根，调整垂直高度与错位。",
+      "verification": "tests/engine.test.mjs 全数值轮次独立交叉检查；tests/journey.test.mjs 依赖、真实输入、变式与存档；tests/browser.mjs真实点击28轮",
+      "transfer": [
+        "只改变水平错位，田地面积会改变吗？为什么？"
+      ],
+      "asOf": "2026-12-15",
+      "resourceDependsOn": [],
+      "gateRequires": [],
+      "relatedTo": [
+        "K6"
+      ],
+      "connection": "先发现面积与底、高的关系，再只改变错位，验证什么保持不变。",
+      "transferTo": [
+        "K12",
+        "K14"
+      ],
+      "experiments": [
+        {
+          "stage": 0,
+          "name": "发现关系",
+          "exampleGoal": "修复底6米、面积24平方米的平行四边形田地。上边缘向右错开1至3米避开树根，调整垂直高度与错位。",
+          "exampleInputs": []
+        },
+        {
+          "stage": 1,
+          "name": "变式验证",
+          "exampleGoal": "还是底6米、面积24平方米的田地，错位仍须在1至3米之间。这次请采用与初次成功不同的错位，保留相同面积。",
+          "exampleInputs": [
+            {
+              "from": 8,
+              "text": "初次实验的水平错位为 2 m；这次只换错位方案。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K10",
+      "statement": "同时开启的时刻必须是4和6的公倍数。第一次共同开启对应最小公倍数；这里排除零拍，因为闸门已经关闭。",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "exact",
+      "boundaryNote": "原创情境，约束由关卡明确给出，教材提供数学规则。",
+      "misconception": "共同开启时刻等于周期之和或乘积",
+      "misconceptionSource": "hypothesised",
+      "source": "用户提供的人教版义务教育教科书·数学五年级下册，因数和倍数；最小公倍数，正文第5–17、68–72页；本地原件 D:/教育/教材/数学。",
+      "dependsOn": [],
+      "mechanic": "两只水闸分别每4拍、每6拍打开一次。零拍刚刚关闭，12拍后潮水变急。选择第一次能同时开启两闸的正整数拍数，让船通过。",
+      "verification": "tests/engine.test.mjs 全数值轮次独立交叉检查；tests/journey.test.mjs 依赖、真实输入、变式与存档；tests/browser.mjs真实点击28轮",
+      "transfer": [
+        "如果节拍分别是4和8，能直接把两数相乘吗？"
+      ],
+      "asOf": "2026-12-15",
+      "resourceDependsOn": [],
+      "gateRequires": [],
+      "relatedTo": [],
+      "connection": "先找到两个水闸共同开启的时刻。打开引水通道后，水仓里的水就能送到各处。",
+      "transferTo": [
+        "K11"
+      ],
+      "experiments": [
+        {
+          "stage": 0,
+          "name": "修复与迁移",
+          "exampleGoal": "两只水闸分别每4拍、每6拍打开一次。零拍刚刚关闭，12拍后潮水变急。选择第一次能同时开启两闸的正整数拍数，让船通过。",
+          "exampleInputs": []
+        }
+      ]
+    },
+    {
+      "id": "K11",
+      "statement": "两个分数都以本次整批水为单位“1”。从半仓换到整仓，份额关系不变，实际水量要随整体改变。正式分配后的余水才会流向下一站。",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "exact",
+      "boundaryNote": "原创情境，约束由关卡明确给出，教材提供数学规则。",
+      "misconception": "把剩余水当作新的单位1",
+      "misconceptionSource": "hypothesised",
+      "source": "用户提供的人教版义务教育教科书·数学五年级下册，分数的意义和性质；分数的加法和减法，正文第45–47、89–96页；本地原件 D:/教育/教材/数学。",
+      "dependsOn": [
+        "K12"
+      ],
+      "mechanic": "先在半仓水上试验：本次整体是12m³。菜园取本次整体的1/3，果园取本次整体的1/4，其余保留。分别调节两处水量，不能把第一次分配后的余水当成新的整体。",
+      "verification": "tests/engine.test.mjs 全数值轮次独立交叉检查；tests/journey.test.mjs 依赖、真实输入、变式与存档；tests/browser.mjs真实点击28轮",
+      "transfer": [
+        "如果把“整仓的1/4”换成“余水的1/4”，数字相同，含义和实际水量还相同吗？"
+      ],
+      "asOf": "2026-12-15",
+      "resourceDependsOn": [
+        "K10"
+      ],
+      "gateRequires": [
+        "K12",
+        "K10"
+      ],
+      "relatedTo": [],
+      "connection": "水仓提供真实的整体；从半仓试验走到整仓分配，不能把剩余量偷换为整体。",
+      "transferTo": [
+        "K13"
+      ],
+      "experiments": [
+        {
+          "stage": 0,
+          "name": "发现关系",
+          "exampleGoal": "先在半仓水上试验：本次整体是12m³。菜园取本次整体的1/3，果园取本次整体的1/4，其余保留。分别调节两处水量，不能把第一次分配后的余水当成新的整体。",
+          "exampleInputs": [
+            {
+              "from": 11,
+              "text": "已建水仓容量 24 m³；试验只取半仓。"
+            },
+            {
+              "from": 9,
+              "text": "你已验证水闸共同开启的时刻，水源通道已经打通。"
+            }
+          ]
+        },
+        {
+          "stage": 1,
+          "name": "变式验证",
+          "exampleGoal": "正式分配整仓水：本次整体是24m³。菜园取本次整体的1/3，果园取本次整体的1/4，其余保留。分别调节两处水量，不能把第一次分配后的余水当成新的整体。",
+          "exampleInputs": [
+            {
+              "from": 11,
+              "text": "已建水仓容量 24 m³；正式分配使用整仓。"
+            },
+            {
+              "from": 9,
+              "text": "你已验证水闸共同开启的时刻，水源通道已经打通。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K12",
+      "statement": "底面积描述一层，体积描述所有层。长方体体积＝底面积×高。占地缩小而容量不变时，需要重新安排高度，并检查建筑限制。",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "exact",
+      "boundaryNote": "原创情境，约束由关卡明确给出，教材提供数学规则。",
+      "misconception": "容积相同占地必然相同",
+      "misconceptionSource": "hypothesised",
+      "source": "用户提供的人教版义务教育教科书·数学五年级下册，长方体和正方体—体积，正文第27–39页；本地原件 D:/教育/教材/数学。",
+      "dependsOn": [
+        "K9"
+      ],
+      "mechanic": "用整数米设计24m³水仓，占地最多8m²，高度不超过3m。先让一层层水的总体积达到需求。",
+      "verification": "tests/engine.test.mjs 全数值轮次独立交叉检查；tests/journey.test.mjs 依赖、真实输入、变式与存档；tests/browser.mjs真实点击28轮",
+      "transfer": [
+        "如果把同一个水仓的长和宽互换，占地与容量会怎样？哪些限制还需要检查？"
+      ],
+      "asOf": "2026-12-15",
+      "resourceDependsOn": [],
+      "gateRequires": [
+        "K9"
+      ],
+      "relatedTo": [],
+      "connection": "从一块田地的面积走向一层水的容量；再在更小占地上保留相同容积。",
+      "transferTo": [
+        "K11",
+        "K18"
+      ],
+      "experiments": [
+        {
+          "stage": 0,
+          "name": "发现关系",
+          "exampleGoal": "用整数米设计24m³水仓，占地最多8m²，高度不超过3m。先让一层层水的总体积达到需求。",
+          "exampleInputs": [
+            {
+              "from": 8,
+              "text": "田地面积 24 m²，每平方米需预留1 m³灌溉水。储量由实际田地需求决定，面积与体积单位不同。"
+            }
+          ]
+        },
+        {
+          "stage": 1,
+          "name": "变式验证",
+          "exampleGoal": "用整数米设计24m³水仓，占地最多6m²，高度不超过4m。现在检修通道加宽，占地变小了，仍须保留同样容量。",
+          "exampleInputs": [
+            {
+              "from": 8,
+              "text": "田地面积 24 m²，每平方米需预留1 m³灌溉水。储量由实际田地需求决定，面积与体积单位不同。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K13",
+      "statement": "2:3描述部分与部分；合起来是5份，所以两部分分别占整体的2/5与3/5。扩大总量时，要保持份额关系，而不是保持两者的差。",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "exact",
+      "boundaryNote": "原创情境，约束由关卡明确给出，教材提供数学规则。",
+      "misconception": "保持差就保持比",
+      "misconceptionSource": "hypothesised",
+      "source": "用户提供的人教版义务教育教科书·数学六年级上册，比，正文第46–54页；本地原件 D:/教育/教材/数学。",
+      "dependsOn": [
+        "K11"
+      ],
+      "mechanic": "把5m³余水分给蓝线苗圃与金线修复队，水量保持2:3。先用半批试配。金线的水将交给土地修复队。",
+      "verification": "tests/engine.test.mjs 全数值轮次独立交叉检查；tests/journey.test.mjs 依赖、真实输入、变式与存档；tests/browser.mjs真实点击28轮",
+      "transfer": [
+        "如果给两条水路各增加相同水量，和把两路同时扩大相同倍数，效果一样吗？"
+      ],
+      "asOf": "2026-12-15",
+      "resourceDependsOn": [],
+      "gateRequires": [
+        "K11"
+      ],
+      "relatedTo": [],
+      "connection": "先前比较“部分与整体”；现在比较“部分与部分”，再找回它们各占整体多少。",
+      "transferTo": [
+        "K15"
+      ],
+      "experiments": [
+        {
+          "stage": 0,
+          "name": "发现关系",
+          "exampleGoal": "把5m³余水分给蓝线苗圃与金线修复队，水量保持2:3。先用半批试配。金线的水将交给土地修复队。",
+          "exampleInputs": [
+            {
+              "from": 10,
+              "text": "整仓分水后余下 10 m³，先试配一半，再使用整批余水。"
+            }
+          ]
+        },
+        {
+          "stage": 1,
+          "name": "变式验证",
+          "exampleGoal": "把10m³余水分给蓝线苗圃与金线修复队，水量保持2:3。这次使用全部余水，不能照搬试配用量。金线的水将交给土地修复队。",
+          "exampleInputs": [
+            {
+              "from": 10,
+              "text": "整仓分水后余下 10 m³，先试配一半，再使用整批余水。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K14",
+      "statement": "圆周长＝2πr，圆面积＝πr²。半径减半，边界长度减半，面积却成为原来的1/4；长度与面积不能按同一倍数缩放。",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "场景为原创，π取3.14，忽略壁厚、流失及施工误差；长度指内部测量。",
+      "misconception": "把半径当成直径或面积随半径线性增长",
+      "misconceptionSource": "hypothesised",
+      "source": "用户提供的人教版义务教育教科书·数学六年级上册，圆，正文第55–77页；本地原件 D:/教育/教材/数学。",
+      "dependsOn": [
+        "K9"
+      ],
+      "mechanic": "先围一片圆花园：围栏最多25.12m，面积至少50.24m²。调半径施工，π取3.14。",
+      "verification": "tests/engine.test.mjs 全数值轮次独立交叉检查；tests/journey.test.mjs 依赖、真实输入、变式与存档；tests/browser.mjs真实点击28轮",
+      "transfer": [
+        "半径扩大到两倍，所需花种和围栏各会怎样变化？"
+      ],
+      "asOf": "2026-12-15",
+      "resourceDependsOn": [],
+      "gateRequires": [
+        "K9"
+      ],
+      "relatedTo": [],
+      "connection": "把已学的面积思想带到圆：边界缩短时，内部面积是否按同样比例变化？",
+      "transferTo": [
+        "K18"
+      ],
+      "experiments": [
+        {
+          "stage": 0,
+          "name": "发现关系",
+          "exampleGoal": "先围一片圆花园：围栏最多25.12m，面积至少50.24m²。调半径施工，π取3.14。",
+          "exampleInputs": [
+            {
+              "from": 8,
+              "text": "你已验证平面面积与形状改变的关系，这次比较圆的边界和内部。"
+            }
+          ]
+        },
+        {
+          "stage": 1,
+          "name": "变式验证",
+          "exampleGoal": "把试验迁移到更小的圆形水塔用地：围栏最多12.56m，面积至少12.56m²。调半径施工，π取3.14。围栏预算减半，面积需求的变化也一样吗？",
+          "exampleInputs": [
+            {
+              "from": 8,
+              "text": "你已验证平面面积与形状改变的关系，这次比较圆的边界和内部。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K15",
+      "statement": "百分数把部分与整体的关系改写为每百份中的份数。60%与3/5描述同一种份额；土地总数改变时，比例相同不意味着恢复块数相同，还要核对实际用水量。",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "exact",
+      "boundaryNote": "原创情境，约束由关卡明确给出，教材提供数学规则。",
+      "misconception": "60%就表示60块",
+      "misconceptionSource": "hypothesised",
+      "source": "用户提供的人教版义务教育教科书·数学六年级上册，百分数（一），正文第80–93页；本地原件 D:/教育/教材/数学。",
+      "dependsOn": [
+        "K13"
+      ],
+      "mechanic": "试验区有10块土地，使用半批修复用水。恢复其中60%，点击选择土地。每块用0.5m³，不能超过本次配额。正式恢复每块可获5元资助，另有基础经费130元。",
+      "verification": "tests/engine.test.mjs 全数值轮次独立交叉检查；tests/journey.test.mjs 依赖、真实输入、变式与存档；tests/browser.mjs真实点击28轮",
+      "transfer": [
+        "如果扩大到40块土地，同样的恢复比例需要修复多少块？"
+      ],
+      "asOf": "2026-12-15",
+      "resourceDependsOn": [],
+      "gateRequires": [
+        "K13"
+      ],
+      "relatedTo": [],
+      "connection": "把配方中的份额关系换成每百份表达；整体扩大后，要重新决定实际修复量。",
+      "transferTo": [
+        "K17"
+      ],
+      "experiments": [
+        {
+          "stage": 0,
+          "name": "发现关系",
+          "exampleGoal": "试验区有10块土地，使用半批修复用水。恢复其中60%，点击选择土地。每块用0.5m³，不能超过本次配额。正式恢复每块可获5元资助，另有基础经费130元。",
+          "exampleInputs": [
+            {
+              "from": 12,
+              "text": "配方站交来 6 m³修复用水；每恢复一块土地要0.5m³。试验区使用半批，正式区使用整批。"
+            }
+          ]
+        },
+        {
+          "stage": 1,
+          "name": "变式验证",
+          "exampleGoal": "正式区有20块土地，使用整批修复用水。恢复其中60%，点击选择土地。每块用0.5m³，不能超过本次配额。正式恢复每块可获5元资助，另有基础经费130元。",
+          "exampleInputs": [
+            {
+              "from": 12,
+              "text": "配方站交来 6 m³修复用水；每恢复一块土地要0.5m³。试验区使用半批，正式区使用整批。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K16",
+      "statement": "海平面作0，向上是正方向，向下是负方向。最终位置要从−3米起计算位移；到达+2米不等于只上升2米。",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "exact",
+      "boundaryNote": "原创情境，约束由关卡明确给出，教材提供数学规则。",
+      "misconception": "忽略起点负海拔",
+      "misconceptionSource": "hypothesised",
+      "source": "用户提供的人教版义务教育教科书·数学六年级下册，负数，正文第2–7页；本地原件 D:/教育/教材/数学。",
+      "dependsOn": [
+        "K2"
+      ],
+      "mechanic": "潜水舱从海拔−3米出发，目标平台在+2米。一次升降指令可以上升3米或下降2米，最多发出5次指令。规划两种指令的次数，再试航。",
+      "verification": "tests/engine.test.mjs 全数值轮次独立交叉检查；tests/journey.test.mjs 依赖、真实输入、变式与存档；tests/browser.mjs真实点击28轮",
+      "transfer": [
+        "如果把零点换到平台，舱与平台之间的距离会改变吗？"
+      ],
+      "asOf": "2026-12-15",
+      "resourceDependsOn": [],
+      "gateRequires": [
+        "K2"
+      ],
+      "relatedTo": [],
+      "connection": "方向任务中的参照边，迁移为数轴的零点；参照不同，位置与距离不能混为一谈。",
+      "transferTo": [],
+      "experiments": [
+        {
+          "stage": 0,
+          "name": "修复与迁移",
+          "exampleGoal": "潜水舱从海拔−3米出发，目标平台在+2米。一次升降指令可以上升3米或下降2米，最多发出5次指令。规划两种指令的次数，再试航。",
+          "exampleInputs": [
+            {
+              "from": 1,
+              "text": "灯塔任务先找起始边；这次先找数轴的零点与正方向。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K17",
+      "statement": "折扣以原价为整体。总费用＝折后单价×箱数＋整单运费。箱数改变时，一次性费用的影响也改变，因此“上次更省钱”不能替代这次比较。",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "exact",
+      "boundaryNote": "原创情境，约束由关卡明确给出，教材提供数学规则。",
+      "misconception": "只比较标价或折扣不计算运费",
+      "misconceptionSource": "hypothesised",
+      "source": "用户提供的人教版义务教育教科书·数学六年级下册，百分数（二）—折扣，正文第8–9页；本地原件 D:/教育/教材/数学。",
+      "dependsOn": [
+        "K15",
+        "K4",
+        "K8"
+      ],
+      "mechanic": "买恰好3箱补给，预算190元，并选择整单费用最低的站点。甲站80元/箱、七五折，整单另收12元运费；乙站90元/箱、七折、免运费。",
+      "verification": "tests/engine.test.mjs 全数值轮次独立交叉检查；tests/journey.test.mjs 依赖、真实输入、变式与存档；tests/browser.mjs真实点击28轮",
+      "transfer": [
+        "如果只买1箱，最省钱的补给站还会是同一家吗？"
+      ],
+      "asOf": "2026-12-15",
+      "resourceDependsOn": [],
+      "gateRequires": [
+        "K15",
+        "K4",
+        "K8"
+      ],
+      "relatedTo": [],
+      "connection": "汇合百分数、等量关系与采购规划：折扣作用于单价，运费作用于整单。",
+      "transferTo": [],
+      "experiments": [
+        {
+          "stage": 0,
+          "name": "发现关系",
+          "exampleGoal": "买恰好3箱补给，预算190元，并选择整单费用最低的站点。甲站80元/箱、七五折，整单另收12元运费；乙站90元/箱、七折、免运费。",
+          "exampleInputs": [
+            {
+              "from": 14,
+              "text": "恢复土地获得资助，含基础经费共 190 元。"
+            },
+            {
+              "from": 3,
+              "text": "采购时要同时检查数量与总费用。"
+            },
+            {
+              "from": 7,
+              "text": "等量关系帮助你分开表示每箱费用与整单费用。"
+            }
+          ]
+        },
+        {
+          "stage": 1,
+          "name": "变式验证",
+          "exampleGoal": "买恰好5箱补给，预算315元，并选择整单费用最低的站点。甲站80元/箱、七五折，整单另收12元运费；乙站90元/箱、七折、免运费。订单扩大了，先前的选择还最合算吗？",
+          "exampleInputs": [
+            {
+              "from": 14,
+              "text": "恢复土地获得资助，含基础经费共 190 元。扩单另获125元专款。"
+            },
+            {
+              "from": 3,
+              "text": "采购时要同时检查数量与总费用。"
+            },
+            {
+              "from": 7,
+              "text": "等量关系帮助你分开表示每箱费用与整单费用。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K18",
+      "statement": "比例尺先作用于长度，并须统一单位。圆柱体积＝底面积×高，圆锥体积为同底等高圆柱的1/3；桶高改变后，应重新比较体积，不能无条件套用三桶结论。",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "场景为原创，π取3.14，忽略壁厚、流失及施工误差；长度指内部测量。",
+      "misconception": "同底等高圆锥与圆柱体积相同，或未统一比例尺单位",
+      "misconceptionSource": "hypothesised",
+      "source": "用户提供的人教版义务教育教科书·数学六年级下册，圆柱与圆锥；比例尺，正文第23–26、33–34、45–48页；本地原件 D:/教育/教材/数学。",
+      "dependsOn": [
+        "K12",
+        "K14"
+      ],
+      "mechanic": "按1:50图纸建圆柱水塔：图上内半径4cm、高8cm。旋钮用实际米。用内半径2m、高4m的满圆锥桶取河水做注水试验，让水塔恰好满。先用同底等高的桶试验。",
+      "verification": "tests/engine.test.mjs 全数值轮次独立交叉检查；tests/journey.test.mjs 依赖、真实输入、变式与存档；tests/browser.mjs真实点击28轮",
+      "transfer": [
+        "如果量桶的半径改变而高度不变，用水量会按同样的倍数改变吗？可以调用圆花园的哪次发现？"
+      ],
+      "asOf": "2026-12-15",
+      "resourceDependsOn": [],
+      "gateRequires": [
+        "K12",
+        "K14"
+      ],
+      "relatedTo": [],
+      "connection": "圆花园提供底面，水仓提供分层体积思想；再检查“同底等高”条件改变后的结论。",
+      "transferTo": [],
+      "experiments": [
+        {
+          "stage": 0,
+          "name": "发现关系",
+          "exampleGoal": "按1:50图纸建圆柱水塔：图上内半径4cm、高8cm。旋钮用实际米。用内半径2m、高4m的满圆锥桶取河水做注水试验，让水塔恰好满。先用同底等高的桶试验。",
+          "exampleInputs": [
+            {
+              "from": 13,
+              "text": "水塔底面采用已验证圆形用地的半径 2 m。"
+            },
+            {
+              "from": 11,
+              "text": "水塔采用已建长方体水仓的高度 4 m；仍用“底面积×高”研究体积。"
+            }
+          ]
+        },
+        {
+          "stage": 1,
+          "name": "变式验证",
+          "exampleGoal": "按1:50图纸建圆柱水塔：图上内半径4cm、高8cm。旋钮用实际米。用内半径2m、高2m的满圆锥桶取河水做注水试验，让水塔恰好满。桶的高度变了，初次桶数还能照用吗？",
+          "exampleInputs": [
+            {
+              "from": 13,
+              "text": "水塔底面采用已验证圆形用地的半径 2 m。"
+            },
+            {
+              "from": 11,
+              "text": "水塔采用已建长方体水仓的高度 4 m；仍用“底面积×高”研究体积。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

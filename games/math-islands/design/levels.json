@@ -1,0 +1,625 @@
+{
+  "version": 2,
+  "exampleNote": "数值示例来自默认部署路线；实际任务由上游首次成功记录动态生成。依赖仅描述本游戏路径，不等同于完整课程标准或学习掌握结论。",
+  "beats": [
+    {
+      "id": "island-1-round-1",
+      "station": 0,
+      "stage": 0,
+      "kind": "teach",
+      "intendedDifficulty": 1,
+      "rules": [
+        "K1"
+      ],
+      "newConcepts": [
+        "整数乘除 · 合理搭配"
+      ],
+      "goal": "港口需要一船恰好180千克的物资。选用24千克和36千克两种箱子，一共最多装6箱。怎样装船？",
+      "connection": "先用实物搭配表示总量；这张物资单会变成花园的采购条件。",
+      "inputs": [],
+      "minutes": 3
+    },
+    {
+      "id": "island-4-round-1",
+      "station": 3,
+      "stage": 0,
+      "kind": "transfer",
+      "intendedDifficulty": 1,
+      "rules": [
+        "K4",
+        "K1"
+      ],
+      "newConcepts": [
+        "小数加减 · 整体规划"
+      ],
+      "goal": "花园共有9个空位，每处放1株树苗或1块石头，树苗至少4株。树苗1.50元/株、石头0.80元/块。用10元填满，不多买、不超支。",
+      "connection": "沿用装船时的“分别累计、检查总量”，把质量换成小数金额。",
+      "inputs": [
+        {
+          "from": 0,
+          "text": "你运来 6 箱物资；每箱腾出1个位置，花园另有3个空位。"
+        }
+      ],
+      "minutes": 3
+    },
+    {
+      "id": "island-7-round-1",
+      "station": 6,
+      "stage": 0,
+      "kind": "transfer",
+      "intendedDifficulty": 1,
+      "rules": [
+        "K7",
+        "K4"
+      ],
+      "newConcepts": [
+        "小数乘除 · 材料守恒"
+      ],
+      "goal": "先为试验区布置9面风旗：需要9段绳，每段0.8米。只卖2.4米整卷。购买、裁切，让每面旗有绳，且没有余绳。",
+      "connection": "把采购的分组累计迁移到绳长：同一材料换一种单位和分组方式。",
+      "inputs": [
+        {
+          "from": 3,
+          "text": "花园实际种下 4 株树苗，正式布置时每株要挂3面风旗。"
+        }
+      ],
+      "minutes": 3
+    },
+    {
+      "id": "island-7-round-2",
+      "station": 6,
+      "stage": 1,
+      "kind": "practise",
+      "intendedDifficulty": 2,
+      "rules": [
+        "K7",
+        "K4"
+      ],
+      "newConcepts": [],
+      "goal": "现在按花园实际树苗数正式布置：需要12段绳，每段0.8米。只卖2.4米整卷。购买、裁切，让每面旗有绳，且没有余绳。",
+      "connection": "把采购的分组累计迁移到绳长：同一材料换一种单位和分组方式。",
+      "inputs": [
+        {
+          "from": 3,
+          "text": "花园实际种下 4 株树苗，正式布置时每株要挂3面风旗。"
+        }
+      ],
+      "minutes": 3
+    },
+    {
+      "id": "island-8-round-1",
+      "station": 7,
+      "stage": 0,
+      "kind": "transfer",
+      "intendedDifficulty": 1,
+      "rules": [
+        "K8",
+        "K7"
+      ],
+      "newConcepts": [
+        "简易方程 · 等量关系"
+      ],
+      "goal": "先校准样品天平：左盘3只相同器材盒和2kg配重，右盘17kg。调整每只盒的质量，让天平平衡。",
+      "connection": "绳卷与绳段的等量关系，迁移为相同器材盒与配重的等量关系。",
+      "inputs": [
+        {
+          "from": 6,
+          "text": "绳卷与绳段表示同一总长度；这次用相同思想表示天平两侧的总质量。"
+        }
+      ],
+      "minutes": 3
+    },
+    {
+      "id": "island-8-round-2",
+      "station": 7,
+      "stage": 1,
+      "kind": "practise",
+      "intendedDifficulty": 2,
+      "rules": [
+        "K8",
+        "K7"
+      ],
+      "newConcepts": [],
+      "goal": "器材单换了一种装箱方式：左盘2只相同器材盒和3kg配重，右盘11kg。调整每只盒的质量，让天平平衡。",
+      "connection": "绳卷与绳段的等量关系，迁移为相同器材盒与配重的等量关系。",
+      "inputs": [
+        {
+          "from": 6,
+          "text": "绳卷与绳段表示同一总长度；这次用相同思想表示天平两侧的总质量。"
+        }
+      ],
+      "minutes": 3
+    },
+    {
+      "id": "island-6-round-1",
+      "station": 5,
+      "stage": 0,
+      "kind": "teach",
+      "intendedDifficulty": 1,
+      "rules": [
+        "K6"
+      ],
+      "newConcepts": [
+        "图形运动 · 轴对称"
+      ],
+      "goal": "左半边是旧花园留下的图案。点击右边地砖，补出沿虚线对折后能完全重合的另一半。再次点击可以擦除。",
+      "connection": "先观察对应点；以后在田地切拼中，也可以问问图形变了什么、保留了什么。",
+      "inputs": [],
+      "minutes": 3
+    },
+    {
+      "id": "island-9-round-1",
+      "station": 8,
+      "stage": 0,
+      "kind": "teach",
+      "intendedDifficulty": 1,
+      "rules": [
+        "K9"
+      ],
+      "newConcepts": [
+        "多边形面积 · 转化"
+      ],
+      "goal": "修复底6米、面积24平方米的平行四边形田地。上边缘向右错开1至3米避开树根，调整垂直高度与错位。",
+      "connection": "先发现面积与底、高的关系，再只改变错位，验证什么保持不变。",
+      "inputs": [],
+      "minutes": 3
+    },
+    {
+      "id": "island-9-round-2",
+      "station": 8,
+      "stage": 1,
+      "kind": "practise",
+      "intendedDifficulty": 2,
+      "rules": [
+        "K9"
+      ],
+      "newConcepts": [],
+      "goal": "还是底6米、面积24平方米的田地，错位仍须在1至3米之间。这次请采用与初次成功不同的错位，保留相同面积。",
+      "connection": "先发现面积与底、高的关系，再只改变错位，验证什么保持不变。",
+      "inputs": [
+        {
+          "from": 8,
+          "text": "初次实验的水平错位为 2 m；这次只换错位方案。"
+        }
+      ],
+      "minutes": 3
+    },
+    {
+      "id": "island-12-round-1",
+      "station": 11,
+      "stage": 0,
+      "kind": "transfer",
+      "intendedDifficulty": 1,
+      "rules": [
+        "K12",
+        "K9"
+      ],
+      "newConcepts": [
+        "长方体 · 体积"
+      ],
+      "goal": "用整数米设计24m³水仓，占地最多8m²，高度不超过3m。先让一层层水的总体积达到需求。",
+      "connection": "从一块田地的面积走向一层水的容量；再在更小占地上保留相同容积。",
+      "inputs": [
+        {
+          "from": 8,
+          "text": "田地面积 24 m²，每平方米需预留1 m³灌溉水。储量由实际田地需求决定，面积与体积单位不同。"
+        }
+      ],
+      "minutes": 3
+    },
+    {
+      "id": "island-12-round-2",
+      "station": 11,
+      "stage": 1,
+      "kind": "practise",
+      "intendedDifficulty": 2,
+      "rules": [
+        "K12",
+        "K9"
+      ],
+      "newConcepts": [],
+      "goal": "用整数米设计24m³水仓，占地最多6m²，高度不超过4m。现在检修通道加宽，占地变小了，仍须保留同样容量。",
+      "connection": "从一块田地的面积走向一层水的容量；再在更小占地上保留相同容积。",
+      "inputs": [
+        {
+          "from": 8,
+          "text": "田地面积 24 m²，每平方米需预留1 m³灌溉水。储量由实际田地需求决定，面积与体积单位不同。"
+        }
+      ],
+      "minutes": 3
+    },
+    {
+      "id": "island-10-round-1",
+      "station": 9,
+      "stage": 0,
+      "kind": "teach",
+      "intendedDifficulty": 1,
+      "rules": [
+        "K10"
+      ],
+      "newConcepts": [
+        "因数和倍数 · 公倍数"
+      ],
+      "goal": "两只水闸分别每4拍、每6拍打开一次。零拍刚刚关闭，12拍后潮水变急。选择第一次能同时开启两闸的正整数拍数，让船通过。",
+      "connection": "先找到两个水闸共同开启的时刻。打开引水通道后，水仓里的水就能送到各处。",
+      "inputs": [],
+      "minutes": 3
+    },
+    {
+      "id": "island-11-round-1",
+      "station": 10,
+      "stage": 0,
+      "kind": "transfer",
+      "intendedDifficulty": 1,
+      "rules": [
+        "K11",
+        "K12"
+      ],
+      "newConcepts": [
+        "分数意义 · 分配"
+      ],
+      "goal": "先在半仓水上试验：本次整体是12m³。菜园取本次整体的1/3，果园取本次整体的1/4，其余保留。分别调节两处水量，不能把第一次分配后的余水当成新的整体。",
+      "connection": "水仓提供真实的整体；从半仓试验走到整仓分配，不能把剩余量偷换为整体。",
+      "inputs": [
+        {
+          "from": 11,
+          "text": "已建水仓容量 24 m³；试验只取半仓。"
+        },
+        {
+          "from": 9,
+          "text": "你已验证水闸共同开启的时刻，水源通道已经打通。"
+        }
+      ],
+      "minutes": 3
+    },
+    {
+      "id": "island-11-round-2",
+      "station": 10,
+      "stage": 1,
+      "kind": "practise",
+      "intendedDifficulty": 2,
+      "rules": [
+        "K11",
+        "K12"
+      ],
+      "newConcepts": [],
+      "goal": "正式分配整仓水：本次整体是24m³。菜园取本次整体的1/3，果园取本次整体的1/4，其余保留。分别调节两处水量，不能把第一次分配后的余水当成新的整体。",
+      "connection": "水仓提供真实的整体；从半仓试验走到整仓分配，不能把剩余量偷换为整体。",
+      "inputs": [
+        {
+          "from": 11,
+          "text": "已建水仓容量 24 m³；正式分配使用整仓。"
+        },
+        {
+          "from": 9,
+          "text": "你已验证水闸共同开启的时刻，水源通道已经打通。"
+        }
+      ],
+      "minutes": 3
+    },
+    {
+      "id": "island-13-round-1",
+      "station": 12,
+      "stage": 0,
+      "kind": "transfer",
+      "intendedDifficulty": 1,
+      "rules": [
+        "K13",
+        "K11"
+      ],
+      "newConcepts": [
+        "比 · 按比分配"
+      ],
+      "goal": "把5m³余水分给蓝线苗圃与金线修复队，水量保持2:3。先用半批试配。金线的水将交给土地修复队。",
+      "connection": "先前比较“部分与整体”；现在比较“部分与部分”，再找回它们各占整体多少。",
+      "inputs": [
+        {
+          "from": 10,
+          "text": "整仓分水后余下 10 m³，先试配一半，再使用整批余水。"
+        }
+      ],
+      "minutes": 3
+    },
+    {
+      "id": "island-13-round-2",
+      "station": 12,
+      "stage": 1,
+      "kind": "practise",
+      "intendedDifficulty": 2,
+      "rules": [
+        "K13",
+        "K11"
+      ],
+      "newConcepts": [],
+      "goal": "把10m³余水分给蓝线苗圃与金线修复队，水量保持2:3。这次使用全部余水，不能照搬试配用量。金线的水将交给土地修复队。",
+      "connection": "先前比较“部分与整体”；现在比较“部分与部分”，再找回它们各占整体多少。",
+      "inputs": [
+        {
+          "from": 10,
+          "text": "整仓分水后余下 10 m³，先试配一半，再使用整批余水。"
+        }
+      ],
+      "minutes": 3
+    },
+    {
+      "id": "island-15-round-1",
+      "station": 14,
+      "stage": 0,
+      "kind": "transfer",
+      "intendedDifficulty": 1,
+      "rules": [
+        "K15",
+        "K13"
+      ],
+      "newConcepts": [
+        "百分数 · 单位整体"
+      ],
+      "goal": "试验区有10块土地，使用半批修复用水。恢复其中60%，点击选择土地。每块用0.5m³，不能超过本次配额。正式恢复每块可获5元资助，另有基础经费130元。",
+      "connection": "把配方中的份额关系换成每百份表达；整体扩大后，要重新决定实际修复量。",
+      "inputs": [
+        {
+          "from": 12,
+          "text": "配方站交来 6 m³修复用水；每恢复一块土地要0.5m³。试验区使用半批，正式区使用整批。"
+        }
+      ],
+      "minutes": 3
+    },
+    {
+      "id": "island-15-round-2",
+      "station": 14,
+      "stage": 1,
+      "kind": "practise",
+      "intendedDifficulty": 2,
+      "rules": [
+        "K15",
+        "K13"
+      ],
+      "newConcepts": [],
+      "goal": "正式区有20块土地，使用整批修复用水。恢复其中60%，点击选择土地。每块用0.5m³，不能超过本次配额。正式恢复每块可获5元资助，另有基础经费130元。",
+      "connection": "把配方中的份额关系换成每百份表达；整体扩大后，要重新决定实际修复量。",
+      "inputs": [
+        {
+          "from": 12,
+          "text": "配方站交来 6 m³修复用水；每恢复一块土地要0.5m³。试验区使用半批，正式区使用整批。"
+        }
+      ],
+      "minutes": 3
+    },
+    {
+      "id": "island-17-round-1",
+      "station": 16,
+      "stage": 0,
+      "kind": "transfer",
+      "intendedDifficulty": 1,
+      "rules": [
+        "K17",
+        "K15",
+        "K4",
+        "K8"
+      ],
+      "newConcepts": [
+        "百分数（二）· 折扣"
+      ],
+      "goal": "买恰好3箱补给，预算190元，并选择整单费用最低的站点。甲站80元/箱、七五折，整单另收12元运费；乙站90元/箱、七折、免运费。",
+      "connection": "汇合百分数、等量关系与采购规划：折扣作用于单价，运费作用于整单。",
+      "inputs": [
+        {
+          "from": 14,
+          "text": "恢复土地获得资助，含基础经费共 190 元。"
+        },
+        {
+          "from": 3,
+          "text": "采购时要同时检查数量与总费用。"
+        },
+        {
+          "from": 7,
+          "text": "等量关系帮助你分开表示每箱费用与整单费用。"
+        }
+      ],
+      "minutes": 3
+    },
+    {
+      "id": "island-17-round-2",
+      "station": 16,
+      "stage": 1,
+      "kind": "practise",
+      "intendedDifficulty": 2,
+      "rules": [
+        "K17",
+        "K15",
+        "K4",
+        "K8"
+      ],
+      "newConcepts": [],
+      "goal": "买恰好5箱补给，预算315元，并选择整单费用最低的站点。甲站80元/箱、七五折，整单另收12元运费；乙站90元/箱、七折、免运费。订单扩大了，先前的选择还最合算吗？",
+      "connection": "汇合百分数、等量关系与采购规划：折扣作用于单价，运费作用于整单。",
+      "inputs": [
+        {
+          "from": 14,
+          "text": "恢复土地获得资助，含基础经费共 190 元。扩单另获125元专款。"
+        },
+        {
+          "from": 3,
+          "text": "采购时要同时检查数量与总费用。"
+        },
+        {
+          "from": 7,
+          "text": "等量关系帮助你分开表示每箱费用与整单费用。"
+        }
+      ],
+      "minutes": 3
+    },
+    {
+      "id": "island-2-round-1",
+      "station": 1,
+      "stage": 0,
+      "kind": "teach",
+      "intendedDifficulty": 1,
+      "rules": [
+        "K2"
+      ],
+      "newConcepts": [
+        "角的度量 · 方向"
+      ],
+      "goal": "灯塔原本朝东。入口浮标在正北方向再向西偏45°的位置。调整从东边起的逆时针转角，让光束照亮入口。",
+      "connection": "先辨认角的起始边与方向，再到海平面两边研究位置与位移。",
+      "inputs": [],
+      "minutes": 3
+    },
+    {
+      "id": "island-16-round-1",
+      "station": 15,
+      "stage": 0,
+      "kind": "transfer",
+      "intendedDifficulty": 1,
+      "rules": [
+        "K16",
+        "K2"
+      ],
+      "newConcepts": [
+        "负数 · 数轴"
+      ],
+      "goal": "潜水舱从海拔−3米出发，目标平台在+2米。一次升降指令可以上升3米或下降2米，最多发出5次指令。规划两种指令的次数，再试航。",
+      "connection": "方向任务中的参照边，迁移为数轴的零点；参照不同，位置与距离不能混为一谈。",
+      "inputs": [
+        {
+          "from": 1,
+          "text": "灯塔任务先找起始边；这次先找数轴的零点与正方向。"
+        }
+      ],
+      "minutes": 3
+    },
+    {
+      "id": "island-5-round-1",
+      "station": 4,
+      "stage": 0,
+      "kind": "teach",
+      "intendedDifficulty": 1,
+      "rules": [
+        "K5"
+      ],
+      "newConcepts": [
+        "三角形 · 边的关系"
+      ],
+      "goal": "用三根木杆做三角形桥架，底边跨度至少5米，三根木杆总长恰好12米。调整三边，让桥架真正闭合，而不是摊成一条线。",
+      "connection": "总长度合适，结构就一定可行吗？试着把长度限制与能否围合一起检查。",
+      "inputs": [],
+      "minutes": 3
+    },
+    {
+      "id": "island-3-round-1",
+      "station": 2,
+      "stage": 0,
+      "kind": "teach",
+      "intendedDifficulty": 1,
+      "rules": [
+        "K3"
+      ],
+      "newConcepts": [
+        "数学广角 · 优化"
+      ],
+      "goal": "修码头：浸泡木料6分钟（自动进行）、锯木4分钟、装配3分钟。装配要等前两项完成；锯木和装配共用一位工人。安排开始时间，让码头在9分钟内修好。",
+      "connection": "这是独立的规划支线：留意等待时间、工序先后和工人的安排。",
+      "inputs": [],
+      "minutes": 3
+    },
+    {
+      "id": "island-14-round-1",
+      "station": 13,
+      "stage": 0,
+      "kind": "transfer",
+      "intendedDifficulty": 1,
+      "rules": [
+        "K14",
+        "K9"
+      ],
+      "newConcepts": [
+        "圆 · 周长与面积"
+      ],
+      "goal": "先围一片圆花园：围栏最多25.12m，面积至少50.24m²。调半径施工，π取3.14。",
+      "connection": "把已学的面积思想带到圆：边界缩短时，内部面积是否按同样比例变化？",
+      "inputs": [
+        {
+          "from": 8,
+          "text": "你已验证平面面积与形状改变的关系，这次比较圆的边界和内部。"
+        }
+      ],
+      "minutes": 3
+    },
+    {
+      "id": "island-14-round-2",
+      "station": 13,
+      "stage": 1,
+      "kind": "practise",
+      "intendedDifficulty": 2,
+      "rules": [
+        "K14",
+        "K9"
+      ],
+      "newConcepts": [],
+      "goal": "把试验迁移到更小的圆形水塔用地：围栏最多12.56m，面积至少12.56m²。调半径施工，π取3.14。围栏预算减半，面积需求的变化也一样吗？",
+      "connection": "把已学的面积思想带到圆：边界缩短时，内部面积是否按同样比例变化？",
+      "inputs": [
+        {
+          "from": 8,
+          "text": "你已验证平面面积与形状改变的关系，这次比较圆的边界和内部。"
+        }
+      ],
+      "minutes": 3
+    },
+    {
+      "id": "island-18-round-1",
+      "station": 17,
+      "stage": 0,
+      "kind": "transfer",
+      "intendedDifficulty": 1,
+      "rules": [
+        "K18",
+        "K12",
+        "K14"
+      ],
+      "newConcepts": [
+        "比例 · 圆柱与圆锥"
+      ],
+      "goal": "按1:50图纸建圆柱水塔：图上内半径4cm、高8cm。旋钮用实际米。用内半径2m、高4m的满圆锥桶取河水做注水试验，让水塔恰好满。先用同底等高的桶试验。",
+      "connection": "圆花园提供底面，水仓提供分层体积思想；再检查“同底等高”条件改变后的结论。",
+      "inputs": [
+        {
+          "from": 13,
+          "text": "水塔底面采用已验证圆形用地的半径 2 m。"
+        },
+        {
+          "from": 11,
+          "text": "水塔采用已建长方体水仓的高度 4 m；仍用“底面积×高”研究体积。"
+        }
+      ],
+      "minutes": 3
+    },
+    {
+      "id": "island-18-round-2",
+      "station": 17,
+      "stage": 1,
+      "kind": "practise",
+      "intendedDifficulty": 2,
+      "rules": [
+        "K18",
+        "K12",
+        "K14"
+      ],
+      "newConcepts": [],
+      "goal": "按1:50图纸建圆柱水塔：图上内半径4cm、高8cm。旋钮用实际米。用内半径2m、高2m的满圆锥桶取河水做注水试验，让水塔恰好满。桶的高度变了，初次桶数还能照用吗？",
+      "connection": "圆花园提供底面，水仓提供分层体积思想；再检查“同底等高”条件改变后的结论。",
+      "inputs": [
+        {
+          "from": 13,
+          "text": "水塔底面采用已验证圆形用地的半径 2 m。"
+        },
+        {
+          "from": 11,
+          "text": "水塔采用已建长方体水仓的高度 4 m；仍用“底面积×高”研究体积。"
+        }
+      ],
+      "minutes": 3
+    }
+  ]
+}

@@ -66,6 +66,10 @@
     ".github/{pull_request_template.md,gitleaks-games.toml,verify-games.mjs}"
   ],
   "scripts": {
+    "math:play": "node harness/cli/ga.mjs serve games/math-islands --raw",
+    "math:build": "node games/math-islands/scripts/build.mjs",
+    "math:test": "node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=tap --test-reporter-destination=games/math-islands/qa/rule-results.tap games/math-islands/tests/engine.test.mjs games/math-islands/tests/journey.test.mjs games/math-islands/tests/design.test.mjs games/math-islands/tests/labs.test.mjs games/math-islands/tests/lab-math.test.mjs games/math-islands/tests/challenges.test.mjs",
+    "math:check": "node games/math-islands/tests/browser.mjs && node games/math-islands/tests/lab-browser.mjs",
     "pack:archive": "node scripts/pack-npm.mjs",
     "test": "node scripts/test-run.mjs",
     "test:changed": "node scripts/test-run.mjs --changed"
