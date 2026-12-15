@@ -1,0 +1,3584 @@
+{
+  "title": "云上邮局 · 数学思维与英语学习地图",
+  "version": 1,
+  "original": {
+    "path": "../math-islands/design",
+    "knowledgeVersion": 2,
+    "explorationVersion": 1,
+    "totals": {
+      "stations": 26,
+      "main": 28,
+      "explorations": 16,
+      "visits": 8,
+      "core": 52,
+      "optional": 12,
+      "advanced": 8
+    },
+    "numbering": "原 stations 从 0 开始，K 编号从 1 开始。原图的边与新游戏的收据依赖分表存放。"
+  },
+  "scope": {
+    "main": 36,
+    "total": 68,
+    "optional": 32,
+    "maker": "同设备自拟题不计入固定信件"
+  },
+  "routes": [
+    {
+      "id": "whole",
+      "name": "关系与整体",
+      "idea": "先认清整体，再比较部分，最后在新情境里作决定。",
+      "layers": [
+        [
+          "K11"
+        ],
+        [
+          "K13"
+        ],
+        [
+          "K15"
+        ],
+        [
+          "K17"
+        ]
+      ],
+      "letters": [
+        "share",
+        "blend",
+        "meadow",
+        "offers"
+      ]
+    },
+    {
+      "id": "space",
+      "name": "空间与度量",
+      "idea": "从面积分成体积与圆两路，最后汇合到圆柱与圆锥。",
+      "layers": [
+        [
+          "K9"
+        ],
+        [
+          "K12",
+          "K14"
+        ],
+        [
+          "K18"
+        ]
+      ],
+      "letters": [
+        "field",
+        "store",
+        "round",
+        "tower"
+      ]
+    },
+    {
+      "id": "planning",
+      "name": "守恒与规划",
+      "idea": "记录数量的来去，同时检查总量、单位与限制。",
+      "layers": [
+        [
+          "K1"
+        ],
+        [
+          "K4"
+        ],
+        [
+          "K7"
+        ],
+        [
+          "K8"
+        ],
+        [
+          "K17"
+        ]
+      ],
+      "letters": [
+        "picnic",
+        "shop",
+        "ribbon",
+        "scales",
+        "offers"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "K1",
+      "title": "质量与箱数",
+      "original": "第一船物资",
+      "statement": "两种箱子的质量要分别计算再相加，同时满足总质量与箱数限制。不同搭配也可能到达同一总量。",
+      "misconception": "只比较箱数忽略质量",
+      "dependsOn": [],
+      "resourceDependsOn": [],
+      "relatedTo": [],
+      "transferTo": [
+        "K4"
+      ],
+      "letters": [
+        "picnic",
+        "shop",
+        "parade",
+        "convoy",
+        "exchange"
+      ]
+    },
+    {
+      "id": "K2",
+      "title": "有向角与方位",
+      "original": "灯塔的转身",
+      "statement": "角的大小取决于两条边张开的程度。起始边、转动方向和角度共同决定光束的方向，135°是一个钝角。",
+      "misconception": "角不需要起始边与方向",
+      "dependsOn": [],
+      "resourceDependsOn": [],
+      "relatedTo": [],
+      "transferTo": [
+        "K16"
+      ],
+      "letters": [
+        "lane",
+        "compass",
+        "lift",
+        "homing",
+        "seasons",
+        "redirect"
+      ]
+    },
+    {
+      "id": "K3",
+      "title": "并行和前后依赖",
+      "original": "等待也有用",
+      "statement": "浸泡与锯木可以同时进行，但装配必须等待二者。总耗时不是把所有时间相加，而是看依赖关系与资源是否冲突。",
+      "misconception": "所有耗时必须直接相加",
+      "dependsOn": [],
+      "resourceDependsOn": [],
+      "relatedTo": [],
+      "transferTo": [],
+      "letters": [
+        "chores",
+        "people",
+        "rest",
+        "trip",
+        "deadline",
+        "gather"
+      ]
+    },
+    {
+      "id": "K4",
+      "title": "小数金额与单位",
+      "original": "花园采购日",
+      "statement": "1.50元与0.80元可以分别按150分和80分累计，再换回元。先分组计算、再相加，结果与逐件购买一致。",
+      "misconception": "忽略小数位值与总费用",
+      "dependsOn": [
+        "K1"
+      ],
+      "resourceDependsOn": [],
+      "relatedTo": [],
+      "transferTo": [
+        "K7",
+        "K17"
+      ],
+      "letters": [
+        "shop",
+        "offers",
+        "trip",
+        "deadline",
+        "discount"
+      ]
+    },
+    {
+      "id": "K5",
+      "title": "三角形成立条件",
+      "original": "稳稳的小桥",
+      "statement": "三角形任意两边之和必须大于第三边。两边之和等于第三边时，只能摊成直线，并没有形成三角形。",
+      "misconception": "两边之和等于第三边也能成三角形",
+      "dependsOn": [],
+      "resourceDependsOn": [],
+      "relatedTo": [],
+      "transferTo": [],
+      "letters": [
+        "kite"
+      ]
+    },
+    {
+      "id": "K6",
+      "title": "轴对称",
+      "original": "另一半花纹",
+      "statement": "轴对称图形的对应点在同一条垂线上，且到对称轴距离相等。镜像不是把左侧图案原样平移到右侧。",
+      "misconception": "镜像等同于平移",
+      "dependsOn": [],
+      "resourceDependsOn": [],
+      "relatedTo": [
+        "K9"
+      ],
+      "transferTo": [],
+      "letters": [
+        "stamp",
+        "mosaic"
+      ]
+    },
+    {
+      "id": "K7",
+      "title": "长度守恒与整卷",
+      "original": "不浪费的风旗",
+      "statement": "卷数×每卷长度与段数×每段长度描述同一份材料。换单位不改变总长度；需求改变时，要重新检查整卷购买能否无余料。",
+      "misconception": "小数乘除不满足材料守恒",
+      "dependsOn": [
+        "K4"
+      ],
+      "resourceDependsOn": [],
+      "relatedTo": [],
+      "transferTo": [
+        "K8"
+      ],
+      "letters": [
+        "ribbon"
+      ]
+    },
+    {
+      "id": "K8",
+      "title": "等式与代换",
+      "original": "箱子里的秘密",
+      "statement": "总量相等不代表每一部分都相等。用“盒数×每盒质量＋配重＝右盘质量”表示关系；盒数或配重改变时，必须重建等式。",
+      "misconception": "把单只箱子与整盘质量混淆",
+      "dependsOn": [
+        "K7"
+      ],
+      "resourceDependsOn": [],
+      "relatedTo": [],
+      "transferTo": [
+        "K17"
+      ],
+      "letters": [
+        "scales",
+        "sunday",
+        "farm",
+        "origin",
+        "archive",
+        "exchange"
+      ]
+    },
+    {
+      "id": "K9",
+      "title": "底、高与面积",
+      "original": "会倾斜的田地",
+      "statement": "沿高切下三角形并平移，可以把平行四边形转化成长方形，面积是底×高。这里的高是垂直距离，不是倾斜的边长。",
+      "misconception": "把斜边当成垂直高度",
+      "dependsOn": [],
+      "resourceDependsOn": [],
+      "relatedTo": [
+        "K6"
+      ],
+      "transferTo": [
+        "K12",
+        "K14"
+      ],
+      "letters": [
+        "field",
+        "store",
+        "round",
+        "mosaic"
+      ]
+    },
+    {
+      "id": "K10",
+      "title": "共同节拍",
+      "original": "水闸的共同节拍",
+      "statement": "同时开启的时刻必须是4和6的公倍数。第一次共同开启对应最小公倍数；这里排除零拍，因为闸门已经关闭。",
+      "misconception": "共同开启时刻等于周期之和或乘积",
+      "dependsOn": [],
+      "resourceDependsOn": [],
+      "relatedTo": [],
+      "transferTo": [
+        "K11"
+      ],
+      "letters": [
+        "calendar",
+        "night",
+        "habits"
+      ]
+    },
+    {
+      "id": "K11",
+      "title": "分数参照整体",
+      "original": "一池水的去向",
+      "statement": "两个分数都以本次整批水为单位“1”。从半仓换到整仓，份额关系不变，实际水量要随整体改变。正式分配后的余水才会流向下一站。",
+      "misconception": "把剩余水当作新的单位1",
+      "dependsOn": [
+        "K12"
+      ],
+      "resourceDependsOn": [
+        "K10"
+      ],
+      "relatedTo": [],
+      "transferTo": [
+        "K13"
+      ],
+      "letters": [
+        "share",
+        "blend"
+      ]
+    },
+    {
+      "id": "K12",
+      "title": "分层与体积",
+      "original": "向上生长的水仓",
+      "statement": "底面积描述一层，体积描述所有层。长方体体积＝底面积×高。占地缩小而容量不变时，需要重新安排高度，并检查建筑限制。",
+      "misconception": "容积相同占地必然相同",
+      "dependsOn": [
+        "K9"
+      ],
+      "resourceDependsOn": [],
+      "relatedTo": [],
+      "transferTo": [
+        "K11",
+        "K18"
+      ],
+      "letters": [
+        "store",
+        "share",
+        "tank",
+        "tower",
+        "cube",
+        "basins",
+        "sealed",
+        "rise"
+      ]
+    },
+    {
+      "id": "K13",
+      "title": "部分比与份数",
+      "original": "绿洲的配水图",
+      "statement": "2:3描述部分与部分；合起来是5份，所以两部分分别占整体的2/5与3/5。扩大总量时，要保持份额关系，而不是保持两者的差。",
+      "misconception": "保持差就保持比",
+      "dependsOn": [
+        "K11"
+      ],
+      "resourceDependsOn": [],
+      "relatedTo": [],
+      "transferTo": [
+        "K15"
+      ],
+      "letters": [
+        "blend",
+        "meadow"
+      ]
+    },
+    {
+      "id": "K14",
+      "title": "圆的周长和面积",
+      "original": "圆环里的花海",
+      "statement": "圆周长＝2πr，圆面积＝πr²。半径减半，边界长度减半，面积却成为原来的1/4；长度与面积不能按同一倍数缩放。",
+      "misconception": "把半径当成直径或面积随半径线性增长",
+      "dependsOn": [
+        "K9"
+      ],
+      "resourceDependsOn": [],
+      "relatedTo": [],
+      "transferTo": [
+        "K18"
+      ],
+      "letters": [
+        "round",
+        "tower"
+      ]
+    },
+    {
+      "id": "K15",
+      "title": "百分数与整体",
+      "original": "让绿意回来",
+      "statement": "百分数把部分与整体的关系改写为每百份中的份数。60%与3/5描述同一种份额；土地总数改变时，比例相同不意味着恢复块数相同，还要核对实际用水量。",
+      "misconception": "60%就表示60块",
+      "dependsOn": [
+        "K13"
+      ],
+      "resourceDependsOn": [],
+      "relatedTo": [],
+      "transferTo": [
+        "K17"
+      ],
+      "letters": [
+        "meadow",
+        "fence",
+        "offers",
+        "prints",
+        "discount"
+      ]
+    },
+    {
+      "id": "K16",
+      "title": "有向位置与位移",
+      "original": "海平面两边",
+      "statement": "海平面作0，向上是正方向，向下是负方向。最终位置要从−3米起计算位移；到达+2米不等于只上升2米。",
+      "misconception": "忽略起点负海拔",
+      "dependsOn": [
+        "K2"
+      ],
+      "resourceDependsOn": [],
+      "relatedTo": [],
+      "transferTo": [],
+      "letters": [
+        "compass",
+        "lift",
+        "meet",
+        "chase",
+        "battery",
+        "tide",
+        "seasons"
+      ]
+    },
+    {
+      "id": "K17",
+      "title": "折扣与固定费用",
+      "original": "远航补给站",
+      "statement": "折扣以原价为整体。总费用＝折后单价×箱数＋整单运费。箱数改变时，一次性费用的影响也改变，因此“上次更省钱”不能替代这次比较。",
+      "misconception": "只比较标价或折扣不计算运费",
+      "dependsOn": [
+        "K15",
+        "K4",
+        "K8"
+      ],
+      "resourceDependsOn": [],
+      "relatedTo": [],
+      "transferTo": [],
+      "letters": [
+        "offers",
+        "parade",
+        "wall",
+        "discount"
+      ]
+    },
+    {
+      "id": "K18",
+      "title": "比例尺与圆柱圆锥",
+      "original": "最后一座水塔",
+      "statement": "比例尺先作用于长度，并须统一单位。圆柱体积＝底面积×高，圆锥体积为同底等高圆柱的1/3；桶高改变后，应重新比较体积，不能无条件套用三桶结论。",
+      "misconception": "同底等高圆锥与圆柱体积相同，或未统一比例尺单位",
+      "dependsOn": [
+        "K12",
+        "K14"
+      ],
+      "resourceDependsOn": [],
+      "relatedTo": [],
+      "transferTo": [],
+      "letters": [
+        "tower"
+      ]
+    }
+  ],
+  "anchors": [
+    {
+      "number": 19,
+      "name": "潮汐灯阵",
+      "rounds": [
+        "pattern",
+        "beacon"
+      ],
+      "visit": "gates",
+      "challenge": "relay",
+      "letters": [
+        "calendar",
+        "lights",
+        "night",
+        "channel",
+        "radio"
+      ]
+    },
+    {
+      "number": 20,
+      "name": "一笔巡岛",
+      "rounds": [
+        "tour",
+        "repair"
+      ],
+      "visit": "coves",
+      "challenge": "narrows",
+      "letters": [
+        "lane",
+        "bridges",
+        "homing",
+        "permit",
+        "redirect",
+        "islets"
+      ]
+    },
+    {
+      "number": 21,
+      "name": "林荫堤岸",
+      "rounds": [
+        "bank",
+        "loop"
+      ],
+      "visit": "rope",
+      "challenge": "cutstock",
+      "letters": [
+        "pathway",
+        "panels",
+        "fabric",
+        "biography",
+        "ribbon"
+      ]
+    },
+    {
+      "number": 22,
+      "name": "遗失的物资单",
+      "rounds": [
+        "rewind",
+        "manifest"
+      ],
+      "visit": "ledger",
+      "challenge": "customs",
+      "letters": [
+        "sunday",
+        "journal",
+        "biography",
+        "gather",
+        "origin",
+        "archive"
+      ]
+    },
+    {
+      "number": 23,
+      "name": "港口运输车队",
+      "rounds": [
+        "garage",
+        "returns"
+      ],
+      "visit": "energy",
+      "challenge": "dispatch",
+      "letters": [
+        "picnic",
+        "scales",
+        "farm",
+        "battery",
+        "convoy",
+        "exchange",
+        "lift",
+        "parade"
+      ]
+    },
+    {
+      "number": 24,
+      "name": "潮汐会船",
+      "rounds": [
+        "meet",
+        "chase"
+      ],
+      "visit": "current",
+      "challenge": "turntide",
+      "letters": [
+        "meet",
+        "drift",
+        "tide",
+        "chase"
+      ]
+    },
+    {
+      "number": 25,
+      "name": "拼接修复场",
+      "rounds": [
+        "cut",
+        "fence"
+      ],
+      "visit": "cube",
+      "challenge": "reserve",
+      "letters": [
+        "field",
+        "fence",
+        "mosaic",
+        "meadow",
+        "patrol",
+        "wall",
+        "prints",
+        "cube",
+        "museum"
+      ]
+    },
+    {
+      "number": 26,
+      "name": "水位测量台",
+      "rounds": [
+        "dive",
+        "shoal"
+      ],
+      "visit": "basins",
+      "challenge": "soundings",
+      "letters": [
+        "tank",
+        "basins",
+        "rise",
+        "sealed",
+        "store"
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "id": "pattern",
+      "name": "坏掉的灯带",
+      "method": "观察与猜想",
+      "kind": "探索",
+      "station": 19,
+      "letters": [
+        "calendar",
+        "lights",
+        "night",
+        "channel",
+        "radio"
+      ]
+    },
+    {
+      "id": "beacon",
+      "name": "谁在替灯塔值班",
+      "method": "用观测区分猜想",
+      "kind": "探索",
+      "station": 19,
+      "letters": [
+        "lights",
+        "radio"
+      ]
+    },
+    {
+      "id": "gates",
+      "name": "水闸为什么总是错过",
+      "method": "周期与起始位置",
+      "kind": "回访",
+      "station": 19,
+      "letters": [
+        "night",
+        "channel"
+      ]
+    },
+    {
+      "id": "tour",
+      "name": "哪座桥还没巡过",
+      "method": "进出配对",
+      "kind": "探索",
+      "station": 20,
+      "letters": [
+        "lane",
+        "bridges",
+        "homing",
+        "permit",
+        "redirect",
+        "islets"
+      ]
+    },
+    {
+      "id": "repair",
+      "name": "补一座桥就够吗",
+      "method": "改变条件",
+      "kind": "探索",
+      "station": 20,
+      "letters": [
+        "islets"
+      ]
+    },
+    {
+      "id": "coves",
+      "name": "两片雾中的港湾",
+      "method": "连通与反例",
+      "kind": "回访",
+      "station": 20,
+      "letters": [
+        "islets"
+      ]
+    },
+    {
+      "id": "circuit",
+      "name": "回到出发的码头",
+      "method": "封闭路线",
+      "kind": "委托",
+      "letters": [
+        "bridges",
+        "homing"
+      ]
+    },
+    {
+      "id": "maker",
+      "name": "给朋友造一座岛",
+      "method": "逆向设计",
+      "kind": "委托",
+      "letters": [],
+      "openPlay": {
+        "screen": "maker",
+        "stage": "make",
+        "title": "给朋友出题",
+        "evidence": "用 before 或 after 定义先后约束，独立走出一条合法路线后才能封信"
+      }
+    },
+    {
+      "id": "guest",
+      "name": "朋友寄来的海图",
+      "method": "用走法验证",
+      "kind": "委托",
+      "letters": [],
+      "openPlay": {
+        "screen": "maker",
+        "stage": "guest",
+        "title": "朋友的街区图",
+        "evidence": "不看出题路线，自主走通并用英语报告实际到访顺序"
+      }
+    },
+    {
+      "id": "bank",
+      "name": "堤岸的三张订单",
+      "method": "点与间隔",
+      "kind": "探索",
+      "station": 21,
+      "letters": [
+        "pathway",
+        "panels",
+        "fabric",
+        "biography"
+      ]
+    },
+    {
+      "id": "loop",
+      "name": "两头相接的堤岸",
+      "method": "边界条件",
+      "kind": "探索",
+      "station": 21,
+      "letters": [
+        "pathway",
+        "panels"
+      ]
+    },
+    {
+      "id": "rope",
+      "name": "风旗工坊借剪刀",
+      "method": "分段与动作次数",
+      "kind": "回访",
+      "station": 21,
+      "letters": [
+        "ribbon",
+        "panels",
+        "fabric"
+      ]
+    },
+    {
+      "id": "rewind",
+      "name": "最后一排货架",
+      "method": "逆向还原",
+      "kind": "探索",
+      "station": 22,
+      "letters": [
+        "sunday",
+        "journal",
+        "biography",
+        "gather"
+      ]
+    },
+    {
+      "id": "manifest",
+      "name": "散件去哪了",
+      "method": "信息是否充分",
+      "kind": "探索",
+      "station": 22,
+      "letters": [
+        "origin",
+        "journal",
+        "archive"
+      ]
+    },
+    {
+      "id": "ledger",
+      "name": "调拨单的箭头",
+      "method": "正反核对",
+      "kind": "回访",
+      "station": 22,
+      "letters": [
+        "sunday",
+        "journal"
+      ]
+    },
+    {
+      "id": "garage",
+      "name": "车库里的检修单",
+      "method": "假设与替换",
+      "kind": "探索",
+      "station": 23,
+      "letters": [
+        "picnic",
+        "scales",
+        "farm",
+        "battery",
+        "convoy",
+        "exchange"
+      ]
+    },
+    {
+      "id": "returns",
+      "name": "退回两份错单",
+      "method": "奇偶与上限",
+      "kind": "探索",
+      "station": 23,
+      "letters": [
+        "farm"
+      ]
+    },
+    {
+      "id": "energy",
+      "name": "发电站的十次记录",
+      "method": "总量与过程",
+      "kind": "回访",
+      "station": 23,
+      "letters": [
+        "lift",
+        "battery"
+      ]
+    },
+    {
+      "id": "canopy",
+      "name": "谁领了棚布",
+      "method": "三类对象与多解",
+      "kind": "委托",
+      "letters": [
+        "convoy"
+      ]
+    },
+    {
+      "id": "meet",
+      "name": "在河的哪一格碰面",
+      "method": "相向运动",
+      "kind": "探索",
+      "station": 24,
+      "letters": [
+        "meet",
+        "drift",
+        "tide"
+      ]
+    },
+    {
+      "id": "chase",
+      "name": "落在后面的快船",
+      "method": "同向追及",
+      "kind": "探索",
+      "station": 24,
+      "letters": [
+        "chase",
+        "drift"
+      ]
+    },
+    {
+      "id": "current",
+      "name": "漂走的会合点",
+      "method": "参照物与共同变化",
+      "kind": "回访",
+      "station": 24,
+      "letters": [
+        "drift",
+        "tide"
+      ]
+    },
+    {
+      "id": "cut",
+      "name": "会倾斜的田地来信",
+      "method": "等积转化",
+      "kind": "探索",
+      "station": 25,
+      "letters": [
+        "field",
+        "fence",
+        "mosaic"
+      ]
+    },
+    {
+      "id": "fence",
+      "name": "木工为什么多领了木料",
+      "method": "面积与周长",
+      "kind": "探索",
+      "station": 25,
+      "letters": [
+        "meadow",
+        "fence",
+        "patrol",
+        "wall",
+        "prints"
+      ]
+    },
+    {
+      "id": "six",
+      "name": "小木工的六格花园",
+      "method": "给边做记号",
+      "kind": "委托",
+      "letters": [
+        "prints"
+      ]
+    },
+    {
+      "id": "wall",
+      "name": "北墙可以省几根木条",
+      "method": "边界与实际用料",
+      "kind": "委托",
+      "letters": [
+        "wall",
+        "prints"
+      ]
+    },
+    {
+      "id": "cube",
+      "name": "切开后多了什么",
+      "method": "体积与外露面积",
+      "kind": "回访",
+      "station": 25,
+      "letters": [
+        "cube"
+      ]
+    },
+    {
+      "id": "dive",
+      "name": "水尺上的蓝线",
+      "method": "排水与浸没",
+      "kind": "探索",
+      "station": 26,
+      "letters": [
+        "tank",
+        "basins",
+        "rise"
+      ]
+    },
+    {
+      "id": "shoal",
+      "name": "退潮时的刻度",
+      "method": "临界条件",
+      "kind": "探索",
+      "station": 26,
+      "letters": [
+        "tank",
+        "sealed",
+        "rise"
+      ]
+    },
+    {
+      "id": "basins",
+      "name": "两座旧水仓的水痕",
+      "method": "控制变量",
+      "kind": "回访",
+      "station": 26,
+      "letters": [
+        "store",
+        "basins"
+      ]
+    },
+    {
+      "id": "patrol",
+      "name": "谁把同一格记了两次",
+      "method": "重叠与去重",
+      "kind": "委托",
+      "letters": [
+        "patrol",
+        "habits",
+        "festivals",
+        "report"
+      ]
+    },
+    {
+      "id": "triple",
+      "name": "第三支小队的脚印",
+      "method": "三组交集",
+      "kind": "委托",
+      "letters": [
+        "patrol",
+        "report"
+      ]
+    },
+    {
+      "id": "quote",
+      "name": "仓库附来的三张询价单",
+      "method": "比较整单与并列最优",
+      "kind": "委托",
+      "letters": [
+        "shop",
+        "offers",
+        "trip",
+        "deadline",
+        "discount"
+      ]
+    },
+    {
+      "id": "mail",
+      "name": "船票少印了吗",
+      "method": "有序枚举",
+      "kind": "委托",
+      "letters": [
+        "kite",
+        "friends",
+        "festivals",
+        "museum"
+      ]
+    },
+    {
+      "id": "shells",
+      "name": "灯塔的最后一束光",
+      "method": "分支检验与策略",
+      "kind": "委托",
+      "letters": [
+        "last"
+      ]
+    },
+    {
+      "id": "shifts",
+      "name": "工坊换班",
+      "method": "可行与最优",
+      "kind": "委托",
+      "letters": [
+        "chores",
+        "people",
+        "rest",
+        "trip",
+        "deadline",
+        "gather"
+      ]
+    },
+    {
+      "id": "signals",
+      "name": "两班灯手的暗号",
+      "method": "间隔观察",
+      "kind": "委托",
+      "letters": [
+        "lights",
+        "channel"
+      ]
+    },
+    {
+      "id": "relay",
+      "name": "雾里失去的一拍",
+      "method": "丢掉一条证据，结论还成立吗",
+      "kind": "进阶",
+      "station": 19,
+      "letters": [
+        "radio"
+      ]
+    },
+    {
+      "id": "narrows",
+      "name": "闸桥只开一步",
+      "method": "先判断端点，再安排过闸",
+      "kind": "进阶",
+      "station": 20,
+      "letters": [
+        "bridges",
+        "permit"
+      ]
+    },
+    {
+      "id": "cutstock",
+      "name": "看似够用的三卷绳",
+      "method": "从单卷能用多少，证明整单至少买几卷",
+      "kind": "进阶",
+      "station": 21,
+      "letters": [
+        "ribbon",
+        "fabric"
+      ]
+    },
+    {
+      "id": "customs",
+      "name": "只能查一栏的旧账",
+      "method": "从范围倒推，再用一条记录区分",
+      "kind": "进阶",
+      "station": 22,
+      "letters": [
+        "origin",
+        "archive"
+      ]
+    },
+    {
+      "id": "dispatch",
+      "name": "四种车的联运合同",
+      "method": "分类之后再比较成本",
+      "kind": "进阶",
+      "station": 23,
+      "letters": [
+        "parade",
+        "convoy"
+      ]
+    },
+    {
+      "id": "turntide",
+      "name": "转向的潮水",
+      "method": "按事件分段，区分到达时刻与工作时长",
+      "kind": "进阶",
+      "station": 24,
+      "letters": [
+        "tide"
+      ]
+    },
+    {
+      "id": "reserve",
+      "name": "木工要整本图册",
+      "method": "先找下限，再逐一放置",
+      "kind": "进阶",
+      "station": 25,
+      "letters": [
+        "prints",
+        "museum"
+      ]
+    },
+    {
+      "id": "soundings",
+      "name": "密封箱里的测量块",
+      "method": "由结果反推模型，再选择有区分力的试验",
+      "kind": "进阶",
+      "station": 26,
+      "letters": [
+        "sealed",
+        "rise"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "观察与猜想",
+      "origin": [
+        "pattern",
+        "beacon",
+        "signals",
+        "gates",
+        "relay"
+      ],
+      "letters": [
+        "calendar",
+        "lights",
+        "round",
+        "channel",
+        "radio"
+      ]
+    },
+    {
+      "name": "分类与枚举",
+      "origin": [
+        "mail",
+        "bank",
+        "patrol",
+        "triple",
+        "reserve"
+      ],
+      "letters": [
+        "kite",
+        "patrol",
+        "friends",
+        "prints",
+        "habits",
+        "festivals",
+        "museum",
+        "report"
+      ]
+    },
+    {
+      "name": "逆向还原",
+      "origin": [
+        "rewind",
+        "manifest",
+        "ledger",
+        "maker",
+        "customs"
+      ],
+      "letters": [
+        "sunday",
+        "origin",
+        "journal",
+        "archive",
+        "biography",
+        "gather"
+      ]
+    },
+    {
+      "name": "假设与替换",
+      "origin": [
+        "garage",
+        "returns",
+        "energy",
+        "canopy",
+        "dispatch"
+      ],
+      "letters": [
+        "picnic",
+        "scales",
+        "farm",
+        "battery",
+        "exchange"
+      ]
+    },
+    {
+      "name": "转化与不变量",
+      "origin": [
+        "cut",
+        "fence",
+        "wall",
+        "cube",
+        "soundings"
+      ],
+      "letters": [
+        "stamp",
+        "field",
+        "pathway",
+        "fence",
+        "mosaic",
+        "cube",
+        "wall"
+      ]
+    },
+    {
+      "name": "逻辑与举证",
+      "origin": [
+        "tour",
+        "repair",
+        "coves",
+        "circuit",
+        "guest",
+        "narrows"
+      ],
+      "letters": [
+        "lane",
+        "share",
+        "bridges",
+        "night",
+        "homing",
+        "permit",
+        "people",
+        "redirect",
+        "discount",
+        "islets"
+      ]
+    },
+    {
+      "name": "画图与建模",
+      "origin": [
+        "loop",
+        "rope",
+        "meet",
+        "chase",
+        "current",
+        "dive",
+        "shoal",
+        "basins",
+        "turntide"
+      ],
+      "letters": [
+        "compass",
+        "ribbon",
+        "store",
+        "blend",
+        "meadow",
+        "meet",
+        "chase",
+        "tank",
+        "tower",
+        "panels",
+        "drift",
+        "basins",
+        "tide",
+        "sealed",
+        "seasons",
+        "rise"
+      ]
+    },
+    {
+      "name": "优化与策略",
+      "origin": [
+        "six",
+        "quote",
+        "shifts",
+        "shells",
+        "cutstock"
+      ],
+      "letters": [
+        "shop",
+        "chores",
+        "lift",
+        "offers",
+        "last",
+        "parade",
+        "fabric",
+        "convoy",
+        "rest",
+        "trip",
+        "deadline"
+      ]
+    }
+  ],
+  "letters": [
+    {
+      "id": "lane",
+      "title": "转角的蓝信箱",
+      "zone": "松风小镇",
+      "no": "1-1",
+      "method": "逻辑与举证",
+      "links": [
+        "K2",
+        "tour"
+      ],
+      "books": [
+        "4B1",
+        "6B2",
+        "4A5",
+        "R3"
+      ],
+      "context": [],
+      "incoming": [],
+      "math": "先后约束与禁行点",
+      "english": "before · don’t go past · went",
+      "evidence": "从邮局走出一条连续、不重复的完整路线，再报告起步方向和终点",
+      "transfer": "homing"
+    },
+    {
+      "id": "stamp",
+      "title": "燕尾邮票",
+      "zone": "松风小镇",
+      "no": "1-2",
+      "method": "转化与不变量",
+      "links": [
+        "K6"
+      ],
+      "books": [
+        "4A4",
+        "4B4",
+        "R1",
+        "R4"
+      ],
+      "context": [],
+      "incoming": [],
+      "math": "对称轴与等距对应",
+      "english": "Can I use…? · both · each · there are",
+      "evidence": "交叠补全蓝色底稿，并让红星满足独立的位置要求",
+      "transfer": "mosaic"
+    },
+    {
+      "id": "picnic",
+      "title": "周末果篮",
+      "zone": "松风小镇",
+      "no": "1-3",
+      "method": "假设与替换",
+      "links": [
+        "K1",
+        "garage"
+      ],
+      "books": [
+        "4A2",
+        "4B5",
+        "R2"
+      ],
+      "context": [
+        "5A4"
+      ],
+      "incoming": [],
+      "math": "同一总质量下的多种搭配",
+      "english": "exactly · greater than · at most",
+      "evidence": "用两种整箱装货，核对箱数和质量，再比较数量",
+      "transfer": "convoy"
+    },
+    {
+      "id": "calendar",
+      "title": "恰好同一天",
+      "zone": "松风小镇",
+      "no": "1-4",
+      "method": "观察与猜想",
+      "links": [
+        "K10",
+        "pattern"
+      ],
+      "books": [
+        "4A1",
+        "4B5",
+        "5B2",
+        "6B4"
+      ],
+      "context": [],
+      "incoming": [],
+      "math": "起始日与周期的交集",
+      "english": "every · starting on · both · on June…",
+      "evidence": "提交两份完整月历和共同日期，英文报告所有交集",
+      "transfer": "night"
+    },
+    {
+      "id": "kite",
+      "title": "纸鸢的三根竹条",
+      "zone": "松风小镇",
+      "no": "1-5",
+      "method": "分类与枚举",
+      "links": [
+        "K5",
+        "mail"
+      ],
+      "books": [
+        "4B4",
+        "R1",
+        "R4"
+      ],
+      "context": [],
+      "incoming": [],
+      "math": "严格三角不等式与去重",
+      "english": "like making · different · all · each has",
+      "evidence": "试拼不同长度的杆，收齐所有不退化组合",
+      "transfer": "museum"
+    },
+    {
+      "id": "compass",
+      "title": "风标转了几次",
+      "zone": "松风小镇",
+      "no": "1-6",
+      "method": "画图与建模",
+      "links": [
+        "K2",
+        "K16"
+      ],
+      "books": [
+        "4B1",
+        "6A1",
+        "R3"
+      ],
+      "context": [],
+      "incoming": [],
+      "math": "有向转角与参照边",
+      "english": "yesterday · turned · will · faced",
+      "evidence": "区分已发生和计划中的转向，逐次标记朝向",
+      "transfer": "lift"
+    },
+    {
+      "id": "shop",
+      "title": "多一张给司机",
+      "zone": "纸鸢集市",
+      "no": "2-1",
+      "method": "优化与策略",
+      "links": [
+        "K1",
+        "K4",
+        "quote"
+      ],
+      "books": [
+        "4A6",
+        "5A4",
+        "R1"
+      ],
+      "context": [],
+      "incoming": [
+        {
+          "from": "picnic",
+          "use": "箱数决定卡片订单",
+          "kind": "resource"
+        }
+      ],
+      "math": "整单预算与有偏好的最优解",
+      "english": "each · one more · as many as possible · how much",
+      "evidence": "按果篮原单购足卡片，在预算内最大化偏爱的款式并报总价",
+      "transfer": "offers"
+    },
+    {
+      "id": "ribbon",
+      "title": "风筝尾巴的订单",
+      "zone": "纸鸢集市",
+      "no": "2-2",
+      "method": "画图与建模",
+      "links": [
+        "K7",
+        "rope",
+        "cutstock"
+      ],
+      "books": [
+        "4A4",
+        "R3"
+      ],
+      "context": [
+        "4B4",
+        "5A4"
+      ],
+      "incoming": [
+        {
+          "from": "shop",
+          "use": "两种卡片的数量决定用料与整卷数",
+          "kind": "resource"
+        }
+      ],
+      "math": "长度守恒与按卷切割",
+      "english": "May I use…? · each · as few as possible",
+      "evidence": "交实际分卷次序和刀数，核对整卷数下限",
+      "transfer": "fabric"
+    },
+    {
+      "id": "scales",
+      "title": "两台秤的秘密",
+      "zone": "纸鸢集市",
+      "no": "2-3",
+      "method": "假设与替换",
+      "links": [
+        "K8",
+        "garage"
+      ],
+      "books": [
+        "5A3",
+        "R2"
+      ],
+      "context": [],
+      "incoming": [],
+      "math": "等量代换与差值",
+      "english": "weigh · heavier than · by how much",
+      "evidence": "用同一对标签平衡两张称量单，比较单件质量",
+      "transfer": "farm"
+    },
+    {
+      "id": "sunday",
+      "title": "星期日的旧信封",
+      "zone": "纸鸢集市",
+      "no": "2-4",
+      "method": "逆向还原",
+      "links": [
+        "rewind",
+        "ledger",
+        "K8"
+      ],
+      "books": [
+        "5B4",
+        "5B3",
+        "R3"
+      ],
+      "context": [],
+      "incoming": [],
+      "math": "多步还原与库存重放",
+      "english": "sent · got · as many as · will",
+      "evidence": "还原初存，只放入已发生事件，再正向跑到盘点日",
+      "transfer": "journal"
+    },
+    {
+      "id": "farm",
+      "title": "农场的两张合照",
+      "zone": "纸鸢集市",
+      "no": "2-5",
+      "method": "假设与替换",
+      "links": [
+        "garage",
+        "returns",
+        "K8"
+      ],
+      "books": [
+        "5A3",
+        "6A3",
+        "R1"
+      ],
+      "context": [],
+      "incoming": [],
+      "math": "总数固定时的奇偶性",
+      "english": "each · which · impossible · because",
+      "evidence": "还原一张合照，用完整可达表证明另一张能否成立",
+      "transfer": "battery"
+    },
+    {
+      "id": "chores",
+      "title": "开门前的十分钟",
+      "zone": "纸鸢集市",
+      "no": "2-6",
+      "method": "优化与策略",
+      "links": [
+        "K3",
+        "shifts"
+      ],
+      "books": [
+        "5A6",
+        "R4"
+      ],
+      "context": [
+        "6B3"
+      ],
+      "incoming": [],
+      "math": "并行、依赖与最早完工",
+      "english": "before · only after · as early as possible",
+      "evidence": "排两个人的工序并标记不能压缩的先后链",
+      "transfer": "rest"
+    },
+    {
+      "id": "field",
+      "title": "会移动的花圃",
+      "zone": "花语山谷",
+      "no": "3-1",
+      "method": "转化与不变量",
+      "links": [
+        "K9",
+        "cut"
+      ],
+      "books": [
+        "6A1",
+        "R2"
+      ],
+      "context": [
+        "5B2"
+      ],
+      "incoming": [],
+      "math": "平移、边界与面积不变",
+      "english": "bottom · farther east · square metres · wide",
+      "evidence": "定高、竖切、平移，交无缺口和重叠的矩形",
+      "transfer": "mosaic"
+    },
+    {
+      "id": "store",
+      "title": "给树根让路",
+      "zone": "花语山谷",
+      "no": "3-2",
+      "method": "画图与建模",
+      "links": [
+        "K9",
+        "K12",
+        "basins"
+      ],
+      "books": [
+        "R2"
+      ],
+      "context": [
+        "5B2"
+      ],
+      "incoming": [
+        {
+          "from": "field",
+          "use": "花圃实测面积决定所需仓容",
+          "kind": "resource"
+        }
+      ],
+      "math": "分层模型与同容积异占地",
+      "english": "each · at most · up to · as much",
+      "evidence": "画两张受占地与限高约束的水仓图，再比较高度与容量",
+      "transfer": "basins"
+    },
+    {
+      "id": "share",
+      "title": "两封只差一个词的信",
+      "zone": "花语山谷",
+      "no": "3-3",
+      "method": "逻辑与举证",
+      "links": [
+        "K11",
+        "K12"
+      ],
+      "books": [
+        "5A6",
+        "R1",
+        "R4"
+      ],
+      "context": [],
+      "incoming": [
+        {
+          "from": "store",
+          "use": "正式 B 仓容积是分配的初始整体",
+          "kind": "resource"
+        }
+      ],
+      "math": "分数参照的整体",
+      "english": "original · remaining · one quarter of",
+      "evidence": "用两条取水记录回答同一分数为何会取出不同的量",
+      "transfer": "blend"
+    },
+    {
+      "id": "blend",
+      "title": "两张苗圃配方",
+      "zone": "花语山谷",
+      "no": "3-4",
+      "method": "画图与建模",
+      "links": [
+        "K11",
+        "K13"
+      ],
+      "books": [
+        "5A6",
+        "R2"
+      ],
+      "context": [],
+      "incoming": [
+        {
+          "from": "store",
+          "use": "取 B 仓容积作两份初始量",
+          "kind": "resource"
+        },
+        {
+          "from": "share",
+          "use": "两份配水条分别决定剩余量",
+          "kind": "resource"
+        }
+      ],
+      "math": "部分比与整体分配",
+      "english": "for every · twice as much · more than",
+      "evidence": "分完各自的余水，再比较两片草地的实得量",
+      "transfer": "meadow"
+    },
+    {
+      "id": "meadow",
+      "title": "窗外的绿毯",
+      "zone": "花语山谷",
+      "no": "3-5",
+      "method": "画图与建模",
+      "links": [
+        "K13",
+        "K15",
+        "fence"
+      ],
+      "books": [
+        "4B1",
+        "6A1"
+      ],
+      "context": [
+        "5B2"
+      ],
+      "incoming": [
+        {
+          "from": "blend",
+          "use": "A 草地所得水量限制铺草",
+          "kind": "resource"
+        }
+      ],
+      "math": "百分数、用水与方位限制",
+      "english": "northern · each · at least · next to",
+      "evidence": "交能被后续使用的实际铺草图和用水量",
+      "transfer": "fence"
+    },
+    {
+      "id": "pathway",
+      "title": "林场的最后一棵树",
+      "zone": "花语山谷",
+      "no": "3-6",
+      "method": "转化与不变量",
+      "links": [
+        "bank",
+        "loop"
+      ],
+      "books": [
+        "4B1",
+        "5B2",
+        "6A1"
+      ],
+      "context": [],
+      "incoming": [],
+      "math": "间隔、端点和闭环",
+      "english": "every · both ends · all the way round",
+      "evidence": "用三张树位图区分留空端点和首尾重合",
+      "transfer": "panels"
+    },
+    {
+      "id": "lift",
+      "title": "海面下的车站",
+      "zone": "星湖港口",
+      "no": "4-1",
+      "method": "优化与策略",
+      "links": [
+        "K2",
+        "K16",
+        "energy"
+      ],
+      "books": [
+        "4A5",
+        "R3"
+      ],
+      "context": [
+        "4A3"
+      ],
+      "incoming": [],
+      "math": "跨零位移与有界最短路径",
+      "english": "below · above · including · as few as possible",
+      "evidence": "交每一步都不越界的最短指令串，比较位置与位移",
+      "transfer": "seasons"
+    },
+    {
+      "id": "bridges",
+      "title": "燕子飞过十座桥",
+      "zone": "星湖港口",
+      "no": "4-2",
+      "method": "逻辑与举证",
+      "links": [
+        "tour",
+        "circuit",
+        "narrows"
+      ],
+      "books": [
+        "4A5",
+        "R3"
+      ],
+      "context": [
+        "4B1",
+        "6B2"
+      ],
+      "incoming": [],
+      "math": "按边而非按点去重",
+      "english": "every · exactly once · before · may",
+      "evidence": "走通一条带先后条件的巡桥航迹，并找齐可用起点",
+      "transfer": "permit"
+    },
+    {
+      "id": "meet",
+      "title": "迟到的红船",
+      "zone": "星湖港口",
+      "no": "4-3",
+      "method": "画图与建模",
+      "links": [
+        "meet",
+        "K16"
+      ],
+      "books": [
+        "4A3",
+        "6A1",
+        "R4"
+      ],
+      "context": [],
+      "incoming": [],
+      "math": "延迟出发与相向运动",
+      "english": "leaves · later · towards · will meet",
+      "evidence": "记录离岸间距、实际航时、首次交接的时间和地点",
+      "transfer": "drift"
+    },
+    {
+      "id": "chase",
+      "title": "顺风车追上了吗",
+      "zone": "星湖港口",
+      "no": "4-4",
+      "method": "画图与建模",
+      "links": [
+        "chase",
+        "K16"
+      ],
+      "books": [
+        "4A3",
+        "6A4",
+        "R2"
+      ],
+      "context": [],
+      "incoming": [],
+      "math": "等待与同向追及",
+      "english": "ahead · then · catch up · faster than",
+      "evidence": "比较等待和行进时的间距，定格第一次追上",
+      "transfer": "tide"
+    },
+    {
+      "id": "lights",
+      "title": "四种灯语",
+      "zone": "星湖港口",
+      "no": "4-5",
+      "method": "观察与猜想",
+      "links": [
+        "pattern",
+        "beacon",
+        "signals"
+      ],
+      "books": [
+        "R3",
+        "R5"
+      ],
+      "context": [
+        "5A5"
+      ],
+      "incoming": [],
+      "math": "有限观测与多种解释",
+      "english": "saw · could · tell apart",
+      "evidence": "留下全部可解释的机器和一次有效的灯色预报",
+      "transfer": "radio"
+    },
+    {
+      "id": "tank",
+      "title": "水面上的铅笔线",
+      "zone": "星湖港口",
+      "no": "4-6",
+      "method": "画图与建模",
+      "links": [
+        "dive",
+        "shoal",
+        "K12"
+      ],
+      "books": [
+        "R2",
+        "R4"
+      ],
+      "context": [],
+      "incoming": [],
+      "math": "浸没状态与水量守恒",
+      "english": "bottom · completely · just reach",
+      "evidence": "为三种初始水深标出末水位和石柱状态",
+      "transfer": "sealed"
+    },
+    {
+      "id": "fence",
+      "title": "木工多领了木条",
+      "zone": "月光工坊",
+      "no": "5-1",
+      "method": "转化与不变量",
+      "links": [
+        "fence",
+        "K15",
+        "cut"
+      ],
+      "books": [
+        "6A4",
+        "R2"
+      ],
+      "context": [
+        "5B2"
+      ],
+      "incoming": [
+        {
+          "from": "meadow",
+          "use": "原始地块位置成为 A 图",
+          "kind": "resource"
+        }
+      ],
+      "math": "等面积反例与实际边界",
+      "english": "always · prove wrong · more / less",
+      "evidence": "在用水和面积不变时，用两张图和读数检验全称断言",
+      "transfer": "wall"
+    },
+    {
+      "id": "patrol",
+      "title": "三本观察日记",
+      "zone": "月光工坊",
+      "no": "5-2",
+      "method": "分类与枚举",
+      "links": [
+        "patrol",
+        "triple",
+        "fence"
+      ],
+      "books": [
+        "5A3",
+        "6A3",
+        "R1",
+        "R3"
+      ],
+      "context": [],
+      "incoming": [
+        {
+          "from": "fence",
+          "use": "按 B 图的地块位置生成脚印",
+          "kind": "resource"
+        }
+      ],
+      "math": "交集、并集和恰好两队",
+      "english": "exactly two · all three · different",
+      "evidence": "叠加实际脚印，分离两队区和三队区，按地址统计",
+      "transfer": "festivals"
+    },
+    {
+      "id": "round",
+      "title": "圆窗里的月亮",
+      "zone": "月光工坊",
+      "no": "5-3",
+      "method": "观察与猜想",
+      "links": [
+        "K9",
+        "K14"
+      ],
+      "books": [
+        "R2",
+        "R5"
+      ],
+      "context": [
+        "4B4"
+      ],
+      "incoming": [],
+      "math": "缩放时周长与面积的不同变化",
+      "english": "half the radius · as much · around",
+      "evidence": "交圆窗的两份用料单，区分线与面各自的比例",
+      "transfer": "tower"
+    },
+    {
+      "id": "tower",
+      "title": "屋顶的集雨器",
+      "zone": "月光工坊",
+      "no": "5-4",
+      "method": "画图与建模",
+      "links": [
+        "K12",
+        "K14",
+        "K18"
+      ],
+      "books": [
+        "6A6",
+        "R2"
+      ],
+      "context": [],
+      "incoming": [
+        {
+          "from": "store",
+          "use": "B 仓实高决定塔高",
+          "kind": "resource"
+        },
+        {
+          "from": "round",
+          "use": "先认识半径与圆面，未抄用窗户数值",
+          "kind": "experience"
+        }
+      ],
+      "math": "比例尺、圆柱圆锥与等高条件",
+      "english": "going to · as tall as · twice as often",
+      "evidence": "从图纸还原实尺，再比较两种锥桶所需次数",
+      "transfer": "basins"
+    },
+    {
+      "id": "offers",
+      "title": "哪家店都便宜吗",
+      "zone": "月光工坊",
+      "no": "5-5",
+      "method": "优化与策略",
+      "links": [
+        "K4",
+        "K15",
+        "K17",
+        "quote"
+      ],
+      "books": [
+        "5A4",
+        "R2"
+      ],
+      "context": [],
+      "incoming": [],
+      "math": "折扣基数、整单运费与并列最优",
+      "english": "off · per order · free · charge",
+      "evidence": "三单分别计价，收齐每个数量下同为最低价的店铺",
+      "transfer": "trip"
+    },
+    {
+      "id": "origin",
+      "title": "褪色的寄件单",
+      "zone": "月光工坊",
+      "no": "5-6",
+      "method": "逆向还原",
+      "links": [
+        "manifest",
+        "customs",
+        "K8"
+      ],
+      "books": [
+        "5B3",
+        "5B4",
+        "R1",
+        "R5"
+      ],
+      "context": [],
+      "incoming": [],
+      "math": "多解还原与补充信息",
+      "english": "held · at most · exactly · did you use",
+      "evidence": "收集所有可行原单，用能区分各单的问题追问",
+      "transfer": "archive"
+    },
+    {
+      "id": "friends",
+      "title": "寄往四方的明信片",
+      "zone": "极光庆典",
+      "no": "6-1",
+      "method": "分类与枚举",
+      "links": [
+        "mail"
+      ],
+      "books": [
+        "4B6",
+        "5B3",
+        "6A2"
+      ],
+      "context": [
+        "6B1"
+      ],
+      "incoming": [],
+      "math": "有向和无向的计数",
+      "english": "each pair · every other · already",
+      "evidence": "分别登记通话与待寄明信片，扣除已有的单向记录",
+      "transfer": "museum"
+    },
+    {
+      "id": "night",
+      "title": "错过的灯光秀",
+      "zone": "极光庆典",
+      "no": "6-2",
+      "method": "逻辑与举证",
+      "links": [
+        "gates",
+        "K10",
+        "pattern"
+      ],
+      "books": [
+        "R5"
+      ],
+      "context": [
+        "5A5"
+      ],
+      "incoming": [],
+      "math": "共同周期与无解证据",
+      "english": "starting at · together · change only",
+      "evidence": "完整标记共同周期，判断是否同亮，再只改一个起点",
+      "transfer": "channel"
+    },
+    {
+      "id": "last",
+      "title": "谁拿最后一枚邮票",
+      "zone": "极光庆典",
+      "no": "6-3",
+      "method": "优化与策略",
+      "links": [
+        "shells"
+      ],
+      "books": [
+        "R5"
+      ],
+      "context": [
+        "4A1",
+        "4B4"
+      ],
+      "incoming": [],
+      "math": "对手的全部合法应答",
+      "english": "whoever · last · no matter what",
+      "evidence": "交开局与三种回应，失败时看一条真实的反例分支",
+      "transfer": "radio"
+    },
+    {
+      "id": "mosaic",
+      "title": "风筝展的彩窗",
+      "zone": "极光庆典",
+      "no": "6-4",
+      "method": "转化与不变量",
+      "links": [
+        "cut",
+        "K6",
+        "K9"
+      ],
+      "books": [
+        "4B4",
+        "6A1",
+        "R5"
+      ],
+      "context": [],
+      "incoming": [],
+      "math": "旋转、平移和无重叠覆盖",
+      "english": "northwest · turn · don’t flip",
+      "evidence": "旋转定位四片，检查覆盖、角点与排除条件",
+      "transfer": "cube"
+    },
+    {
+      "id": "cube",
+      "title": "积木邮包的切面",
+      "zone": "极光庆典",
+      "no": "6-5",
+      "method": "转化与不变量",
+      "links": [
+        "cube",
+        "K12"
+      ],
+      "books": [
+        "R4"
+      ],
+      "context": [
+        "4B4"
+      ],
+      "incoming": [],
+      "math": "切面、外露面积和体积",
+      "english": "while · apart · put back together",
+      "evidence": "分离再合拢，标出遮住的面，报两种状态的读数",
+      "transfer": "tank"
+    },
+    {
+      "id": "parade",
+      "title": "极光节的最后一班车",
+      "zone": "极光庆典",
+      "no": "6-6",
+      "method": "优化与策略",
+      "links": [
+        "K1",
+        "K17",
+        "dispatch"
+      ],
+      "books": [
+        "4A3",
+        "5A4",
+        "6A6",
+        "R4"
+      ],
+      "context": [],
+      "incoming": [
+        {
+          "from": "picnic",
+          "use": "原装箱数换为座位需求",
+          "kind": "resource"
+        },
+        {
+          "from": "tower",
+          "use": "红锥桶次数换为灯数",
+          "kind": "resource"
+        }
+      ],
+      "math": "跨单换算、满载与全部最优",
+      "english": "each time · no more than · all the cheapest",
+      "evidence": "用果篮和锥桶首投形成新订单，收齐最低价车队",
+      "transfer": "convoy"
+    },
+    {
+      "id": "homing",
+      "title": "换了顺序的返程",
+      "zone": "跨区回访",
+      "no": "R-1",
+      "method": "逻辑与举证",
+      "links": [
+        "tour",
+        "K2",
+        "circuit"
+      ],
+      "books": [
+        "4B1",
+        "4B2",
+        "6B2",
+        "R5"
+      ],
+      "context": [],
+      "incoming": [
+        {
+          "from": "lane",
+          "use": "复用同一张街区图，对照旧里程",
+          "kind": "reference"
+        }
+      ],
+      "math": "换向与次序的逆转",
+      "english": "only after · doesn’t have to",
+      "evidence": "在熟悉的地图上改走返程，重新核验必经和禁行条件",
+      "transfer": "bridges"
+    },
+    {
+      "id": "channel",
+      "title": "电视台少了半张节目单",
+      "zone": "跨区回访",
+      "no": "R-2",
+      "method": "观察与猜想",
+      "links": [
+        "signals",
+        "pattern",
+        "gates"
+      ],
+      "books": [
+        "4B5",
+        "5A5",
+        "6B3"
+      ],
+      "context": [],
+      "incoming": [
+        {
+          "from": "lights",
+          "use": "沿用分辨重复规律的经验，对照旧观测拍号",
+          "kind": "reference"
+        }
+      ],
+      "math": "交错序列的整体最小周期",
+      "english": "every other night · other nights · take turns",
+      "evidence": "补节目单，分别说明单一节目与整表的重复频率",
+      "transfer": "radio"
+    },
+    {
+      "id": "panels",
+      "title": "路边海报的挂钩",
+      "zone": "跨区回访",
+      "no": "R-3",
+      "method": "画图与建模",
+      "links": [
+        "bank",
+        "loop",
+        "rope"
+      ],
+      "books": [
+        "4B1",
+        "5B2",
+        "R1"
+      ],
+      "context": [],
+      "incoming": [
+        {
+          "from": "pathway",
+          "use": "原始树位决定可挂海报的间隔",
+          "kind": "resource"
+        }
+      ],
+      "math": "直路与环路的挂点及整包采购",
+      "english": "between · per · in a pack",
+      "evidence": "沿原树位复核相邻空段，再报采购量与剩余数",
+      "transfer": "ribbon"
+    },
+    {
+      "id": "journal",
+      "title": "日记里反过来的一行",
+      "zone": "跨区回访",
+      "no": "R-4",
+      "method": "逆向还原",
+      "links": [
+        "ledger",
+        "rewind",
+        "manifest"
+      ],
+      "books": [
+        "5B4",
+        "R3"
+      ],
+      "context": [],
+      "incoming": [
+        {
+          "from": "picnic",
+          "use": "果篮组成决定两仓出发量与可执行性",
+          "kind": "resource"
+        }
+      ],
+      "math": "一次改动与逐行反推",
+      "english": "wrote · instead of · whole · checked",
+      "evidence": "留存三份试放，区分中断、末存不同、完全吻合",
+      "transfer": "archive"
+    },
+    {
+      "id": "battery",
+      "title": "照明车的夜班",
+      "zone": "跨区回访",
+      "no": "R-5",
+      "method": "假设与替换",
+      "links": [
+        "energy",
+        "garage",
+        "K16"
+      ],
+      "books": [
+        "4A5",
+        "4A6",
+        "6B3",
+        "R4"
+      ],
+      "context": [],
+      "incoming": [
+        {
+          "from": "chores",
+          "use": "完工时刻作为值班开始，电量单独计算",
+          "kind": "reference"
+        }
+      ],
+      "math": "相同总变化与过程越界",
+      "english": "twice · never · in a row · at least",
+      "evidence": "交一份执行单和一次仅调整顺序的反例，标首个越界步骤",
+      "transfer": "lift"
+    },
+    {
+      "id": "drift",
+      "title": "水面上的集合点",
+      "zone": "跨区回访",
+      "no": "R-6",
+      "method": "画图与建模",
+      "links": [
+        "current",
+        "meet",
+        "chase"
+      ],
+      "books": [
+        "4B3",
+        "6A1",
+        "R2"
+      ],
+      "context": [],
+      "incoming": [
+        {
+          "from": "meet",
+          "use": "保留旧交接位置作对照，河段与船速独立",
+          "kind": "reference"
+        }
+      ],
+      "math": "等量漂移与相对位置",
+      "english": "still water · flows · sooner · same time",
+      "evidence": "比较两种水况下的交接时刻与地点",
+      "transfer": "tide"
+    },
+    {
+      "id": "wall",
+      "title": "不用买的那一边",
+      "zone": "跨区回访",
+      "no": "R-7",
+      "method": "转化与不变量",
+      "links": [
+        "wall",
+        "fence",
+        "K17"
+      ],
+      "books": [
+        "5A4",
+        "6A1",
+        "R2",
+        "R5"
+      ],
+      "context": [],
+      "incoming": [
+        {
+          "from": "meadow",
+          "use": "取 A 图位置复核",
+          "kind": "resource"
+        },
+        {
+          "from": "fence",
+          "use": "取 B 图位置复核",
+          "kind": "resource"
+        }
+      ],
+      "math": "固定边界与实际购买长度",
+      "english": "already · still · along · less",
+      "evidence": "沿用两张旧图，重新审核借用北墙后的付款",
+      "transfer": "prints"
+    },
+    {
+      "id": "basins",
+      "title": "同一只石盒",
+      "zone": "跨区回访",
+      "no": "R-8",
+      "method": "画图与建模",
+      "links": [
+        "basins",
+        "dive",
+        "K12"
+      ],
+      "books": [
+        "R2",
+        "R5"
+      ],
+      "context": [],
+      "incoming": [
+        {
+          "from": "store",
+          "use": "两张水仓图的底面积决定各仓涨幅",
+          "kind": "resource"
+        },
+        {
+          "from": "tank",
+          "use": "先做浸没实验，新石盒另算",
+          "kind": "experience"
+        }
+      ],
+      "math": "相同排水量与不同水位涨幅",
+      "english": "one at a time · rise by · at first",
+      "evidence": "取已建水仓副本，比较原水量和厘米计的水位变化",
+      "transfer": "sealed"
+    },
+    {
+      "id": "radio",
+      "title": "雾里漏掉的一拍",
+      "zone": "特快挑战",
+      "no": "X-1",
+      "method": "观察与猜想",
+      "links": [
+        "relay",
+        "beacon",
+        "pattern"
+      ],
+      "books": [
+        "R4",
+        "R5"
+      ],
+      "context": [],
+      "incoming": [],
+      "math": "丢失一次观测后的可辨性",
+      "english": "exactly · any one · every · either",
+      "evidence": "收齐每一组三拍，保证任意漏读一列仍能区分所有发信台",
+      "transfer": "sealed"
+    },
+    {
+      "id": "permit",
+      "title": "只开一次的七号桥",
+      "zone": "特快挑战",
+      "no": "X-2",
+      "method": "逻辑与举证",
+      "links": [
+        "narrows",
+        "tour"
+      ],
+      "books": [
+        "4A5",
+        "R1"
+      ],
+      "context": [
+        "4B1"
+      ],
+      "incoming": [],
+      "math": "指定步次与可行性证据",
+      "english": "at the step · before · each",
+      "evidence": "逐票核验，每张可用票都交一条连续完整航迹",
+      "transfer": "bridges"
+    },
+    {
+      "id": "fabric",
+      "title": "仓库里的三卷布",
+      "zone": "特快挑战",
+      "no": "X-3",
+      "method": "优化与策略",
+      "links": [
+        "cutstock",
+        "rope",
+        "bank"
+      ],
+      "books": [
+        "5A4",
+        "R5"
+      ],
+      "context": [
+        "4A4"
+      ],
+      "incoming": [],
+      "math": "总长度下限和无法满裁的证明",
+      "english": "enough · no joining · as little as possible",
+      "evidence": "圈全零余料模式，交实裁方案，判断最小加购量",
+      "transfer": "ribbon"
+    },
+    {
+      "id": "archive",
+      "title": "只能问一个问题",
+      "zone": "特快挑战",
+      "no": "X-4",
+      "method": "逆向还原",
+      "links": [
+        "customs",
+        "manifest",
+        "K8"
+      ],
+      "books": [
+        "5A4",
+        "5B5",
+        "R3",
+        "R5"
+      ],
+      "context": [
+        "6A5"
+      ],
+      "incoming": [],
+      "math": "多源逆推与区分候选",
+      "english": "after · half · one more · did you buy",
+      "evidence": "收齐原单和所有可独立区分原单的问句",
+      "transfer": "origin"
+    },
+    {
+      "id": "convoy",
+      "title": "四种车的联运合同",
+      "zone": "特快挑战",
+      "no": "X-5",
+      "method": "优化与策略",
+      "links": [
+        "dispatch",
+        "garage",
+        "canopy",
+        "K1"
+      ],
+      "books": [
+        "4A3",
+        "4A6",
+        "5A4",
+        "R4"
+      ],
+      "context": [],
+      "incoming": [],
+      "math": "多变量约束与并列最低",
+      "english": "exactly · room for · at least one of each",
+      "evidence": "分别收齐所有能运完的车队和全部最低价车队",
+      "transfer": "parade"
+    },
+    {
+      "id": "tide",
+      "title": "四分钟后转向的河",
+      "zone": "特快挑战",
+      "no": "X-6",
+      "method": "画图与建模",
+      "links": [
+        "turntide",
+        "current",
+        "meet",
+        "K16"
+      ],
+      "books": [
+        "6A1",
+        "R2"
+      ],
+      "context": [
+        "4B3"
+      ],
+      "incoming": [],
+      "math": "分时段速度与总航时",
+      "english": "for the first · then · waiting · as much as possible",
+      "evidence": "登记所有可行班次和全部最省航时班次",
+      "transfer": "drift"
+    },
+    {
+      "id": "prints",
+      "title": "木工的两本图册",
+      "zone": "特快挑战",
+      "no": "X-7",
+      "method": "分类与枚举",
+      "links": [
+        "reserve",
+        "six",
+        "wall",
+        "fence",
+        "K15"
+      ],
+      "books": [
+        "R1",
+        "R2"
+      ],
+      "context": [
+        "4B4"
+      ],
+      "incoming": [],
+      "math": "有边界的图形枚举",
+      "english": "each case · least · different position",
+      "evidence": "分别提交全围与借北墙的完整最优位置图册",
+      "transfer": "wall"
+    },
+    {
+      "id": "sealed",
+      "title": "看不见的石样",
+      "zone": "特快挑战",
+      "no": "X-8",
+      "method": "画图与建模",
+      "links": [
+        "soundings",
+        "shoal",
+        "K12"
+      ],
+      "books": [
+        "R1",
+        "R3",
+        "R4"
+      ],
+      "context": [],
+      "incoming": [],
+      "math": "反推样本与安全复测设计",
+      "english": "rose from · just once · all · without",
+      "evidence": "先筛旧水痕的全部候选，再提交合格复测初深与逐样预测",
+      "transfer": "radio"
+    },
+    {
+      "id": "people",
+      "title": "老师们的三个包裹",
+      "zone": "笔友专线",
+      "no": "P-1",
+      "method": "逻辑与举证",
+      "links": [
+        "K3",
+        "shifts"
+      ],
+      "books": [
+        "4A4",
+        "5A1",
+        "5A2",
+        "R4"
+      ],
+      "context": [],
+      "incoming": [],
+      "math": "一一对应与相对时差",
+      "english": "helpful · curly · his · her · before",
+      "evidence": "按人物特征和代词锁定对应关系，排出三次拜访",
+      "transfer": "trip"
+    },
+    {
+      "id": "biography",
+      "title": "画家写给小时候的信",
+      "zone": "笔友专线",
+      "no": "P-2",
+      "method": "逆向还原",
+      "links": [
+        "rewind",
+        "bank"
+      ],
+      "books": [
+        "5B6",
+        "6A5",
+        "R3",
+        "R4"
+      ],
+      "context": [],
+      "incoming": [],
+      "math": "时间轴、倍数和周岁边界",
+      "english": "was born · twice that age · later · you were",
+      "evidence": "用事件年表核对提问日的实足年龄，并解释理由",
+      "transfer": "sunday"
+    },
+    {
+      "id": "habits",
+      "title": "把运动日和日常分开",
+      "zone": "笔友专线",
+      "no": "P-3",
+      "method": "分类与枚举",
+      "links": [
+        "patrol",
+        "K10"
+      ],
+      "books": [
+        "4A1",
+        "4B5",
+        "5B4",
+        "6B3",
+        "6B4",
+        "R3"
+      ],
+      "context": [],
+      "incoming": [],
+      "math": "实际集合与惯常频率",
+      "english": "usually · last week · except · both",
+      "evidence": "分别记录事实，找出共同跑步日和个人运动日",
+      "transfer": "patrol"
+    },
+    {
+      "id": "rest",
+      "title": "俱乐部的健康约定",
+      "zone": "笔友专线",
+      "no": "P-4",
+      "method": "优化与策略",
+      "links": [
+        "K3",
+        "shifts"
+      ],
+      "books": [
+        "5B1",
+        "6B3",
+        "R5"
+      ],
+      "context": [
+        "5A6"
+      ],
+      "incoming": [],
+      "math": "最早点和多条等长先后链",
+      "english": "should · shouldn’t … until · less than",
+      "evidence": "排活动，交一条不能缩短的链，回答能否按时出发",
+      "transfer": "chores"
+    },
+    {
+      "id": "trip",
+      "title": "去海边的换乘票",
+      "zone": "笔友专线",
+      "no": "P-5",
+      "method": "优化与策略",
+      "links": [
+        "K3",
+        "K4",
+        "shifts",
+        "quote"
+      ],
+      "books": [
+        "4A3",
+        "4B2",
+        "4B3",
+        "6B6",
+        "R5"
+      ],
+      "context": [],
+      "incoming": [],
+      "math": "可行换乘与全程最低价",
+      "english": "before · at least · by · would like",
+      "evidence": "登记全部可换乘班次，选择全程最便宜的组合",
+      "transfer": "offers"
+    },
+    {
+      "id": "seasons",
+      "title": "行李箱里的天气表",
+      "zone": "笔友专线",
+      "no": "P-6",
+      "method": "画图与建模",
+      "links": [
+        "K16",
+        "K2"
+      ],
+      "books": [
+        "4B6",
+        "6A2",
+        "6B1",
+        "R2"
+      ],
+      "context": [],
+      "incoming": [],
+      "math": "跨零温差与比较方向",
+      "english": "colder than · warmer than · above zero",
+      "evidence": "按不同参照城市还原天气卡，再报告温差",
+      "transfer": "lift"
+    },
+    {
+      "id": "festivals",
+      "title": "秋日展签放错了吗",
+      "zone": "笔友专线",
+      "no": "P-7",
+      "method": "分类与枚举",
+      "links": [
+        "patrol",
+        "mail"
+      ],
+      "books": [
+        "5B2",
+        "6B5",
+        "R1",
+        "R3"
+      ],
+      "context": [],
+      "incoming": [],
+      "math": "交集与分类去重",
+      "english": "both · had · in common · different",
+      "evidence": "根据两次特定聚会分配展签，区分共同与独有项目",
+      "transfer": "habits"
+    },
+    {
+      "id": "museum",
+      "title": "博物馆的画框",
+      "zone": "笔友专线",
+      "no": "P-8",
+      "method": "分类与枚举",
+      "links": [
+        "mail",
+        "reserve"
+      ],
+      "books": [
+        "4B4",
+        "5A3",
+        "6A3",
+        "R1"
+      ],
+      "context": [
+        "4B2"
+      ],
+      "incoming": [],
+      "math": "角点枚举与矩形内部条件",
+      "english": "bird · mammal · at least one · but no",
+      "evidence": "逐框核对动物种类，收全符合限制的长方形位置",
+      "transfer": "prints"
+    },
+    {
+      "id": "redirect",
+      "title": "改约 · 转角处的两张便条",
+      "zone": "改约来信",
+      "no": "C-1",
+      "method": "逻辑与举证",
+      "links": [
+        "tour",
+        "K2"
+      ],
+      "books": [
+        "4B1",
+        "4B2",
+        "6B2",
+        "R3"
+      ],
+      "context": [],
+      "incoming": [
+        {
+          "from": "lane",
+          "use": "对照第一趟里程，改变停靠次序",
+          "kind": "reference"
+        }
+      ],
+      "math": "同一组地点的两种先后约束",
+      "english": "before · only after · farther",
+      "evidence": "走出两条不同次序下的最短路线，选择同义的英语改写",
+      "transfer": "homing"
+    },
+    {
+      "id": "exchange",
+      "title": "改约 · 第二车水果",
+      "zone": "改约来信",
+      "no": "C-2",
+      "method": "假设与替换",
+      "links": [
+        "K1",
+        "garage",
+        "K8"
+      ],
+      "books": [
+        "5A4",
+        "R2"
+      ],
+      "context": [
+        "4A2"
+      ],
+      "incoming": [
+        {
+          "from": "picnic",
+          "use": "第一车占用的库位限制第二车",
+          "kind": "resource"
+        }
+      ],
+      "math": "比较方向改变与共享上限",
+      "english": "another · fewer than · including",
+      "evidence": "保留首投搭配，求另一日的全部装法和最大剩余库位",
+      "transfer": "convoy"
+    },
+    {
+      "id": "deadline",
+      "title": "改约 · 码头提前关门",
+      "zone": "改约来信",
+      "no": "C-3",
+      "method": "优化与策略",
+      "links": [
+        "K3",
+        "K4",
+        "shifts",
+        "quote"
+      ],
+      "books": [
+        "4A3",
+        "4B2",
+        "4B3",
+        "6B6",
+        "R2"
+      ],
+      "context": [],
+      "incoming": [
+        {
+          "from": "trip",
+          "use": "在原可行班次表上更改截止时间，比较前后最低款",
+          "kind": "resource"
+        }
+      ],
+      "math": "严格与非严格截止时刻",
+      "english": "before · by · how much more",
+      "evidence": "调整抵达时限，登记剩余班次并重算最少追加票价",
+      "transfer": "trip"
+    },
+    {
+      "id": "discount",
+      "title": "改约 · 哪几张海报能用",
+      "zone": "改约来信",
+      "no": "C-4",
+      "method": "逻辑与举证",
+      "links": [
+        "K4",
+        "K15",
+        "K17",
+        "quote"
+      ],
+      "books": [
+        "5A4",
+        "R2"
+      ],
+      "context": [],
+      "incoming": [
+        {
+          "from": "offers",
+          "use": "上次同价收据作为对照，本次重新审核标语",
+          "kind": "reference"
+        }
+      ],
+      "math": "判断两种计价是否始终等价",
+      "english": "pay · save · off · per order",
+      "evidence": "给四份标语分别结算，区分偶尔同价和规则等价",
+      "transfer": "offers"
+    },
+    {
+      "id": "gather",
+      "title": "改约 · 赶得上合照吗",
+      "zone": "改约来信",
+      "no": "C-5",
+      "method": "逆向还原",
+      "links": [
+        "K3",
+        "shifts",
+        "rewind"
+      ],
+      "books": [
+        "5B4",
+        "R2",
+        "R3"
+      ],
+      "context": [
+        "5A1",
+        "5A2"
+      ],
+      "incoming": [
+        {
+          "from": "people",
+          "use": "用昨天的到达时刻计算今天的新约定",
+          "kind": "resource"
+        }
+      ],
+      "math": "离散时间轴与单次修复",
+      "english": "earlier · later · strictly between",
+      "evidence": "从昨天签到推出今天约定，判定后找齐单次改法",
+      "transfer": "people"
+    },
+    {
+      "id": "report",
+      "title": "改约 · 至少还是恰好",
+      "zone": "改约来信",
+      "no": "C-6",
+      "method": "分类与枚举",
+      "links": [
+        "patrol",
+        "triple"
+      ],
+      "books": [
+        "5A3",
+        "6A3",
+        "R1",
+        "R4"
+      ],
+      "context": [],
+      "incoming": [
+        {
+          "from": "fence",
+          "use": "复用原始地块生成脚印",
+          "kind": "resource"
+        },
+        {
+          "from": "patrol",
+          "use": "计算相对昨天的数量变化",
+          "kind": "resource"
+        }
+      ],
+      "math": "限制数量与限制身份",
+      "english": "at least · exactly · both … but not",
+      "evidence": "同一组足迹按两个不同的英文范围重标，比较更改前后",
+      "transfer": "festivals"
+    },
+    {
+      "id": "rise",
+      "title": "改约 · 一样的水痕吗",
+      "zone": "改约来信",
+      "no": "C-7",
+      "method": "画图与建模",
+      "links": [
+        "dive",
+        "shoal",
+        "soundings",
+        "K12"
+      ],
+      "books": [
+        "R2",
+        "R3",
+        "R5"
+      ],
+      "context": [],
+      "incoming": [
+        {
+          "from": "tank",
+          "use": "对照原水痕，这次逆向查找所有初深",
+          "kind": "reference"
+        }
+      ],
+      "math": "增量与末值的反向推理",
+      "english": "rose by · rose to · true · false",
+      "evidence": "列齐每张便条的初深，验证相容性并提交单方成立的实验",
+      "transfer": "sealed"
+    },
+    {
+      "id": "islets",
+      "title": "改约 · 海湾之间少一座桥",
+      "zone": "改约来信",
+      "no": "C-8",
+      "method": "逻辑与举证",
+      "links": [
+        "coves",
+        "repair",
+        "tour"
+      ],
+      "books": [
+        "4A5",
+        "R5"
+      ],
+      "context": [
+        "6B2"
+      ],
+      "incoming": [
+        {
+          "from": "bridges",
+          "use": "换成两片海湾，沿用按桥号巡查的规则",
+          "kind": "reference"
+        }
+      ],
+      "math": "连通性、指定起点和增边",
+      "english": "exactly once · may revisit · each",
+      "evidence": "标出能走到的旧区域，交出所有可行增桥提案的实际走法",
+      "transfer": "permit"
+    }
+  ],
+  "sources": {
+    "4A1": {
+      "book": "四年级上册",
+      "unit": 1,
+      "title": "Sports and Games",
+      "start": 2,
+      "pages": "4–5",
+      "topic": "running / roller skating，运动、喜好和频率",
+      "letters": [
+        "calendar",
+        "habits"
+      ]
+    },
+    "4A2": {
+      "book": "四年级上册",
+      "unit": 2,
+      "title": "On the Weekend",
+      "start": 12,
+      "pages": "14–15",
+      "topic": "pick fruit / on the weekend，周末活动与水果",
+      "letters": [
+        "picnic"
+      ]
+    },
+    "4A3": {
+      "book": "四年级上册",
+      "unit": 3,
+      "title": "Transportation",
+      "start": 22,
+      "pages": "24–26",
+      "topic": "by bus / by boat，读交通方式、时间和地点",
+      "letters": [
+        "trip",
+        "parade"
+      ]
+    },
+    "4A4": {
+      "book": "四年级上册",
+      "unit": 4,
+      "title": "Asking for Help",
+      "start": 38,
+      "pages": "40–41",
+      "topic": "Can I use…? / scissors / ruler，借用物品",
+      "letters": [
+        "stamp",
+        "ribbon",
+        "people"
+      ]
+    },
+    "4A5": {
+      "book": "四年级上册",
+      "unit": 5,
+      "title": "Safety",
+      "start": 48,
+      "pages": "50–52",
+      "topic": "Don’t… / wait for，区分禁止与先后要求",
+      "letters": [
+        "lane",
+        "bridges",
+        "battery"
+      ]
+    },
+    "4A6": {
+      "book": "四年级上册",
+      "unit": 6,
+      "title": "Jobs",
+      "start": 58,
+      "pages": "60–61",
+      "topic": "bus driver / worker，识别工作的执行者",
+      "letters": [
+        "shop",
+        "battery",
+        "convoy"
+      ]
+    },
+    "4B1": {
+      "book": "四年级下册",
+      "unit": 1,
+      "title": "My Neighbourhood",
+      "start": 2,
+      "pages": "5、77、80",
+      "topic": "post office / bank / turn right / next to，读街区图",
+      "letters": [
+        "lane",
+        "homing",
+        "compass"
+      ]
+    },
+    "4B2": {
+      "book": "四年级下册",
+      "unit": 2,
+      "title": "Cities",
+      "start": 12,
+      "pages": "15、77、80",
+      "topic": "station / hotel / take a bus，城市位置与换乘",
+      "letters": [
+        "homing",
+        "trip"
+      ]
+    },
+    "4B3": {
+      "book": "四年级下册",
+      "unit": 3,
+      "title": "Travel Plans",
+      "start": 22,
+      "pages": "25、80–81",
+      "topic": "want to / sea / row a boat，提取出游意图",
+      "letters": [
+        "trip",
+        "drift"
+      ]
+    },
+    "4B4": {
+      "book": "四年级下册",
+      "unit": 4,
+      "title": "Hobbies",
+      "start": 38,
+      "pages": "41、81",
+      "topic": "like doing / stamp / jigsaw puzzles，描述爱好",
+      "letters": [
+        "stamp",
+        "kite",
+        "museum"
+      ]
+    },
+    "4B5": {
+      "book": "四年级下册",
+      "unit": 5,
+      "title": "Free Time",
+      "start": 48,
+      "pages": "51、81",
+      "topic": "How often…? / twice a week / go for a picnic，频率与活动",
+      "letters": [
+        "calendar",
+        "habits",
+        "picnic"
+      ]
+    },
+    "4B6": {
+      "book": "四年级下册",
+      "unit": 6,
+      "title": "Countries",
+      "start": 58,
+      "pages": "61、81",
+      "topic": "Canada / Australia / the UK / China，国家与出发地",
+      "letters": [
+        "friends",
+        "seasons"
+      ]
+    },
+    "5A1": {
+      "book": "五年级上册",
+      "unit": 1,
+      "title": "Classmates",
+      "start": 2,
+      "pages": "2、4–5",
+      "topic": "helpful / quiet / active，用性格词识别人",
+      "letters": [
+        "people"
+      ]
+    },
+    "5A2": {
+      "book": "五年级上册",
+      "unit": 2,
+      "title": "Teachers",
+      "start": 14,
+      "pages": "16–18",
+      "topic": "has / with / teach，按外貌、角色和任教学科配对",
+      "letters": [
+        "people"
+      ]
+    },
+    "5A3": {
+      "book": "五年级上册",
+      "unit": 3,
+      "title": "Animals",
+      "start": 26,
+      "pages": "28–30",
+      "topic": "动物名称、单复数与特征描述",
+      "letters": [
+        "scales",
+        "farm",
+        "museum"
+      ]
+    },
+    "5A4": {
+      "book": "五年级上册",
+      "unit": 4,
+      "title": "Shopping Day",
+      "start": 44,
+      "pages": "46–48",
+      "topic": "How much…? / yuan，询价和选购",
+      "letters": [
+        "shop",
+        "offers",
+        "archive"
+      ]
+    },
+    "5A5": {
+      "book": "五年级上册",
+      "unit": 5,
+      "title": "TV Shows",
+      "start": 56,
+      "pages": "58–60",
+      "topic": "cartoons / news，节目偏好和播出时间",
+      "letters": [
+        "channel"
+      ]
+    },
+    "5A6": {
+      "book": "五年级上册",
+      "unit": 6,
+      "title": "Chores",
+      "start": 68,
+      "pages": "70–72",
+      "topic": "water the plants / do chores，分工与浇水",
+      "letters": [
+        "chores",
+        "share",
+        "blend"
+      ]
+    },
+    "5B1": {
+      "book": "五年级下册",
+      "unit": 1,
+      "title": "Keeping Healthy",
+      "start": 2,
+      "pages": "4、88",
+      "topic": "should / shouldn’t / wash hands，听懂健康建议和先后",
+      "letters": [
+        "rest"
+      ]
+    },
+    "5B2": {
+      "book": "五年级下册",
+      "unit": 2,
+      "title": "Special Days",
+      "start": 14,
+      "pages": "16、88",
+      "topic": "Tree Planting Day / make a poster，日期与活动安排",
+      "letters": [
+        "calendar",
+        "pathway",
+        "panels"
+      ]
+    },
+    "5B3": {
+      "book": "五年级下册",
+      "unit": 3,
+      "title": "Making Contact",
+      "start": 26,
+      "pages": "28、89",
+      "topic": "make a card / make a video call，联系手段与目的",
+      "letters": [
+        "sunday",
+        "origin",
+        "friends"
+      ]
+    },
+    "5B4": {
+      "book": "五年级下册",
+      "unit": 4,
+      "title": "Last Weekend",
+      "start": 44,
+      "pages": "46、89",
+      "topic": "last weekend / played，辨别日常与过去的活动",
+      "letters": [
+        "sunday",
+        "journal",
+        "habits"
+      ]
+    },
+    "5B5": {
+      "book": "五年级下册",
+      "unit": 5,
+      "title": "Have a Great Trip",
+      "start": 56,
+      "pages": "58、89–90",
+      "topic": "went / bought / left，旅行叙事中的过去式",
+      "letters": [
+        "archive"
+      ]
+    },
+    "5B6": {
+      "book": "五年级下册",
+      "unit": 6,
+      "title": "Growing Up",
+      "start": 68,
+      "pages": "70–72、90",
+      "topic": "was born / learned to ride a bike，成长事件与年龄",
+      "letters": [
+        "biography"
+      ]
+    },
+    "6A1": {
+      "book": "六年级上册",
+      "unit": 1,
+      "title": "In China",
+      "start": 2,
+      "pages": "4–6",
+      "topic": "east / west / north，地点、方位与经历",
+      "letters": [
+        "compass",
+        "field",
+        "meadow"
+      ]
+    },
+    "6A2": {
+      "book": "六年级上册",
+      "unit": 2,
+      "title": "Around the World",
+      "start": 14,
+      "pages": "16–18",
+      "topic": "国家、城市与地图信息",
+      "letters": [
+        "friends",
+        "seasons"
+      ]
+    },
+    "6A3": {
+      "book": "六年级上册",
+      "unit": 3,
+      "title": "Animal World",
+      "start": 26,
+      "pages": "28–30",
+      "topic": "bird / insect / mammal，读类别和特征",
+      "letters": [
+        "patrol",
+        "museum"
+      ]
+    },
+    "6A4": {
+      "book": "六年级上册",
+      "unit": 4,
+      "title": "Feelings",
+      "start": 44,
+      "pages": "46–48",
+      "topic": "worried / because，表达担心并给出原因",
+      "letters": [
+        "chase",
+        "fence"
+      ]
+    },
+    "6A5": {
+      "book": "六年级上册",
+      "unit": 5,
+      "title": "Famous People",
+      "start": 56,
+      "pages": "58–60",
+      "topic": "was / writer，过去的人物经历与职业",
+      "letters": [
+        "biography"
+      ]
+    },
+    "6A6": {
+      "book": "六年级上册",
+      "unit": 6,
+      "title": "Winter Vacation",
+      "start": 68,
+      "pages": "70–72",
+      "topic": "be going to，表示计划并核对主谓",
+      "letters": [
+        "tower",
+        "parade"
+      ]
+    },
+    "6B1": {
+      "book": "六年级下册",
+      "unit": 1,
+      "title": "Visiting Canada",
+      "start": 2,
+      "pages": "2",
+      "topic": "目的地、天气和出行准备",
+      "letters": [
+        "seasons"
+      ]
+    },
+    "6B2": {
+      "book": "六年级下册",
+      "unit": 2,
+      "title": "All Around Me",
+      "start": 12,
+      "pages": "12、63",
+      "topic": "街区图、道路方位和问路",
+      "letters": [
+        "lane",
+        "homing"
+      ]
+    },
+    "6B3": {
+      "book": "六年级下册",
+      "unit": 3,
+      "title": "Daily Life",
+      "start": 22,
+      "pages": "23、27",
+      "topic": "usually / never / should，周末频率和健康建议",
+      "letters": [
+        "habits",
+        "rest",
+        "channel"
+      ]
+    },
+    "6B4": {
+      "book": "六年级下册",
+      "unit": 4,
+      "title": "Free Time",
+      "start": 32,
+      "pages": "33",
+      "topic": "hockey / club / twice a week，社团参与频率",
+      "letters": [
+        "habits",
+        "calendar"
+      ]
+    },
+    "6B5": {
+      "book": "六年级下册",
+      "unit": 5,
+      "title": "Nature and Culture",
+      "start": 42,
+      "pages": "44–45",
+      "topic": "节日比较表，把共有活动与各自独有活动分开",
+      "letters": [
+        "festivals"
+      ]
+    },
+    "6B6": {
+      "book": "六年级下册",
+      "unit": 6,
+      "title": "Summer Vacation",
+      "start": 52,
+      "pages": "52–53",
+      "topic": "读出行计划表里的时间、交通和活动",
+      "letters": [
+        "trip"
+      ]
+    },
+    "R1": {
+      "book": "PEP 总复习",
+      "title": "易混词与问法",
+      "pages": "1",
+      "topic": "there is / there are，has / have，how much / how many",
+      "letters": [
+        "stamp",
+        "shop",
+        "origin"
+      ]
+    },
+    "R2": {
+      "book": "PEP 总复习",
+      "title": "比较的两端",
+      "pages": "2",
+      "topic": "比较级的构成、比较对象与方向",
+      "letters": [
+        "scales",
+        "seasons",
+        "fence"
+      ]
+    },
+    "R3": {
+      "book": "PEP 总复习",
+      "title": "过去式与现在分词",
+      "pages": "3",
+      "topic": "重点用 went / had / bought / drew 等过去式区分时间",
+      "letters": [
+        "lane",
+        "sunday",
+        "biography"
+      ]
+    },
+    "R4": {
+      "book": "PEP 总复习",
+      "title": "人称、数与句型",
+      "pages": "4",
+      "topic": "代词指向、主谓一致、计划和事实",
+      "letters": [
+        "people",
+        "share",
+        "parade"
+      ]
+    },
+    "R5": {
+      "book": "PEP 总复习",
+      "title": "否定与一般疑问",
+      "pages": "5",
+      "topic": "don’t / doesn’t / did / can，注意否定范围和答句",
+      "letters": [
+        "homing",
+        "mosaic",
+        "rest"
+      ]
+    }
+  },
+  "conventions": {
+    "dependsOn": "原游戏的概念先修",
+    "resourceDependsOn": "原游戏的资源先修",
+    "relatedTo": "原游戏的关联概念",
+    "transferTo": "原游戏的迁移方向",
+    "links": "新信复用的原数学结构或参照活动。并非一一移植",
+    "transfer": "完成后建议的跨场景对照，不锁关",
+    "openPlay": "自拟朋友题的出题或接题阶段，不计作固定信件",
+    "books": "教材中的词汇、句型、交际功能或比较组织方式",
+    "context": "只借用活动语境，不代表该单元的知识考查",
+    "resource": "读取正式订单或图纸",
+    "reference": "只取背景或对照数据",
+    "experience": "课程体验前置，不抄用原值"
+  }
+}
