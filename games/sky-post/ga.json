@@ -1,0 +1,75 @@
+{
+  "id": "sky-post",
+  "title": "云上邮局",
+  "subtitle": "Sky Post",
+  "domain": "小学数学思维与一年级起点小学英语四至六年级",
+  "genre": {
+    "zh-CN": "双语冒险 · 实验解谜",
+    "en": "Bilingual puzzle adventure"
+  },
+  "version": "1.0.0",
+  "entry": "game/index.html",
+  "engine": "dom",
+  "minutes": 180,
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "platforms": [
+    "desktop",
+    "phone"
+  ],
+  "orientation": "any",
+  "knowledgeGoal": "从英文来信辨认顺序、数量、比较对象和变化条件，在实景中建模、验证、反驳或找全，再用英语准确报告自己的结果。",
+  "claims": {
+    "knowledge": true,
+    "agents": false
+  },
+  "audio": {
+    "mode": "opt-in",
+    "music": false,
+    "line": "code"
+  },
+  "notext": {
+    "textDriven": true,
+    "endings": "single"
+  },
+  "world": {
+    "layout": "spatial"
+  },
+  "life": {
+    "cast": "scene",
+    "dialogue": "none",
+    "depth": "flat"
+  },
+  "ux": {
+    "consequences": "reaction",
+    "numericMeters": false,
+    "turnLimits": false,
+    "loss": "none"
+  },
+  "inputWitness": {
+    "version": 2,
+    "cases": [
+      {
+        "id": "plan-first-stop",
+        "seed": 1,
+        "events": [
+          {
+            "kind": "click",
+            "target": "[data-ga-action=\"path:4\"]"
+          }
+        ],
+        "expect": {
+          "source": "state",
+          "path": [
+            "board",
+            "path",
+            "0"
+          ],
+          "equals": 4
+        }
+      }
+    ]
+  }
+}

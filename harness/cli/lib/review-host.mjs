@@ -11,9 +11,16 @@ export const IMAGE_HOSTS = Object.freeze([...MODEL_HOSTS, 'command']);
 
 const MODEL_OUTPUT_LIMIT = 4 * 1024 * 1024;
 const BASE_ENV = /^(?:PATH|HOME|USER|LOGNAME|SHELL|LANG|LANGUAGE|LC_[A-Z_]+|TERM|TMPDIR|TMP|TEMP|SYSTEMROOT|PATHEXT)$/i;
-const AUTH = {
+const PROXY = ['HTTPS_PROXY', 'HTTP_PROXY', 'ALL_PROXY', 'NO_PROXY', 'https_proxy', 'http_proxy', 'all_proxy', 'no_proxy'];
+/** Credentials and settings each host CLI may read from the environment; nothing else is passed on. */
+export const AUTH = {
   codex: ['OPENAI_API_KEY', 'CODEX_API_KEY', 'CODEX_HOME'],
   claude: ['ANTHROPIC_API_KEY', 'CLAUDE_CODE_OAUTH_TOKEN', 'CLAUDE_CONFIG_DIR'],
+  gemini: ['GEMINI_API_KEY', 'GOOGLE_API_KEY', 'GOOGLE_CLOUD_PROJECT', 'GOOGLE_CLOUD_LOCATION', 'GOOGLE_GENAI_USE_VERTEXAI',
+    'GOOGLE_APPLICATION_CREDENTIALS', 'GEMINI_CLI_HOME', ...PROXY],
+  agy: ['GEMINI_API_KEY', 'AGY_ADC_AUTH', 'GOOGLE_CLOUD_QUOTA_PROJECT', 'GOOGLE_CLOUD_LOCATION', 'GOOGLE_GEMINI_BASE_URL',
+    'GOOGLE_APPLICATION_CREDENTIALS', ...PROXY],
+  deepseek: ['DEEPSEEK_API_KEY', 'DSH_HOME', ...PROXY],
   command: [],
 };
 
@@ -187,6 +194,8 @@ export async function askImages({ host, model, images, prompt, schema, timeout =
     writeFileSync(path.join(dir, 'schema.json'), JSON.stringify(schema));
     if (host === 'codex') return { answer: await codex(dir, files, fullPrompt, model, timeout, schema), model };
     if (host === 'claude') return await claude(dir, images, fullPrompt, model, timeout, schema);
+    if (host === 'gemini') return await gemini(dir, files, fullPrompt, model, timeout, schema);
+    if (host === 'agy') return await agy(dir, files, fullPrompt, model, timeout, schema);
     return { answer: await command(host, dir, fullPrompt, model, timeout, schema), model };
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -224,6 +233,64 @@ async function claude(dir, images, prompt, model, timeout, schema) {
   if (!(result?.subtype === 'success' && !result.is_error && result.structured_output)) throw new Error('Reviewer returned no structured answer');
   const models = Object.keys(result.modelUsage ?? {});
   return { answer: requiredKeys(result.structured_output, schema, 'review host'), model: models.length === 1 ? models[0] : model };
+}
+
+/** Arguments for a one-shot Gemini CLI call that reads the prompt on stdin and may not use tools. */
+export function geminiArgs(model) {
+  return ['-p', '', '-o', 'json', '--approval-mode', 'plan', '--skip-trust', ...(model ? ['-m', model] : [])];
+}
+
+/**
+ * Reads Gemini CLI's `-o json` output: the reply text and the one model that answered, if it names one.
+ *
+ * Returns:
+ *   `{ text, model }`, where model is the requested model when it answered, else the only model listed.
+ */
+export function geminiReply(stdout, requested) {
+  const { response, error, stats } = JSON.parse(stdout);
+  if (error || typeof response !== 'string') throw new Error(`gemini returned no answer${error?.message ? `: ${error.message}` : ''}`);
+  const models = Object.keys(stats?.models ?? {});
+  const text = response.trim().match(/^```(?:json)?\s*([\s\S]*?)\s*```$/)?.[1] ?? response.trim();
+  return { text, model: requested && models.includes(requested) ? requested : models.length === 1 ? models[0] : undefined };
+}
+
+async function gemini(dir, files, prompt, model, timeout, schema) {
+  // `@path` inlines each image into the request before the model runs, so no tool call is needed.
+  const input = `${prompt}\n\n${files.map((file, index) => `Image ${index + 1}: @${file}`).join('\n')}\n`;
+  const { error, stdout } = await run('gemini', geminiArgs(model), { cwd: dir, env: environment('gemini'), timeout, input });
+  if (error) throw new Error(error.killed ? `The model reviewer timed out after ${timeout} ms` : 'The model reviewer failed. Run `gemini` once to sign in');
+  let reply;
+  try { reply = geminiReply(stdout, model); }
+  catch (cause) { throw new Error(`Reviewer returned no structured answer (${cause.message})`); }
+  return { answer: requiredKeys(JSON.parse(reply.text), schema, 'gemini'), model: reply.model };
+}
+
+/** Arguments for a one-shot Antigravity CLI call in plan mode; the prompt is an argument, not stdin. */
+export function agyArgs(prompt, { model, schemaFile } = {}) {
+  return ['-p', prompt, '--output-format', 'json', '--mode', 'plan', '--disable-slash-commands',
+    ...(schemaFile ? ['--json-schema', schemaFile] : []), ...(model ? ['--model', model] : [])];
+}
+
+/** Reads Antigravity CLI's `--output-format json` result: the structured output when a schema was given, else the reply text. */
+export function agyReply(stdout) {
+  const { status, response, structured_output: structured, error } = JSON.parse(stdout);
+  if (status !== 'SUCCESS') throw new Error(`agy run ended ${status ?? 'without a status'}${error ? `: ${error.message ?? error}` : ''}`);
+  if (structured && typeof structured === 'object') return { value: structured };
+  // A tool call that headless mode had to deny leaves an empty reply.
+  if (typeof response !== 'string' || !response.trim()) throw new Error('agy returned an empty reply');
+  return { text: response.trim().match(/^```(?:json)?\s*([\s\S]*?)\s*```$/)?.[1] ?? response.trim() };
+}
+
+async function agy(dir, files, prompt, model, timeout, schema) {
+  // Print mode takes text only, so the agent opens each image with its own file viewer; plan mode keeps it read-only.
+  const input = `${prompt}\nOpen each image with your file viewing tool and look at it yourself before answering. Do not run commands or scripts.\n`;
+  const { error, stdout } = await run('agy', agyArgs(input, { model, schemaFile: 'schema.json' }), { cwd: dir, env: environment('agy'), timeout });
+  if (error) throw new Error(error.killed ? `The model reviewer timed out after ${timeout} ms` : 'The model reviewer failed. Run `agy` once to sign in');
+  let reply;
+  try { reply = agyReply(stdout); }
+  catch (cause) { throw new Error(`Reviewer returned no structured answer (${cause.message})`); }
+  // The CLI does not name the model in its result; it rejects an unknown --model rather than falling back.
+  return { answer: requiredKeys(reply.value ?? JSON.parse(reply.text), schema, 'agy'), model };
 }
 
 async function command(host, dir, prompt, model, timeout, schema) {

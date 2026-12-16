@@ -5,10 +5,10 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { checkManifest } from '../lib/assets.mjs';
+import { checkManifest } from '../../tools/assets.mjs';
 import { playableIdentity } from '../lib/blind.mjs';
 import { verificationDigest } from '../lib/registry.mjs';
-import { loadPackage } from '../lib/runtime.mjs';
+import { loadPackage } from '../../core/runtime.mjs';
 import { listStylePacks } from '../lib/styles.mjs';
 
 const repo = fileURLToPath(new URL('../../../', import.meta.url));
@@ -84,7 +84,7 @@ test('session --run explains explicit package trust before executing the selecte
 
   const trustedManual = ga(['session', 'review', root, '--host', 'manual', '--run', '--trusted-package'], env);
   assert.notEqual(trustedManual.status, 0);
-  assert.match(trustedManual.stderr, /--run requires --host codex, claude, workbuddy or command/);
+  assert.match(trustedManual.stderr, /--run requires --host codex, claude, workbuddy, gemini, agy, deepseek or command/);
   assert.equal(existsSync(marker), false);
 
   const trustedStudio = ga([...studio, '--trusted-package'], env);

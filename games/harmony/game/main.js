@@ -694,7 +694,7 @@
       fx.parts = []; fx.burst = 0; fx.stamp = null;
       shown.hype = S().hype; shown.tips = S().tips;
       for (const a of [...Object.values(cast), ...fans]) { a.pose = 'idle'; a.revision += 1; a.until = 0; }
-      resultEl.hidden = true; delete html.dataset.ended;
+      resultEl.hidden = true; delete html.dataset.ended; feedback.textContent = '';
       lastPadIds = ''; placePads(); renderHud();
       if (ev === 'reset' && S().bar === 0) say([{ speaker: 'otis', to: 'mina', key: 'coach.first', vars: { note: `${noteName(S().bars[0].sop, keyOf(S().bars[0]))} (${letter(S().bars[0].sop, keyOf(S().bars[0]))})` }, duration: Infinity }], { replace: true });
       return;
@@ -743,6 +743,8 @@
   });
   window.addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+    // A focused pad keeps the shortcuts (clicking a pad leaves focus on it); other buttons get the key.
+    if ((e.key === ' ' || e.key === 'Enter') && document.activeElement?.closest('button') && !padLayer.contains(document.activeElement)) return;
     const k = e.code === 'Space' ? 'Space' : e.key;
     const b = [...padLayer.querySelectorAll('[data-ga-action]')].find((x) => x.getAttribute('aria-keyshortcuts') === k);
     if (!b) return;

@@ -1,16 +1,17 @@
 import assert from 'node:assert/strict';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import * as THREE from '../../kits/engine-templates/3d/game/assets/three/three.module.js';
-import { boxEntry, makeCameraRig, terrainEntry } from '../../skills/ga-build/kit/three/camera.js';
-import { advanceBody, gaitWeights, groundAt, MOTION, moveCommand, startBody } from '../../skills/ga-build/kit/three/controller.js';
-import { COURSES, createCourse, stepCourse } from '../../skills/ga-build/kit/three/course-layouts.js';
-import { openBrowser, serve } from '../lib/runtime.mjs';
+import { launchGameHeaders } from '../../../gamehub/launch-catalog.mjs';
+import * as THREE from '../../../modes/guided/starters/3d/game/assets/three/three.module.js';
+import { boxEntry, makeCameraRig, terrainEntry } from '../../../modes/guided/skills/ga-build/kit/three/camera.js';
+import { advanceBody, gaitWeights, groundAt, MOTION, moveCommand, startBody } from '../../../modes/guided/skills/ga-build/kit/three/controller.js';
+import { COURSES, createCourse, stepCourse } from '../../../modes/guided/skills/ga-build/kit/three/course-layouts.js';
+import { openBrowser, serve } from '../../core/runtime.mjs';
 import { ownedResources } from './owned-resources.mjs';
 
-const starter = fileURLToPath(new URL('../../kits/engine-templates/3d/', import.meta.url));
+const starter = fileURLToPath(new URL('../../../modes/guided/starters/3d/', import.meta.url));
 const run = (world, state, count, command) => {
   for (let tick = 0; tick < count; tick++) state = advanceBody(world, state, command);
   return state;
@@ -344,4 +345,23 @@ test('both traveler scenes replay actual keyboard, mouse and touch commands in N
 
   t.diagnostic(JSON.stringify(summary));
   if (evidence) await writeFile(path.join(evidence, 'replays.json'), JSON.stringify({ summary, traces, shots: Object.fromEntries(shots) }, null, 2));
+});
+
+test('the traveler keeps its embedded texture under the GameHub game policy', { timeout: 60000 }, async (t) => {
+  const own = ownedResources(t);
+  const entry = await readFile(path.join(starter, 'game/traverse/index.html'), 'utf8');
+  const server = await own(() => serve(starter, { responseHeaders: launchGameHeaders('http://localhost', entry) }),
+    (server) => server.close());
+  const browser = await own(openBrowser, (browser) => browser.close());
+  const page = await browser.newPage();
+  await page.addInitScript(() => {
+    window.refused = [];
+    document.addEventListener('securitypolicyviolation', (event) => {
+      window.refused.push(`${event.effectiveDirective} ${event.blockedURI}`);
+    });
+  });
+  await page.goto(`${server.base}/game/traverse/index.html?scene=room&lang=en&inspect=1`);
+  await page.waitForFunction(() => window.__TRAVELER__?.()?.frame, null, { timeout: 20000, polling: 100 });
+  // GLTFLoader reads an image stored inside a GLB through a blob: URL.
+  assert.deepEqual(await page.evaluate(() => window.refused), []);
 });

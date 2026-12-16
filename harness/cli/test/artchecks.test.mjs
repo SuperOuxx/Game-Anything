@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { artLiveChecks, artScreenshotChecks, compareArtImages, evaluateArtFrames, measureArtFrame } from '../lib/artchecks.mjs';
-import { loadPackage, openBrowser, serve } from '../lib/runtime.mjs';
+import { loadPackage, openBrowser, serve } from '../../core/runtime.mjs';
 
 const fixture = fileURLToPath(new URL('./fixtures/art-checks/', import.meta.url));
 let browser, server;
@@ -171,4 +171,16 @@ test('artScreenshotChecks reads the package board, palette and latest round; A5 
   assert.equal(shot.offPaletteShare, 0.5);
   assert.equal(shot.A5.meetsOffPaletteTarget, false);
   assert.equal(shot.A14.meetsDetailTarget, false);
+});
+
+test('A18 fails frames whose scene audit reports a failure and ignores warnings', () => {
+  const frame = (id, sceneAudit) => ({ id, canvases: [], stageCanvases: [], outsideShare: 0, panels: [], sceneAudit,
+    motion: { movingShare: 0.05, movingCells: 9 } });
+  const clean = evaluateArtFrames([frame('a', { ok: true, issues: [{ severity: 'warn', code: 'back-turned', message: 'only the back shows' }] })]);
+  assert.equal(clean.details.checks.A18.status, 'PASS');
+  const broken = evaluateArtFrames([frame('b', { ok: false, issues: [{ severity: 'fail', code: 'hidden-face', message: 'the face of "vendor" is hidden behind "stall"' }] })]);
+  assert.equal(broken.details.checks.A18.status, 'FAIL');
+  assert.match(broken.summary ?? broken.message ?? JSON.stringify(broken), /hidden behind "stall"/);
+  const plain = evaluateArtFrames([frame('c', null)]);
+  assert.equal(plain.details.checks.A18.status, 'PASS');
 });

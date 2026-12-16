@@ -37,7 +37,7 @@ test('all independent session kinds launch fresh in the desktop host and keep th
     assert.deepEqual(cmd.env, { CODEBUDDY_FORCE_LITE_WB_BUNDLE: '1' });
     const dirs = ['playwright', 'playwright-core'].map((pkg) => path.dirname(require.resolve(`${pkg}/package.json`)));
     dirs.push(path.join(ctx.repo, 'harness/cli', 'lib'));
-    if (kind !== 'blind') dirs.push(path.join(ctx.repo, 'harness/skills'), path.join(ctx.repo, 'harness/cli'));
+    if (kind !== 'blind') dirs.push(path.join(ctx.repo, 'modes/guided/skills'), path.join(ctx.repo, 'harness/cli'));
     assert.deepEqual(cmd.args, [
       '-p', '--allowedTools', 'Bash,Read,Write,Edit,Glob,Grep',
       '--add-dir', ...dirs,
@@ -229,4 +229,86 @@ test('command review sessions stage valid stdout JSON and leave malformed respon
   assert.equal(existsSync(outfile), false);
   assert.equal(await runSession({ promptFile, cmd: command('good'), out: outfile }), 0);
   assert.deepEqual(JSON.parse(readFileSync(outfile, 'utf8')), { prompt: 'Review these screenshots.', verdict: 'pass' });
+});
+
+// Stub `gemini` and `dsh` executables record what a review session hands them; CI never calls the real CLIs.
+function stubHostBins(t) {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'ga host bins '));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const sh = (value) => `'${value.replaceAll("'", `'\\''`)}'`;
+  writeFileSync(path.join(dir, 'stub.cjs'), `require('fs').writeFileSync(process.env.GA_STUB_OUT, JSON.stringify({
+    cwd: process.cwd(), args: process.argv.slice(2), key: process.env.DEEPSEEK_API_KEY ?? process.env.GEMINI_API_KEY ?? null,
+    proxy: process.env.HTTPS_PROXY ?? null, mode: process.env.DSH_PERMISSION_MODE ?? null, leak: process.env.GA_TEST_UNRELATED_HOST_ENV ?? null }));`);
+  for (const bin of ['gemini', 'agy', 'dsh']) {
+    writeFileSync(path.join(dir, bin), `#!/bin/sh\nGA_STUB_OUT=${sh(path.join(dir, bin + '.json'))} exec ${sh(process.execPath)} ${sh(path.join(dir, 'stub.cjs'))} "$@"\n`, { mode: 0o755 });
+  }
+  const saved = Object.fromEntries(['PATH', 'GEMINI_API_KEY', 'DEEPSEEK_API_KEY', 'HTTPS_PROXY', 'GA_TEST_UNRELATED_HOST_ENV', 'GA_DSH_PROVIDER']
+    .map((key) => [key, process.env[key]]));
+  t.after(() => { for (const [key, value] of Object.entries(saved)) if (value === undefined) delete process.env[key]; else process.env[key] = value; });
+  Object.assign(process.env, { PATH: dir + path.delimiter + process.env.PATH, GEMINI_API_KEY: 'test-gemini', DEEPSEEK_API_KEY: 'test-deepseek',
+    HTTPS_PROXY: 'http://127.0.0.1:9', GA_TEST_UNRELATED_HOST_ENV: 'not-for-hosts' });
+  delete process.env.GA_DSH_PROVIDER;
+  return (bin) => JSON.parse(readFileSync(path.join(dir, bin + '.json'), 'utf8'));
+}
+
+test('gemini review sessions run headless with approvals off, the shared folders and the prompt after -p', async (t) => {
+  const seen = stubHostBins(t);
+  const cwd = mkdtempSync(path.join(os.tmpdir(), 'ga gemini session '));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const promptFile = path.join(cwd, 'review.prompt.md');
+  const prompt = 'Play it and write "verdict.json".\n';
+  writeFileSync(promptFile, prompt);
+  const repo = path.join(cwd, 'repo');
+  const cmd = sessionCommand('gemini', cwd, promptFile, path.join(cwd, 'last.md'), repo, 'review', 'gemini-test');
+  assert.equal(cmd.bin, 'gemini');
+  const dirs = cmd.args[cmd.args.indexOf('--include-directories') + 1].split(',');
+  assert.ok(dirs.includes(path.join(repo, 'modes/guided/skills')) && dirs.includes(path.join(repo, 'harness/cli', 'lib')));
+  assert.deepEqual(cmd.args.slice(-3), ['-m', 'gemini-test', '-p']);
+  assert.ok(cmd.args.includes('--skip-trust') && cmd.args.join(' ').includes('--approval-mode yolo'));
+  assert.match(cmd.shell, /'-p' "\$\(cat '/);
+  assert.equal(await runSession({ promptFile, cmd }), 0);
+  const run = seen('gemini');
+  assert.deepEqual([run.cwd, run.args.at(-1), run.key, run.proxy, run.leak], [realpathSync(cwd), prompt, 'test-gemini', 'http://127.0.0.1:9', null]);
+  const blind = sessionCommand('gemini', cwd, promptFile, path.join(cwd, 'last.md'), repo, 'blind');
+  assert.ok(!blind.args.join(',').includes(path.join(repo, 'modes/guided/skills')));
+});
+
+test('deepseek review sessions boot the headless profile with full access and pin the model through a patch', async (t) => {
+  const seen = stubHostBins(t);
+  const cwd = mkdtempSync(path.join(os.tmpdir(), 'ga dsh session '));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const promptFile = path.join(cwd, 'review.prompt.md');
+  const prompt = 'Review the build.\n';
+  writeFileSync(promptFile, prompt);
+  const cmd = sessionCommand('deepseek', cwd, promptFile, path.join(cwd, 'last.md'), cwd, 'review', 'deepseek-pro');
+  const patch = path.join(cwd, 'dsh-model.yml');
+  assert.deepEqual([cmd.bin, cmd.args], ['dsh', ['--profile', 'headless', '--patch', patch]]);
+  assert.equal(readFileSync(patch, 'utf8'), '- id: agent-default-model\n  config:\n    provider: deepseek-official\n    model: "deepseek-pro"\n');
+  assert.match(cmd.shell, /^cd .* && DSH_PERMISSION_MODE='danger-full-access' 'dsh' /);
+  assert.equal(await runSession({ promptFile, cmd }), 0);
+  const run = seen('dsh');
+  assert.deepEqual([run.args, run.key, run.mode, run.leak], [[...cmd.args, prompt], 'test-deepseek', 'danger-full-access', null]);
+  const unpinned = sessionCommand('deepseek', cwd, promptFile, path.join(cwd, 'last.md'), cwd, 'blind');
+  assert.deepEqual(unpinned.args, ['--profile', 'headless']);
+});
+
+test('agy review sessions approve their own tools, add the shared folders and take the prompt after -p', async (t) => {
+  const seen = stubHostBins(t);
+  const cwd = mkdtempSync(path.join(os.tmpdir(), 'ga agy session '));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const promptFile = path.join(cwd, 'review.prompt.md');
+  const prompt = 'Play it and write "verdict.json".\n';
+  writeFileSync(promptFile, prompt);
+  const repo = path.join(cwd, 'repo');
+  const cmd = sessionCommand('agy', cwd, promptFile, path.join(cwd, 'last.md'), repo, 'review', 'gemini-test-high');
+  assert.equal(cmd.bin, 'agy');
+  assert.equal(cmd.args[0], '--dangerously-skip-permissions');
+  const added = cmd.args.flatMap((arg, index) => cmd.args[index - 1] === '--add-dir' ? [arg] : []);
+  assert.ok(added.includes(path.join(repo, 'modes/guided/skills')) && added.includes(path.join(repo, 'harness/cli', 'lib')));
+  assert.deepEqual(cmd.args.slice(-3), ['--model', 'gemini-test-high', '-p']);
+  assert.equal(await runSession({ promptFile, cmd }), 0);
+  const run = seen('agy');
+  assert.deepEqual([run.cwd, run.args.at(-1), run.proxy, run.leak], [realpathSync(cwd), prompt, 'http://127.0.0.1:9', null]);
+  const blind = sessionCommand('agy', cwd, promptFile, path.join(cwd, 'last.md'), repo, 'blind');
+  assert.ok(!blind.args.includes(path.join(repo, 'modes/guided/skills')));
 });

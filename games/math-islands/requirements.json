@@ -1,0 +1,75 @@
+{
+  "version": 2,
+  "frozen": true,
+  "userWords": "参考 [https://github.com/HKUDS/Game-Anything](https://github.com/HKUDS/Game-Anything)\n我已 执行 Npm install。根据上传的小学数学教材，开发一款游戏，围绕教材核心知识点，循序渐进地引导玩家，培养玩家的数学思维，注意：提示不能直接，要多给玩家思考的空间",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "独立浏览器数学游戏，参照Game-Anything接口，真实点击可玩。",
+      "source": "user",
+      "quote": "开发一款游戏",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "start",
+          "a-plus"
+        ],
+        "expect": "s.values.a === 1"
+      }
+    },
+    {
+      "id": "R2",
+      "text": "围绕六册核心知识，6区18站、关键站两轮共28次实验；按明确知识或资源依赖解锁，保留教材章节页码。",
+      "source": "user",
+      "quote": "根据上传的小学数学教材",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R3",
+      "text": "循序渐进，通过试错后果与成功复盘培养约束、不变量及迁移思考。",
+      "source": "user",
+      "quote": "循序渐进地引导玩家，培养玩家的数学思维",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R4",
+      "text": "三层自选提示，不提供精确操作、算式或答案，不改变玩家方案。",
+      "source": "user",
+      "quote": "提示不能直接，要多给玩家思考的空间",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "start",
+          "hint",
+          "hint",
+          "hint"
+        ],
+        "expect": "s.hintTier === 3 && s.values.a === 0 && s.values.b === 0 && !s.solved"
+      }
+    },
+    {
+      "id": "R5",
+      "text": "默认中文，本地进度、撤销、暂停、键盘与触屏，单HTML离线交付，无外部服务。",
+      "source": "user",
+      "assumed": true,
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R6",
+      "text": "三条相交知识主线、跨关资源与变式验证；前次成功方案不能无条件照搬，地图显示联系与前置。",
+      "source": "user",
+      "quote": "按你建议的实施",
+      "check": {
+        "kind": "play"
+      }
+    }
+  ]
+}

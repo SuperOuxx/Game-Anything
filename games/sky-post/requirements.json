@@ -1,0 +1,85 @@
+{
+  "version": 2,
+  "frozen": true,
+  "userWords": "开发一款新游戏：融合数学和英语的学习。提取 math-islands 游戏考察、培养的数学思维、知识点和知识点间的关系，融合上传的小学英语教材的知识点，新开发一款同时培养玩家数学和英语的能力与思维的游戏。\n注意：循序渐进，但难度不能太低，提示不能太直接。参考 [@优化 math-islands 扩展方案](thread://01a2776f-3a6f-73a1-8005-07b7022966c6?hostId=local) 中的规则和注意事项。",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "独立的双语游戏，读英文委托后在同一场景中实际操作和提交数学方案。",
+      "source": "user",
+      "quote": "开发一款新游戏：融合数学和英语的学习。",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "start",
+          "path:4"
+        ],
+        "expect": "s.active === \"lane\" && s.stage === \"board\" && s.board.path[0] === 4"
+      }
+    },
+    {
+      "id": "R2",
+      "text": "从原游戏的知识和探索关系数据提取概念前置、资源前置、关联、迁移和思维路径，提供与来信的对照索引。",
+      "source": "user",
+      "quote": "提取 math-islands 游戏考察、培养的数学思维、知识点和知识点间的关系",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R3",
+      "text": "从六册英语和总复习中选取词汇、句型和交际功能，保留教材页码，并区分直接练习和题材借用。",
+      "source": "user",
+      "quote": "融合上传的小学英语教材的知识点",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R4",
+      "text": "英语条件决定建模，玩家通过后要用英文报告本次结果，接受符合记录的回信。",
+      "source": "user",
+      "quote": "同时培养玩家数学和英语的能力与思维",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R5",
+      "text": "按六个邮区递进，逐步要求找全、反例、优化和跨任务迁移，提供无需清空主线就可直接挑战的特快任务。",
+      "source": "user",
+      "quote": "循序渐进，但难度不能太低",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R6",
+      "text": "三层线索逐次自选，只提示观察、联系与表征，不改方案，不提前揭示答案。",
+      "source": "user",
+      "quote": "提示不能太直接",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "start",
+          "path:4",
+          "hint",
+          "hint",
+          "hint"
+        ],
+        "expect": "s.hintTier === 3 && s.stage === \"board\" && s.board.path.length === 1 && s.board.path[0] === 4"
+      }
+    },
+    {
+      "id": "R7",
+      "text": "保留错误现场和探索工具，首投留档，重玩不改下游，揭示方法在投递后。",
+      "source": "user",
+      "quote": "参考 [@优化 math-islands 扩展方案](thread://01a2776f-3a6f-73a1-8005-07b7022966c6?hostId=local) 中的规则和注意事项。",
+      "check": {
+        "kind": "play"
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "goal": "Clear a three-gate dispatch line by balancing window length, green shares and arrival offsets against limited staging space.",
+  "player": "A dispatcher who can retime shared release windows as demand changes.",
+  "rules": [
+    {
+      "id": "K1",
+      "kind": "skill",
+      "statement": "Every cycle spends two fixed switching intervals. Raising the cycle cuts the fraction lost to switching but lengthens the red waits. Estimate a compromise with (3 × lostPerPhase + 5) / (1 − Y), where Y is the largest sum of critical phase flow ratios.",
+      "misconception": "Choose the shortest or longest cycle regardless of demand.",
+      "source": "Fictional yard timing specification v1, game/data/rules.json fields cycle and lostPerPhase, and rules implementation webster().",
+      "sourceId": "yard-spec",
+      "section": "Cycle and switching losses",
+      "boundary": "fictionalised",
+      "boundaryNote": "An edit heuristic based on the larger of observed and scheduled flow. It does not account for all storage constraints.",
+      "dependsOn": [],
+      "verification": "Seed 1, first window on the default table: run at the 60 s cycle gives a 14.3 s average wait; cycle-down twice (40 s) and then run gives 11.8 s and cuts Bisque's main-line peak from 4.9 to 3.4 carts per lane."
+    },
+    {
+      "id": "K2",
+      "kind": "skill",
+      "statement": "The two directions in each phase share the same effective green time. The busiest direction per lane determines demand for that phase. Capacity is saturation × lanes × effective green / cycle. The unserved load carries over.",
+      "misconception": "Split green time evenly even when one phase has a higher critical flow per lane.",
+      "source": "Fictional yard timing specification v1, game/data/rules.json fields lanes, saturation and split, and rules implementation approach().",
+      "sourceId": "yard-spec",
+      "section": "Lanes, saturation and green split",
+      "boundary": "fictionalised",
+      "boundaryNote": "The simulation treats each lane equally and settles demand in aggregate at the end of the window.",
+      "dependsOn": [],
+      "verification": "Seed 1, first window on the default table: run alone gives a 14.3 s average wait; main-0 then run gives 12.9 s; cross-0 then run gives 16.4 s."
+    },
+    {
+      "id": "K3",
+      "kind": "skill",
+      "statement": "A crew released upstream reaches the next gate after link distance divided by progression speed. Matching the offset to that travel time maximizes the share arriving on green.",
+      "misconception": "Open every downstream gate in sync with its upstream neighbor, regardless of travel time.",
+      "source": "Fictional yard timing specification v1, game/data/rules.json field progressionSpeed and junction link, and rules implementation arrivalsOnGreen().",
+      "sourceId": "yard-spec",
+      "section": "Link length, progression speed and offsets",
+      "boundary": "fictionalised",
+      "boundaryNote": "Only forward through traffic gets progression. Its arrival fraction follows a circular cosine interpolation.",
+      "dependsOn": [
+        "K2"
+      ],
+      "verification": "Seed 1 on the default table: after two windows with no edits Glaze opens with a 15 s travel time and a 0 s offset. Run gives 43% of arrivals on green; late-1 twice (10 s offset) then run gives 85% and records a green wave."
+    },
+    {
+      "id": "K4",
+      "kind": "skill",
+      "statement": "Staging capacity per lane is the floor of block length divided by metres per vehicle. A peak above capacity warns. Overflow in any approach in the immediately following window closes the yard. Finishing the shift also requires meeting its average delay limit.",
+      "misconception": "Keep a plan that lets the queues outgrow their staging space because they can wait for another cycle.",
+      "source": "Fictional yard timing specification v1, game/data/rules.json fields metresPerUnit, junction blocks and delayLimit, and rules implementation simulatePeriod().",
+      "sourceId": "yard-spec",
+      "section": "Storage and delay limits",
+      "boundary": "fictionalised",
+      "boundaryNote": "The average is arrival-weighted. In-cycle peaks drive a two-window deadlock rule. The model is authored for play.",
+      "dependsOn": [
+        "K2"
+      ],
+      "verification": "Seed 1 on the default table: seven windows with no edits overflow Bisque's main-line staging in window 7 (peak 37.3 against 25 carts per lane) and set the warning; the eighth unedited window overflows again and closes the yard. From the window-7 start, main-0, main-1 and main-2 lower Bisque's peak to 26.7."
+    }
+  ]
+}

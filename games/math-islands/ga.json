@@ -1,0 +1,81 @@
+{
+  "id": "math-islands",
+  "title": "数境修复师",
+  "subtitle": "把发现，变成风景",
+  "domain": "小学二至六年级数学，涵盖数与运算、图形、比例、规律、推理、枚举与优化",
+  "genre": {
+    "zh-CN": "群岛探索 · 经营解谜",
+    "en": "Mathematical exploration puzzles"
+  },
+  "version": "3.0.0",
+  "entry": "game/index.html",
+  "engine": "dom",
+  "minutes": 180,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "platforms": [
+    "desktop",
+    "phone"
+  ],
+  "orientation": "any",
+  "i18n": {
+    "locales": [
+      "zh-CN"
+    ],
+    "default": "zh-CN",
+    "dir": "game/i18n"
+  },
+  "knowledgeGoal": "沿三条主线完成 18 站 28 次实验，在 8 座探索站与 8 次跨站回访中观察、建模、找反例和迁移。52 次核心活动之外另设 12 项自由委托和 8 项进阶挑战，练习找全、辨别条件和证明最优。",
+  "claims": {
+    "knowledge": true,
+    "agents": false
+  },
+  "audio": {
+    "mode": "opt-in",
+    "music": false,
+    "line": "code"
+  },
+  "notext": {
+    "textDriven": true,
+    "endings": "single"
+  },
+  "world": {
+    "layout": "spatial"
+  },
+  "life": {
+    "cast": "scene",
+    "dialogue": "none",
+    "depth": "flat"
+  },
+  "ux": {
+    "consequences": "reaction",
+    "numericMeters": false,
+    "turnLimits": false,
+    "loss": "none"
+  },
+  "inputWitness": {
+    "version": 2,
+    "cases": [
+      {
+        "id": "real-first-cargo",
+        "seed": 1,
+        "events": [
+          {
+            "kind": "click",
+            "target": "[data-ga-action=\"a-plus\"]"
+          }
+        ],
+        "expect": {
+          "source": "state",
+          "path": [
+            "values",
+            "a"
+          ],
+          "equals": 1
+        }
+      }
+    ]
+  }
+}

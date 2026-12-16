@@ -1,0 +1,1006 @@
+{
+  "version": 1,
+  "saveVersion": 2,
+  "sources": "《王朝霞数学思维训练超详解》二至五年级。页码为设计参考的正文印刷页，关卡情境、组合和参数为原创。",
+  "evidence": "每个场景按事件顺序重放并核验首次交付。样板、个人副本分别留稿，重复验证同一活动只计一次。进阶可直接进入，朋友挑战单独留档。",
+  "totals": {
+    "stations": 26,
+    "main": 28,
+    "explorations": 16,
+    "visits": 8,
+    "core": 52,
+    "optional": 12,
+    "advanced": 8
+  },
+  "stations": [
+    {
+      "number": 19,
+      "name": "潮汐灯阵",
+      "region": 3,
+      "art": "light",
+      "rounds": [
+        "pattern",
+        "beacon"
+      ],
+      "visit": "gates",
+      "challenge": "relay"
+    },
+    {
+      "number": 20,
+      "name": "一笔巡岛",
+      "region": 0,
+      "art": "bridge",
+      "rounds": [
+        "tour",
+        "repair"
+      ],
+      "visit": "coves",
+      "challenge": "narrows"
+    },
+    {
+      "number": 21,
+      "name": "林荫堤岸",
+      "region": 1,
+      "art": "tree",
+      "rounds": [
+        "bank",
+        "loop"
+      ],
+      "visit": "rope",
+      "challenge": "cutstock"
+    },
+    {
+      "number": 22,
+      "name": "遗失的物资单",
+      "region": 2,
+      "art": "crate",
+      "rounds": [
+        "rewind",
+        "manifest"
+      ],
+      "visit": "ledger",
+      "challenge": "customs"
+    },
+    {
+      "number": 23,
+      "name": "港口运输车队",
+      "region": 0,
+      "art": "cart",
+      "rounds": [
+        "garage",
+        "returns"
+      ],
+      "visit": "energy",
+      "challenge": "dispatch"
+    },
+    {
+      "number": 24,
+      "name": "潮汐会船",
+      "region": 5,
+      "art": "ship",
+      "rounds": [
+        "meet",
+        "chase"
+      ],
+      "visit": "current",
+      "challenge": "turntide"
+    },
+    {
+      "number": 25,
+      "name": "拼接修复场",
+      "region": 4,
+      "art": "patch",
+      "rounds": [
+        "cut",
+        "fence"
+      ],
+      "visit": "cube",
+      "challenge": "reserve"
+    },
+    {
+      "number": 26,
+      "name": "水位测量台",
+      "region": 3,
+      "art": "tank",
+      "rounds": [
+        "dive",
+        "shoal"
+      ],
+      "visit": "basins",
+      "challenge": "soundings"
+    }
+  ],
+  "coreIds": [
+    "pattern",
+    "beacon",
+    "tour",
+    "repair",
+    "bank",
+    "loop",
+    "rewind",
+    "manifest",
+    "garage",
+    "returns",
+    "meet",
+    "chase",
+    "cut",
+    "fence",
+    "dive",
+    "shoal",
+    "gates",
+    "coves",
+    "rope",
+    "ledger",
+    "energy",
+    "current",
+    "cube",
+    "basins"
+  ],
+  "returnIds": [
+    "gates",
+    "coves",
+    "rope",
+    "ledger",
+    "energy",
+    "current",
+    "cube",
+    "basins"
+  ],
+  "itinerary": [
+    "bank",
+    "loop",
+    "tour",
+    "repair",
+    "rope",
+    "pattern",
+    "beacon",
+    "coves",
+    "garage",
+    "returns",
+    "gates",
+    "rewind",
+    "manifest",
+    "energy",
+    "meet",
+    "chase",
+    "ledger",
+    "cut",
+    "fence",
+    "current",
+    "dive",
+    "shoal",
+    "cube",
+    "basins"
+  ],
+  "detours": [
+    {
+      "name": "绿洲来信",
+      "ids": [
+        "six",
+        "patrol",
+        "quote",
+        "wall",
+        "triple"
+      ]
+    },
+    {
+      "name": "群岛事务所",
+      "ids": [
+        "mail",
+        "shells",
+        "shifts",
+        "canopy",
+        "signals"
+      ]
+    },
+    {
+      "name": "朋友的海图",
+      "ids": [
+        "circuit",
+        "maker",
+        "guest"
+      ]
+    }
+  ],
+  "extraIds": [
+    "six",
+    "patrol",
+    "quote",
+    "wall",
+    "triple",
+    "mail",
+    "shells",
+    "shifts",
+    "canopy",
+    "signals",
+    "circuit",
+    "maker"
+  ],
+  "challengeIds": [
+    "relay",
+    "narrows",
+    "cutstock",
+    "customs",
+    "dispatch",
+    "turntide",
+    "reserve",
+    "soundings"
+  ],
+  "thinkingRoutes": [
+    [
+      "观察与猜想",
+      [
+        "pattern",
+        "beacon",
+        "signals",
+        "gates",
+        "relay"
+      ]
+    ],
+    [
+      "分类与枚举",
+      [
+        "mail",
+        "bank",
+        "patrol",
+        "triple",
+        "reserve"
+      ]
+    ],
+    [
+      "逆向还原",
+      [
+        "rewind",
+        "manifest",
+        "ledger",
+        "maker",
+        "customs"
+      ]
+    ],
+    [
+      "假设与替换",
+      [
+        "garage",
+        "returns",
+        "energy",
+        "canopy",
+        "dispatch"
+      ]
+    ],
+    [
+      "转化与不变量",
+      [
+        "cut",
+        "fence",
+        "wall",
+        "cube",
+        "soundings"
+      ]
+    ],
+    [
+      "逻辑与举证",
+      [
+        "tour",
+        "repair",
+        "coves",
+        "circuit",
+        "guest",
+        "narrows"
+      ]
+    ],
+    [
+      "画图与建模",
+      [
+        "loop",
+        "rope",
+        "meet",
+        "chase",
+        "current",
+        "dive",
+        "shoal",
+        "basins",
+        "turntide"
+      ]
+    ],
+    [
+      "优化与策略",
+      [
+        "six",
+        "quote",
+        "shifts",
+        "shells",
+        "cutstock"
+      ]
+    ]
+  ],
+  "fromMain": [
+    {
+      "station": 0,
+      "title": "第一船物资",
+      "challenge": "dispatch"
+    },
+    {
+      "station": 1,
+      "title": "灯塔的转身",
+      "challenge": "relay"
+    },
+    {
+      "station": 2,
+      "title": "等待也有用",
+      "challenge": "cutstock"
+    },
+    {
+      "station": 3,
+      "title": "花园采购日",
+      "challenge": "dispatch"
+    },
+    {
+      "station": 4,
+      "title": "稳稳的小桥",
+      "challenge": "narrows"
+    },
+    {
+      "station": 5,
+      "title": "另一半花纹",
+      "challenge": "reserve"
+    },
+    {
+      "station": 6,
+      "title": "不浪费的风旗",
+      "challenge": "cutstock"
+    },
+    {
+      "station": 7,
+      "title": "箱子里的秘密",
+      "challenge": "customs"
+    },
+    {
+      "station": 8,
+      "title": "会倾斜的田地",
+      "challenge": "reserve"
+    },
+    {
+      "station": 9,
+      "title": "水闸的共同节拍",
+      "challenge": "relay"
+    },
+    {
+      "station": 10,
+      "title": "一池水的去向",
+      "challenge": "customs"
+    },
+    {
+      "station": 11,
+      "title": "向上生长的水仓",
+      "challenge": "soundings"
+    },
+    {
+      "station": 12,
+      "title": "绿洲的配水图",
+      "challenge": "soundings"
+    },
+    {
+      "station": 13,
+      "title": "圆环里的花海",
+      "challenge": "reserve"
+    },
+    {
+      "station": 14,
+      "title": "让绿意回来",
+      "challenge": "reserve"
+    },
+    {
+      "station": 15,
+      "title": "海平面两边",
+      "challenge": "turntide"
+    },
+    {
+      "station": 16,
+      "title": "远航补给站",
+      "challenge": "dispatch"
+    },
+    {
+      "station": 17,
+      "title": "最后一座水塔",
+      "challenge": "soundings"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "pattern",
+      "name": "坏掉的灯带",
+      "kind": "探索",
+      "station": 19,
+      "prerequisite": null,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "二年级 16–20 页 · 五年级 150–157 页",
+      "goal": "信号从第 1 拍亮起。剪成至少两段一样长的灯带，叠好时每列的颜色和形状都要相同。用第一段驱动灯机，试放到第 18 拍。",
+      "method": "观察与猜想",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "beacon",
+      "name": "谁在替灯塔值班",
+      "kind": "探索",
+      "station": 19,
+      "prerequisite": "pattern",
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "二年级 16–20 页 · 五年级 150–157 页",
+      "goal": "开头四拍只有红圆、蓝三角、红圆、蓝三角。先圈出仅凭这四拍可以解释记录的所有灯机。再选一拍观测，用一张能区分两机的记录签收真正的灯机。",
+      "method": "用观测区分猜想",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "gates",
+      "name": "水闸为什么总是错过",
+      "kind": "回访",
+      "station": 19,
+      "location": "积木水城 · 引水闸",
+      "prerequisite": "beacon",
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "五年级 150–157 页",
+      "goal": "第 0 拍两闸都关。甲从第 4 拍起每 4 拍开一次，乙从第 1 拍起每 6 拍开一次。标出前 12 拍所有开闸点和一个完整共同重复段的终点，证明原来从不同时开。再只改乙的首拍，选一次共同开闸试航。",
+      "method": "周期与起始位置",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "tour",
+      "name": "哪座桥还没巡过",
+      "kind": "探索",
+      "station": 20,
+      "prerequisite": null,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "二年级 82–86 页",
+      "goal": "正式图有 7 个码头、10 座桥。任选一个码头出发，点桥号或相邻码头，每座桥恰好走一次。码头可重访，不必回到起点，并排的桥要分开巡。交一条完整路线，再圈出所有能走通的起点。五桥小图可自由练习。",
+      "method": "进出配对",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "repair",
+      "name": "补一座桥就够吗",
+      "kind": "探索",
+      "station": 20,
+      "prerequisite": "tour",
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "二年级 82–86 页",
+      "goal": "点两个外岛补一座桥，自选起点把五座桥各走一次。交叉处不能换桥。下一班从你搭桥时先点的外岛出发。在原来四座桥的图纸上重新选一座新桥，圈出所有能让下一班走通的补法。",
+      "method": "改变条件",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "coves",
+      "name": "两片雾中的港湾",
+      "kind": "回访",
+      "station": 20,
+      "location": "远航计划 · 雾湾",
+      "prerequisite": "repair",
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "二年级 82–86 页",
+      "goal": "先点码头，把一片水域圈入金区，其余留在蓝区。两区都要有码头，原有桥不能跨区。核对后补一座原来没有的新桥，再连续巡完所有桥各一次。",
+      "method": "连通与反例",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "circuit",
+      "name": "回到出发的码头",
+      "kind": "委托",
+      "prerequisite": "tour",
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "二年级 82–86 页",
+      "goal": "这次从丙码头出发，走完每座桥一次，还要回到丙码头。并排的桥各算一座，交叉处不能换桥。",
+      "method": "封闭路线",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "maker",
+      "name": "给朋友造一座岛",
+      "kind": "委托",
+      "prerequisite": "repair",
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "二年级 82–86 页",
+      "goal": "选码头对画出原图。要求原图不能一笔巡完，且补一座原来没有的桥后能巡完。锁定原图后，亲自补桥并走通一次，再交给本机的下一位玩家。孤立且无桥的码头不用巡。",
+      "method": "逆向设计",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "guest",
+      "name": "朋友寄来的海图",
+      "kind": "委托",
+      "prerequisite": "maker",
+      "originalDrawingRequired": false,
+      "handoff": true,
+      "source": "二年级 82–86 页",
+      "goal": "在朋友画的原图上，点两个原来没有桥相连的码头搭桥。再选起点走通全部桥，各桥只走一次。没有桥的孤岛不用去，桥交叉处没有码头。",
+      "method": "用走法验证",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "bank",
+      "name": "堤岸的三张订单",
+      "kind": "探索",
+      "station": 21,
+      "prerequisite": null,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "三年级 110–116 页",
+      "goal": "直堤长 24 米，每隔 4 米有个栽种位。把三张订单都摆好。除订单写明的端点限制外，每个栽种位都种一株。两端即使空着也在堤岸上。",
+      "method": "点与间隔",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "loop",
+      "name": "两头相接的堤岸",
+      "kind": "探索",
+      "station": 21,
+      "prerequisite": "bank",
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "三年级 110–119 页",
+      "goal": "每隔 4 米栽一株。直堤从左走到右，只有右端不栽。环堤周长也是 24 米，所有刻度都栽，从任选一处走一圈。给两张图都添上树、起旗和终旗。",
+      "method": "边界条件",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "rope",
+      "name": "风旗工坊借剪刀",
+      "kind": "回访",
+      "station": 21,
+      "location": "山谷工坊 · 风旗桌",
+      "prerequisite": "loop",
+      "mainDrawing": 6,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "二年级 90–96 页 · 三年级 126–130 页",
+      "goal": "每卷绳长 2.4 米，刻度间隔 0.4 米。逐卷点切口，全部裁成 0.8 米一段，无损耗。再用另两卷对齐的试样，一刀同时切两卷。每刀只切一个位置，重按可擦去切口。",
+      "method": "分段与动作次数",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "rewind",
+      "name": "最后一排货架",
+      "kind": "探索",
+      "station": 22,
+      "prerequisite": null,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "三年级 74–78 页",
+      "goal": "日志从前到后写着「送出 4 箱」「剩下的翻倍」。现在有 20 箱。挑两张动作卡，从最后一排倒放，再按原日志正放核对。每步都只能有完整的箱子。",
+      "method": "逆向还原",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "manifest",
+      "name": "散件去哪了",
+      "kind": "探索",
+      "station": 22,
+      "prerequisite": "rewind",
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "三年级 28–34、74–78 页",
+      "goal": "每 4 件装 1 箱，恰好装满 3 箱，若有零头就另存。摆出两张原数不同、都符合日志的单据。再申请一条能确定原数的记录，按补来的记录重新装盘并盖章。",
+      "method": "信息是否充分",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "ledger",
+      "name": "调拨单的箭头",
+      "kind": "回访",
+      "station": 22,
+      "location": "启航港 · 双仓码头",
+      "prerequisite": "manifest",
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "三年级 74–78 页 · 四年级 119–121 页",
+      "goal": "开仓时甲 12 箱、乙 4 箱，收仓时甲 13 箱、乙 10 箱。三行日志恰有一行记反了。每次只改一行，分别重放三种改法。记下哪种全都符合，其他两种最先在哪里出错。翻倍的反向是减半，不能出现负数或半箱。",
+      "method": "正反核对",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "garage",
+      "name": "车库里的检修单",
+      "kind": "探索",
+      "station": 23,
+      "prerequisite": null,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "四年级 124–132 页",
+      "goal": "先在 8 个车位摆满两轮车或四轮车，留下一份轮子总数不是 22 的底单。再标出要换车的车位，一起换成另一种车。要让总数变为 22 轮，而且对这张底单换车最少。",
+      "method": "假设与替换",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "returns",
+      "name": "退回两份错单",
+      "kind": "探索",
+      "station": 23,
+      "prerequisite": "garage",
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "二年级 62–68 页 · 四年级 124–132 页",
+      "goal": "仍是 8 辆两轮车或四轮车。第一单有 23 只轮，逐对标记，再把落单的一只圈出。第二单有 34 只轮，摆出能装最多轮的车队，按编号从小到大装轮，标出装不上的轮子。",
+      "method": "奇偶与上限",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "energy",
+      "name": "发电站的十次记录",
+      "kind": "回访",
+      "station": 23,
+      "location": "积木水城 · 发电站",
+      "prerequisite": "returns",
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "四年级 128 页",
+      "goal": "每次发电加 5 格，耗电减 2 格，不能透支。两份计划都从 0 格起步，第一次都发电。甲单要能做完 10 次，净增 29 格。复制为乙单，只调换顺序，让它中途缺电，标出第一次无法执行的事件。",
+      "method": "总量与过程",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "canopy",
+      "name": "谁领了棚布",
+      "kind": "委托",
+      "prerequisite": "garage",
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "四年级 130 页",
+      "goal": "8 辆车共 22 轮。两轮车、普通四轮车、带棚四轮车都可选。交两张带棚车数量不同的合法车单。领到棚布记录后，每辆带棚车领一张布，重新编组交车。",
+      "method": "三类对象与多解",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "meet",
+      "name": "在河的哪一格碰面",
+      "kind": "探索",
+      "station": 24,
+      "prerequisite": null,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "四年级 74–87 页",
+      "goal": "甲船从 0 格向右每拍走 3 格，乙船从 16 格向左每拍走 1 格。第 0 拍同时出发。拖时间针或试航，给第一次相遇的时刻和岸边位置盖章。",
+      "method": "相向运动",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "chase",
+      "name": "落在后面的快船",
+      "kind": "探索",
+      "station": 24,
+      "prerequisite": "meet",
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "四年级 74–87 页 · 五年级 102–121 页",
+      "goal": "两船在第 0 拍同时向右出发。甲从 2 格出发，每拍走 3 格，乙从 10 格出发，每拍走 1 格。选两个相差 1 拍、都在追上之前的时刻定格，判断这一拍间距缩小几格。再给第一次追上的时刻与地点盖章。",
+      "method": "同向追及",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "current",
+      "name": "漂走的会合点",
+      "kind": "回访",
+      "station": 24,
+      "location": "启航港 · 引航码头",
+      "prerequisite": "chase",
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "五年级 102–121、135–139 页",
+      "goal": "抄下静水追船和顺水追船的首次会合。甲从 2 格、乙从 10 格向右，静水每拍各走 3、1 格，水流给航行中的两船每拍都加 1 格。最后改为甲顺水接人，人在 14 格码头不动。安排甲在岸边等候后出发，恰在第 4 拍到达。",
+      "method": "参照物与共同变化",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "cut",
+      "name": "会倾斜的田地来信",
+      "kind": "探索",
+      "station": 25,
+      "prerequisite": null,
+      "mainDrawing": 8,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "四年级 61–70 页 · 五年级 72–90 页",
+      "goal": "把底 6 米的平行四边形铺满虚线长方形。选移动左片或右片，沿一条竖格线切下一块三角形，再平移或旋转。不能翻面、重叠、留缝或越出虚线。",
+      "method": "等积转化",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "fence",
+      "name": "木工为什么多领了木料",
+      "kind": "探索",
+      "station": 25,
+      "prerequisite": "cut",
+      "mainDrawing": 14,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "三年级 49–62 页 · 四年级 61–70 页",
+      "goal": "两份图都要保留 12 格绿地和 6 立方米用水。点一绿一空互换，可以分散。每格边长 1 米，外缘、空地边和内孔都围，共边不围。量一张存作 A，再交一张用料不同的 B。变长或变短都行。",
+      "method": "面积与周长",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "six",
+      "name": "小木工的六格花园",
+      "kind": "委托",
+      "prerequisite": null,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "三年级 49–62 页",
+      "goal": "花园有 6 个格子，3 格是绿地。点一绿一空互换，每条边长 1 米。绿地旁的空地边和最外边都围，相邻绿地间不围。量一张存作 A，再交一张围栏长度不同的 B。",
+      "method": "给边做记号",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "wall",
+      "name": "北墙可以省几根木条",
+      "kind": "委托",
+      "prerequisite": "fence",
+      "mainDrawing": 14,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "三年级 49–62 页",
+      "goal": "这次最上方紧靠一道墙，贴墙的边免围。地块仍可分开，每格边长 1 米，内孔也围。点一绿一空互换，测量并保留整圈一样长、实际用料却不同的 A、B 两张图。",
+      "method": "边界与实际用料",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "cube",
+      "name": "切开后多了什么",
+      "kind": "回访",
+      "station": 25,
+      "location": "积木水城 · 分层船坞",
+      "prerequisite": "fence",
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "五年级 72–90 页",
+      "goal": "把边长 2 的实心正方体沿水平中面切开并拉开两层。分别在上下两块的面图上圈出所有新露出的整面，再合拢核对。每个小方块的棱长为 1。",
+      "method": "体积与外露面积",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "dive",
+      "name": "水尺上的蓝线",
+      "kind": "探索",
+      "station": 26,
+      "prerequisite": null,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "五年级 97、99 页",
+      "goal": "直壁平底容器底面积 12 平方分米，高 8 分米。起始水深 4 分米，把底面积 4 平方分米、高 3 分米的实心不吸水长方体沉到底。移动水线并给块上浸水的部分涂色，记录这次观察。",
+      "method": "排水与浸没",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "shoal",
+      "name": "退潮时的刻度",
+      "kind": "探索",
+      "station": 26,
+      "prerequisite": "dive",
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "五年级 97、99 页",
+      "goal": "容器仍是底面积 12、高 8，沉底块仍是底面积 4、高 3。长度用分米，面积用平方分米。只改起始水深，分别做 1 分米和 2 分米的实验。给两次都标好最终水线与块的浸水高度并记录。",
+      "method": "临界条件",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "basins",
+      "name": "两座旧水仓的水痕",
+      "kind": "回访",
+      "station": 26,
+      "location": "积木水城 · 旧仓档案室",
+      "prerequisite": "shoal",
+      "mainDrawing": 11,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "五年级 97、99 页",
+      "goal": "调出两轮水仓的空仓副本，把起始水深都设为 1.5 米，放入同一块边长 1 米的实心沉底块，记录两次读数。比较哪座仓的水位涨得更多、哪座仓起初水更多。可以试其他水深或块，不改变正式设施。",
+      "method": "控制变量",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "patrol",
+      "name": "谁把同一格记了两次",
+      "kind": "委托",
+      "prerequisite": "fence",
+      "mainDrawing": 14,
+      "originalDrawingRequired": true,
+      "handoff": false,
+      "source": "三年级 159–163 页 · 五年级 165–169 页",
+      "goal": "木工交来的图 B 上，甲队巡 8 格，乙队巡 7 格，有 3 格两队都到过。选一支队伍点格盖章，让两份巡护图合起来恰好覆盖全部绿地，空地不巡。可开关图层和围栏。",
+      "method": "重叠与去重",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "triple",
+      "name": "第三支小队的脚印",
+      "kind": "委托",
+      "prerequisite": "patrol",
+      "mainDrawing": 14,
+      "originalDrawingRequired": true,
+      "handoff": false,
+      "source": "五年级 165–169 页",
+      "goal": "在你上次提交的双队图上，丙队也盖了章。切换三张透明图，圈出每个三队都来过的格子。只来过两队的地方不能圈。",
+      "method": "三组交集",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "quote",
+      "name": "仓库附来的三张询价单",
+      "kind": "委托",
+      "prerequisite": null,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "四年级 149–155 页",
+      "goal": "仓库另购 3、4、5 箱补给，每单预算 315 元。甲每箱 60 元，整单另收 12 元。乙每箱 63 元，免运费。点两站询价，再给每单所有不超支且最便宜的报价盖章，可多选。箱数与围栏长度无关。",
+      "method": "比较整单与并列最优",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "mail",
+      "name": "船票少印了吗",
+      "kind": "委托",
+      "prerequisite": null,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "二年级 122–126 页 · 三年级 37–43 页 · 四年级 50–58 页",
+      "goal": "交三份完整清单。四港两两互通，每对港只画一条双向线。单程票要分出发地和目的地，不原地乘船。最后点 2×2 花园网格的两个对角，收集所有沿格线的长方形，包括正方形。",
+      "method": "有序枚举",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "shells",
+      "name": "灯塔的最后一束光",
+      "kind": "委托",
+      "prerequisite": null,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "二年级 158、160 页",
+      "goal": "每人每次拿 1 或 2 枚贝壳，不能多拿，拿走最后一枚就点亮灯塔。先下完一局，再为 8 枚先手和 9 枚可选先后手各排一套回应卡。对方每次拿完，按对应卡回应，要保证每种走法都能赢。",
+      "method": "分支检验与策略",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "shifts",
+      "name": "工坊换班",
+      "kind": "委托",
+      "prerequisite": null,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "四年级 149、151、153 页",
+      "goal": "一位工人，浸泡自动用 6 分，锯木用 4 分，两项都结束才能装配 3 分。拖动时间条，先留一份能执行的排班。再分别为锯木 4 分和 8 分的两单排到最早完工，圈出一条必须先后做、总长恰好到完工时刻的工序链。",
+      "method": "可行与最优",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "signals",
+      "name": "两班灯手的暗号",
+      "kind": "委托",
+      "prerequisite": null,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "二年级 16–20 页",
+      "goal": "两位灯手轮流值班，每人下一次亮灯数比自己上一次增加或减少固定的盏数。给前 8 拍分班做标记，排出第 9 和第 10 拍各要点几盏灯。两组颜色可互换。",
+      "method": "间隔观察",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "relay",
+      "name": "雾里失去的一拍",
+      "kind": "进阶",
+      "station": 19,
+      "location": "潮汐灯阵 · 进阶挑战",
+      "prerequisite": null,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "二年级 16–20 页 · 五年级 150–157 页",
+      "goal": "六台灯机都从第 1 拍起重复自己的灯带。在前 12 拍里预选三个拍号。不论哪一拍被雾遮住，剩下两拍都要能区分任意两台机器。通过遮雾试验后，再根据两条有缺口的灯号辨认发信人。",
+      "method": "丢掉一条证据，结论还成立吗",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "narrows",
+      "name": "闸桥只开一步",
+      "kind": "进阶",
+      "station": 20,
+      "location": "一笔巡岛 · 进阶挑战",
+      "prerequisite": null,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "二年级 82–86 页",
+      "goal": "丙码头出发，有 10 座原桥。8 张许可各自只增建一座 11 号桥。每座桥恰好走一次，9 号闸桥必须第 4 步走，终点不限。试不同许可，给每张可行的许可各留一条完整路线并盖章。找全才能交付。交叉处不能换桥。",
+      "method": "先判断端点，再安排过闸",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "cutstock",
+      "name": "看似够用的三卷绳",
+      "kind": "进阶",
+      "station": 21,
+      "location": "林荫堤岸 · 进阶挑战",
+      "prerequisite": null,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "二年级 90–96 页 · 三年级 126–130 页 · 四年级 149–155 页",
+      "goal": "每卷 24 分米。要交 5 分米绳 4 段、11 分米绳 2 段、15 分米绳 2 段。只许单卷裁剪，不拼接，无损耗，余绳可留。用最少的卷数刚好交齐。另取试样，找全单卷剪到余绳不足 5 分米的所有组合，为最低采购量作证。试样不限订单件数，顺序不计。",
+      "method": "从单卷能用多少，证明整单至少买几卷",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "customs",
+      "name": "只能查一栏的旧账",
+      "kind": "进阶",
+      "station": 22,
+      "location": "遗失的物资单 · 进阶挑战",
+      "prerequisite": null,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "三年级 28–34、74–78 页 · 四年级 119–121 页",
+      "goal": "开仓时甲有 1 到 21 件，乙有 1 到 12 件。甲把自己的三分之一整件送给乙，随后乙把当时的货翻倍。甲每 4 件一箱，装满 2 箱，乙每 6 件一箱，装满 4 箱。两仓散件都另存，允许为零。找全原始单据，再申请一栏能把任意两张单据区分开的记录，核实真正的原单。",
+      "method": "从范围倒推，再用一条记录区分",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "dispatch",
+      "name": "四种车的联运合同",
+      "kind": "进阶",
+      "station": 23,
+      "location": "港口运输车队 · 进阶挑战",
+      "prerequisite": null,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "四年级 124–132、149–155 页",
+      "goal": "恰好 10 辆车、38 个轮子，合计至少能运 25 箱。四种车都要有，棚车至少 2 辆。列出全部合规车单，再给其中运费最低的每一单盖章。车辆先后顺序不算新编组。",
+      "method": "分类之后再比较成本",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "turntide",
+      "name": "转向的潮水",
+      "kind": "进阶",
+      "station": 24,
+      "location": "潮汐会船 · 进阶挑战",
+      "prerequisite": null,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "四年级 74–87 页 · 五年级 102–121、135–139 页",
+      "goal": "甲从 0 格向右，乙从 24 格向左，静水各走 3 格/拍。前 3 拍水向右流，每拍 1 格，第 3 拍末起改向左流，流速不变。两船可各在第 0 至 4 整拍出发，系岸时不漂。找全不晚于第 7 拍、恰在整拍且在 10 至 16 格内相遇的班次。给两船合计航行时间最短的一班盖章。",
+      "method": "按事件分段，区分到达时刻与工作时长",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "reserve",
+      "name": "木工要整本图册",
+      "kind": "进阶",
+      "station": 25,
+      "location": "拼接修复场 · 进阶挑战",
+      "prerequisite": null,
+      "mainDrawing": 14,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "三年级 49–62 页 · 四年级 61–70、149–155 页",
+      "goal": "4 行 5 列，保留 12 格绿地。每格边长 1 米，外缘和内孔都围，共边不围，允许分散。收齐用料最少的所有摆法，位置不同要分别存。再从图册圈出北墙免围后仍能达到全场最低用料的每一张。",
+      "method": "先找下限，再逐一放置",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    },
+    {
+      "id": "soundings",
+      "name": "密封箱里的测量块",
+      "kind": "进阶",
+      "station": 26,
+      "location": "水位测量台 · 进阶挑战",
+      "prerequisite": null,
+      "originalDrawingRequired": false,
+      "handoff": false,
+      "source": "五年级 97、99 页",
+      "goal": "直壁平底容器底面积 12 平方分米、内高 8 分米。记录显示初深 1 分米，实心块沉底后水深 1.5 分米。圈出所有符合记录的长方体，表中各块都能放入。再从给定水深中找全可让所有候选都不溢水、末深又两两不同的复测档。选一档实测，辨认密封箱里的块。",
+      "method": "由结果反推模型，再选择有区分力的试验",
+      "evidence": "tests/lab-plans.mjs · tests/labs.test.mjs · tests/lab-browser.mjs"
+    }
+  ]
+}
