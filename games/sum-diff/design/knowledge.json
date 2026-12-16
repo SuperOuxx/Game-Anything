@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "goal": "给出两个数的和与差，先判断谁多谁少，再用移多补少或两条算式求出两个数并验算。",
+  "player": "小学三到五年级学生，会整数加减法和平均分，第一次系统学习和差问题。",
+  "rules": [
+    {
+      "id": "K1",
+      "statement": "两数相差 D。从大数里拿走 D，剩下的两部分一样多，它们的和是 S − D；所以小数 =（S − D）÷ 2。",
+      "kind": "skill",
+      "boundary": "exact",
+      "misconception": "把差 D 拿走以后忘记把剩下的部分平分，或者把 S − D 当成其中一个数。",
+      "dependsOn": [],
+      "mechanic": "拖动或分段操作让学生看到总量的变化，再平分，得到小数。",
+      "verification": "每一步都显示数值，最终答案必须同时满足和与差。",
+      "sourceId": "sum-diff-method",
+      "section": "第二学段 数量关系·移多补少"
+    },
+    {
+      "id": "K2",
+      "statement": "大数 = 小数 + D =（S − D）÷ 2 + D =（S + D）÷ 2。",
+      "kind": "skill",
+      "boundary": "exact",
+      "misconception": "用 S ÷ 2 + D 求大数，把差整份加了一次，导致两数之和超过 S。",
+      "dependsOn": [
+        "K1"
+      ],
+      "mechanic": "把拿走的部分补回大数，或直接使用（和 + 差）÷ 2。",
+      "verification": "两条算式的结果相加等于 S，相减等于 D。",
+      "sourceId": "sum-diff-method",
+      "section": "第二学段 数量关系·补差法"
+    },
+    {
+      "id": "K3",
+      "statement": "和 S 与差 D 奇偶性相同时，两个答案才是整数；题目只出现这样的数据。",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "不检查奇偶性就硬算，得到小数或半个。",
+      "dependsOn": [],
+      "mechanic": "关卡数据固定为同奇偶的和与差，避免出现非整数答案。",
+      "verification": "每个关卡都满足 (sum + diff) 为偶数。",
+      "sourceId": "sum-diff-method",
+      "section": "整数加法与平均分"
+    },
+    {
+      "id": "K4",
+      "statement": "验算：两数相加等于 S，两数相减等于 D。",
+      "kind": "skill",
+      "boundary": "exact",
+      "misconception": "只检查其中一个条件就交答案。",
+      "dependsOn": [
+        "K1",
+        "K2"
+      ],
+      "mechanic": "提交答案时同时检查和与差，任一不符都会得到提示。",
+      "verification": "游戏只接受同时满足两个条件的答案。",
+      "sourceId": "sum-diff-method",
+      "section": "第二学段 数量关系·验算"
+    }
+  ]
+}

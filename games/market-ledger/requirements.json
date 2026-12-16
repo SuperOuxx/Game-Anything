@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "按以下要求用 game-anything 开发一款游戏：\n1. 从以下孩子的错题提炼孩子的薄弱点，游戏就围绕这些薄弱点锻炼孩子：\n```\n  a. 彦凝和爸妈一起吃牛肉粿条，餐费准备了 60元/份，根据店面价格（牛肉粿条汤 15元/份，牛肉干粿条加肉 21元/份），请问有几种买法？每种买法各花多少钱？\n  b. 钢笔和圆珠笔各买3支，一共需要36元，其中钢笔的价格是圆珠笔的3倍，钢笔和圆珠笔的单价分别是多少？\n  c. 学校组织 20名老师和 180名学生到养殖基地进行实践活动，门票价格：成人票 50元/人，学生票 25元/人，团体票（25人及以上）30元/人。问最少要花多少钱？\n  d. 阿姨批发了120盒奶酪，每盒进货价15元，原售价20元/盒，按原价卖出95盒后开始降价销售，最后全部卖出，此时她赚了还是亏了？赚了或亏了多少钱？\n```\n2. 要循序渐进引导孩子思考，不要给背诵公式，不要直接给解题套路，重点是引导他思考。\n3. 不要太多感官刺激，交互要简单直接。 请继续执行未完成的任务。\n\n[实现取舍，待确认]\n- 第 1 题按“一家三口每人一碗，一共带 60 元”理解；不超过 60 元的买法是 45 元、51 元、57 元三种。\n- 第 4 题原题没有给出降价后的价格，游戏不编造一个价格，改为让孩子判断“最少赚多少元”。\n\n[playable feedback 2026-12-13] 引导玩家，也不能太直接给提示，例如第三章“团体票 30元。它比学生票贵，比成人票便宜。谁买团体票才划算？”，可以换成“团体票 30元。它比什么票贵，比什么票便宜。谁买团体票才划算？”。\n\n[playable feedback 2026-12-13] 第4题：降价为10元。",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "游戏围绕四道错题：粿条的多种买法、钢笔与圆珠笔的倍数关系、买票方案比较、奶酪降价后的盈亏。",
+      "source": "user",
+      "quote": "从以下孩子的错题提炼孩子的薄弱点",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "q1-record",
+          "q1-toggle-0",
+          "q1-record",
+          "q1-toggle-1",
+          "q1-record",
+          "q1-no-more",
+          "q1-next",
+          "q2-ratio-3",
+          "q2-shares-12",
+          "q2-share-3",
+          "q2-pen-9",
+          "q2-next",
+          "q3-who-teacher",
+          "q3-teacher-group",
+          "q3-borrow-5",
+          "q3-submit",
+          "q3-save-375",
+          "q3-next",
+          "q4-cost-1800",
+          "q4-revenue-1900",
+          "q4-verdict-profit",
+          "q4-remain-250",
+          "q4-final-350",
+          "q4-next"
+        ],
+        "expect": "s.q1.plans.length === 3 && s.q2.pen === 9 && s.q3.total === 5125 && s.q4.finalProfit === 350"
+      }
+    },
+    {
+      "id": "R2",
+      "text": "每一章都先让孩子自己观察和操作，再回答一个小问题，最后才出现结论；四章依次完成。",
+      "source": "user",
+      "quote": "要循序渐进引导孩子思考",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "q1-record",
+          "q1-toggle-0",
+          "q1-record",
+          "q1-toggle-1",
+          "q1-record",
+          "q1-no-more",
+          "q1-next",
+          "q2-ratio-3",
+          "q2-shares-12",
+          "q2-share-3",
+          "q2-pen-9",
+          "q2-next",
+          "q3-who-teacher",
+          "q3-teacher-group",
+          "q3-borrow-5",
+          "q3-submit",
+          "q3-save-375",
+          "q3-next",
+          "q4-cost-1800",
+          "q4-revenue-1900",
+          "q4-verdict-profit",
+          "q4-remain-250",
+          "q4-final-350",
+          "q4-next"
+        ],
+        "expect": "st === 'won' && s.done === 4"
+      }
+    },
+    {
+      "id": "R3",
+      "text": "不出现公式卡片、解题步骤模板或“先乘后除”之类的套路；提示只提问，让孩子自己得出下一步。",
+      "source": "user",
+      "quote": "不要给背诵公式，不要直接给解题套路",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R4",
+      "text": "没有音效、倒计时、闪烁或连续动画；交互只有点击、拖动滑块和填数字。",
+      "source": "user",
+      "quote": "不要太多感官刺激，交互要简单直接",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R5",
+      "text": "第 1 章能按顺序记下 45 元、51 元、57 元三种买法，并判断没有第四种。",
+      "source": "user",
+      "quote": "请问有几种买法？每种买法各花多少钱？",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "q1-record",
+          "q1-toggle-0",
+          "q1-record",
+          "q1-toggle-1",
+          "q1-record",
+          "q1-no-more"
+        ],
+        "expect": "s.q1.plans.length === 3 && s.q1.phase === 'done'"
+      }
+    },
+    {
+      "id": "R6",
+      "text": "第 2 章先确定圆珠笔是 1 份、钢笔是 3 份，再数出 3 对一共 12 份，得到圆珠笔 3 元、钢笔 9 元。",
+      "source": "user",
+      "quote": "钢笔和圆珠笔的单价分别是多少？",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "q1-record",
+          "q1-toggle-0",
+          "q1-record",
+          "q1-toggle-1",
+          "q1-record",
+          "q1-no-more",
+          "q1-next",
+          "q2-ratio-3",
+          "q2-shares-12",
+          "q2-share-3",
+          "q2-pen-9"
+        ],
+        "expect": "s.q2.ratio === 3 && s.q2.shares === 12 && s.q2.share === 3 && s.q2.pen === 9"
+      }
+    },
+    {
+      "id": "R7",
+      "text": "第 3 章能发现团体票对学生不划算、对老师划算，并用 20 名老师加 5 名学生凑够 25 人买团体票，得到最少 5125 元、比全部分开买省 375 元。",
+      "source": "user",
+      "quote": "问最少要花多少钱？",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "q1-record",
+          "q1-toggle-0",
+          "q1-record",
+          "q1-toggle-1",
+          "q1-record",
+          "q1-no-more",
+          "q1-next",
+          "q2-ratio-3",
+          "q2-shares-12",
+          "q2-share-3",
+          "q2-pen-9",
+          "q2-next",
+          "q3-who-teacher",
+          "q3-teacher-group",
+          "q3-borrow-5",
+          "q3-submit",
+          "q3-save-375"
+        ],
+        "expect": "s.q3.total === 5125 && s.q3.saving === 375 && s.q3.phase === 3"
+      }
+    },
+    {
+      "id": "R8",
+      "text": "第 4 章先算本钱 1800 元、已卖 95 盒收入 1900 元，判断已经多出 100 元；剩下 25 盒每盒 10 元，收回 250 元，最后赚 350 元。",
+      "source": "user",
+      "quote": "此时她赚了还是亏了？赚了或亏了多少钱？",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "q1-record",
+          "q1-toggle-0",
+          "q1-record",
+          "q1-toggle-1",
+          "q1-record",
+          "q1-no-more",
+          "q1-next",
+          "q2-ratio-3",
+          "q2-shares-12",
+          "q2-share-3",
+          "q2-pen-9",
+          "q2-next",
+          "q3-who-teacher",
+          "q3-teacher-group",
+          "q3-borrow-5",
+          "q3-submit",
+          "q3-save-375",
+          "q3-next",
+          "q4-cost-1800",
+          "q4-revenue-1900",
+          "q4-verdict-profit",
+          "q4-remain-250",
+          "q4-final-350"
+        ],
+        "expect": "s.q4.cost === 1800 && s.q4.revenue === 1900 && s.q4.remain === 250 && s.q4.finalProfit === 350"
+      }
+    },
+    {
+      "id": "R9",
+      "text": "每一步都能返回上一步，回到刚才的操作或答案，而不是直接回到开头。",
+      "source": "harness",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R10",
+      "text": "第 4 章把“降价为 10 元”作为明确条件：先算剩下 25 盒收回 250 元，再和已多出的 100 元合起来，得到 350 元。",
+      "source": "user",
+      "quote": "第4题：降价为10元",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "q1-record",
+          "q1-toggle-0",
+          "q1-record",
+          "q1-toggle-1",
+          "q1-record",
+          "q1-no-more",
+          "q1-next",
+          "q2-ratio-3",
+          "q2-shares-12",
+          "q2-share-3",
+          "q2-pen-9",
+          "q2-next",
+          "q3-who-teacher",
+          "q3-teacher-group",
+          "q3-borrow-5",
+          "q3-submit",
+          "q3-save-375",
+          "q3-next",
+          "q4-cost-1800",
+          "q4-revenue-1900",
+          "q4-verdict-profit",
+          "q4-remain-250",
+          "q4-final-350"
+        ],
+        "expect": "s.q4.remain === 250 && s.q4.finalProfit === 350"
+      }
+    },
+    {
+      "id": "R11",
+      "text": "每章结束时用一句话回顾这一章的思考方式，并在最后列出四种思考习惯；回顾不用公式。",
+      "source": "user",
+      "quote": "重点是引导他思考",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R12",
+      "text": "四章完成后有结算页，可以再玩一局或返回开始。",
+      "source": "harness",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R13",
+      "text": "提示尽量用问题：让孩子自己比较、自己数、自己换；不直接写出谁贵谁便宜、差几人、该换哪一碗或下一步做什么，结论只在孩子操作后作为反馈出现。",
+      "source": "user",
+      "quote": "引导玩家，也不能太直接给提示",
+      "check": {
+        "kind": "visual"
+      }
+    }
+  ],
+  "ruleSources": [
+    {
+      "id": "compulsory-math-2022",
+      "publisher": "中华人民共和国教育部",
+      "summary": "义务教育数学课程标准（2022年版）第二学段“数量关系”：能在具体情境中解决简单实际问题，形成模型意识；在解决问题的过程中学会有序思考、分类比较和验算。",
+      "scope": "public",
+      "version": "2022",
+      "url": "http://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html"
+    }
+  ]
+}

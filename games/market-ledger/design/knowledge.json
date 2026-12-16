@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "goal": "面对四类生活账，先看清条件，再有顺序地试、按份数想、分类比较、分段算账，最后用原条件验算。",
+  "player": "小学三到五年级学生，会整数加减乘除，遇到应用题时容易凭感觉列式或漏掉条件。",
+  "rules": [
+    {
+      "id": "K1",
+      "statement": "人数和预算同时限制时，固定一个变量有顺序地改变（例如一碗一碗换成加肉），每变一次都检查总价，才能不重不漏地列出所有买法。",
+      "kind": "skill",
+      "boundary": "exact",
+      "misconception": "觉得“多试几次”就够了，漏掉中间的组合，或把同一种买法记两次。",
+      "dependsOn": [],
+      "mechanic": "第 1 章三只碗逐碗切换，记录每种不超过 60 元的买法；超预算或重复的买法会被拒绝，孩子必须换一种再试。",
+      "verification": "requirements R5: 按 q1-record → toggle → record → toggle → record 的脚本，状态里正好有 3 种买法并进入 count 阶段。",
+      "sourceId": "compulsory-math-2022",
+      "section": "第二学段 数量关系·有序思考"
+    },
+    {
+      "id": "K2",
+      "statement": "已知钢笔单价是圆珠笔的 3 倍，把圆珠笔看成 1 份，钢笔就是 3 份；3 对笔一共 12 份，36 元平均分成 12 份，每份 3 元。",
+      "kind": "skill",
+      "boundary": "exact",
+      "misconception": "把“3 倍”直接当成钢笔 3 元，或忘记钢笔有 3 支，只算一对笔的价钱。",
+      "dependsOn": [],
+      "mechanic": "第 2 章先用方块把一对笔分成 1 份和 3 份，再数出 3 对一共 12 份，最后求 1 份和钢笔的价钱。",
+      "verification": "requirements R6: 依次提交 ratio 3、总份数 12、每份 3、钢笔 9，状态与答案一致。",
+      "sourceId": "compulsory-math-2022",
+      "section": "第二学段 数量关系·份与倍"
+    },
+    {
+      "id": "K3",
+      "statement": "团体票的单价不一定比个人票低；要把老师和学生分开算，再看能不能合并凑够 25 人，最后比较总价。",
+      "kind": "skill",
+      "boundary": "exact",
+      "misconception": "看到“团体票”就全部买团体，忽略学生票更便宜、老师只有 20 人这个条件。",
+      "dependsOn": [],
+      "mechanic": "第 3 章切换老师和学生的票种，并选择是否请 5 名学生和老师一起凑团体；总价实时变化，只有 5125 元能通过。",
+      "verification": "requirements R7: 20 名老师加 5 名学生团体、其余 175 名学生买学生票，总价 5125 元，比分开买省 375 元。",
+      "sourceId": "compulsory-math-2022",
+      "section": "第二学段 数量关系·分类与比较"
+    },
+    {
+      "id": "K4",
+      "statement": "盈亏要分段看：先算总成本和已卖出的收入，看到前 95 盒已经收回全部本钱还多出 100 元；剩下 25 盒每盒 10 元，收回 250 元，最后赚 350 元。也可以按每盒利润算：95 盒每盒赚 5 元，共 475 元；剩下 25 盒每盒少 5 元，共少 125 元，净赚 350 元。",
+      "kind": "skill",
+      "boundary": "exact",
+      "misconception": "看到 10 元低于 15 元就以为整体亏了；或者把前 95 盒多出的 100 元当成前 95 盒的利润，再减掉剩下 25 盒的 125 元亏损，重复算了剩下 25 盒的成本。",
+      "dependsOn": [],
+      "mechanic": "第 4 章先算本钱 1800 元和 95 盒收入 1900 元，确认已多出 100 元；再算剩下 25 盒按 10 元收回 250 元，最后合起来得到 350 元。",
+      "verification": "requirements R8/R10: 本钱 1800、95 盒收入 1900、剩下 25 盒收入 250、最后赚 350。",
+      "sourceId": "compulsory-math-2022",
+      "section": "第二学段 数量关系·分段盈亏"
+    },
+    {
+      "id": "K5",
+      "statement": "答案要放回原题的条件里检查：人数、总份数、总价、盈亏都要对得上。",
+      "kind": "skill",
+      "boundary": "exact",
+      "misconception": "只填一个看起来对的数，不回原条件检查，也不看单位。",
+      "dependsOn": [
+        "K1",
+        "K2",
+        "K3",
+        "K4"
+      ],
+      "mechanic": "每一章结论页都用原条件复述并验算，最后结算页把四种思考习惯再串一遍。",
+      "verification": "requirements R1/R2: 完整脚本通关，四章答案同时满足原条件。",
+      "sourceId": "compulsory-math-2022",
+      "section": "第二学段 数量关系·检验"
+    }
+  ]
+}

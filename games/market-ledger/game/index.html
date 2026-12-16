@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f4efe4'/%3E%3Cpath d='M8 10h16v12H8z' fill='%23fffdf8' stroke='%233f6b57' stroke-width='1.6'/%3E%3Cpath d='M11 14h10M11 18h7' stroke='%239a5b36' stroke-width='1.6'/%3E%3C/svg%3E" />
+<title data-i18n="title">小账本</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="top-left">
+      <button id="back" class="back" type="button" aria-label="返回上一步" data-i18n-label="back.label">
+        <span class="back-arrow" aria-hidden="true">←</span>
+        <span data-i18n="back">返回</span>
+      </button>
+      <div class="brand">
+        <h1 data-ga-copy="title" data-i18n="title"></h1>
+        <p class="sub" data-ga-copy="subtitle" data-i18n="subtitle"></p>
+      </div>
+    </div>
+    <div class="progress">
+      <span id="stage" class="stage"></span>
+      <ol id="dots" class="dots" data-i18n-label="progress.label"></ol>
+    </div>
+  </header>
+
+  <p id="goal" data-ga-goal data-i18n="goal" hidden></p>
+
+  <main class="main">
+    <section id="board" class="board" data-ga-world aria-label=""></section>
+  </main>
+
+  <footer class="foot">
+    <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+    <p id="tip" class="tip" data-ga-goal data-i18n="goal.short"></p>
+  </footer>
+</div>
+
+<section id="ready" class="overlay" data-ga-run-ready hidden>
+  <div class="card ready-card">
+    <p class="eyebrow" data-i18n="ready.eyebrow">四笔生活账</p>
+    <h2 data-i18n="title"></h2>
+    <p class="lead" data-ga-goal data-i18n="goal"></p>
+    <ul class="how">
+      <li data-i18n="ready.how1"></li>
+      <li data-i18n="ready.how2"></li>
+      <li data-i18n="ready.how3"></li>
+    </ul>
+    <p id="rules" class="keys" aria-hidden="true"></p>
+    <button class="btn primary" data-ga-ui="start" data-i18n="ready.start"></button>
+  </div>
+</section>
+
+<section id="menu" class="overlay" hidden>
+  <div class="card">
+    <h2 data-i18n="menu.title">已暂停</h2>
+    <p class="lead" data-i18n="menu.lead">进度都还在。继续，或者从头再来。</p>
+    <div class="row-actions">
+      <button class="btn primary" type="button" data-ga-ui="resume" data-i18n="menu.resume">继续</button>
+      <button class="btn" type="button" data-ga-ui="reset" data-i18n="menu.reset">重来</button>
+    </div>
+  </div>
+</section>
+
+<section id="result" class="overlay" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden>
+  <div class="card result-card">
+    <p class="eyebrow" data-i18n="result.eyebrow">四笔账</p>
+    <h2 id="result-title" data-i18n="result.title"></h2>
+    <p class="lead" id="result-summary" data-i18n="result.summary"></p>
+    <h3 data-i18n="result.habitsTitle"></h3>
+    <ol id="review" class="review"></ol>
+    <div class="row-actions">
+      <button id="again" class="btn primary" type="button" data-ga-ui="restart" data-i18n="result.again"></button>
+      <button id="home" class="btn" type="button" data-i18n="result.home"></button>
+    </div>
+  </div>
+</section>
+
+<script src="ga-kernel.js"></script>
+<script src="rules.js"></script>
+<script src="i18n.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

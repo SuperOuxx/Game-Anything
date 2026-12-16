@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "sessionMinutes": 10,
+  "beats": [
+    {
+      "id": "list",
+      "kind": "teach",
+      "intendedDifficulty": 1,
+      "rules": [
+        "K1"
+      ],
+      "newConcepts": [
+        "逐碗切换",
+        "把买法记下来"
+      ],
+      "goal": "一家三口每人一碗，在 60 元以内找出所有买法；先记下最便宜的，再一碗一碗换成加肉，观察总价的变化，判断还有没有第四种。",
+      "minutes": 2.5
+    },
+    {
+      "id": "shares",
+      "kind": "teach",
+      "intendedDifficulty": 2,
+      "rules": [
+        "K2"
+      ],
+      "newConcepts": [
+        "把小的量看成 1 份",
+        "数总份数"
+      ],
+      "goal": "先想清楚一支钢笔相当于几份，再把 3 对笔的份数数出来，用 36 元求 1 份，最后得到两种笔的单价。",
+      "minutes": 2.5
+    },
+    {
+      "id": "plans",
+      "kind": "practise",
+      "intendedDifficulty": 3,
+      "rules": [
+        "K3"
+      ],
+      "newConcepts": [
+        "分类算票价",
+        "凑够团体人数"
+      ],
+      "goal": "先判断团体票对谁划算，再切换票种看总价；老师不够 25 人时，试着请 5 名学生一起凑团体，找到最省的 5125 元并算出省了多少。",
+      "minutes": 2.5
+    },
+    {
+      "id": "profit",
+      "kind": "practise",
+      "intendedDifficulty": 3,
+      "rules": [
+        "K4",
+        "K5"
+      ],
+      "newConcepts": [
+        "分段算盈亏"
+      ],
+      "goal": "先算本钱和 95 盒的收入，看到已经多出 100 元；再算剩下 25 盒按 10 元收回多少，最后合起来得到 350 元。比较“已经收回的钱”和“每盒利润”两种看法，避免重复计算剩下 25 盒的成本。",
+      "minutes": 2.5
+    }
+  ]
+}

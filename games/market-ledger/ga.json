@@ -1,0 +1,102 @@
+{
+  "id": "market-ledger",
+  "title": "小账本",
+  "subtitle": "四笔生活账，一笔一笔想清楚",
+  "tagline": "买粿条、买笔、买门票、卖奶酪——不背公式，自己把账算明白。",
+  "domain": "小学数学：数量关系",
+  "knowledgeGoal": "遇到列举、倍数、方案比较和盈亏问题时，先看清条件，再有顺序地试、按份数想、分类比较、分段算账，最后用原条件验算。",
+  "genre": "数学操作解谜",
+  "minutes": 10,
+  "entry": "game/index.html",
+  "viewport": {
+    "width": 1100,
+    "height": 760
+  },
+  "version": "0.1.0",
+  "platforms": [
+    "desktop",
+    "phone"
+  ],
+  "orientation": "any",
+  "presentation": "dom",
+  "i18n": {
+    "locales": [
+      "zh-CN"
+    ],
+    "default": "zh-CN",
+    "dir": "game/i18n"
+  },
+  "inputWitness": {
+    "version": 2,
+    "cases": [
+      {
+        "id": "q1-record",
+        "seed": 1,
+        "events": [
+          {
+            "kind": "click",
+            "target": "[data-act=\"q1-record\"]"
+          }
+        ],
+        "expect": {
+          "source": "state",
+          "path": [
+            "q1",
+            "plans",
+            "length"
+          ],
+          "equals": 1
+        }
+      }
+    ]
+  },
+  "notext": {
+    "textDriven": true,
+    "endings": "single"
+  },
+  "ux": {
+    "consequences": "preview",
+    "numericMeters": true,
+    "turnLimits": false,
+    "loss": "none"
+  },
+  "world": {
+    "layout": "non-spatial"
+  },
+  "onboarding": {
+    "firstAction": "q1-record"
+  },
+  "look": {
+    "dimension": "2d",
+    "style": "paper-cut",
+    "stylisation": "flat paper shapes, thin ink outlines, no texture",
+    "palette": [
+      "#f4efe4",
+      "#fffdf8",
+      "#2b2f2a",
+      "#35624e",
+      "#8b4f2e"
+    ],
+    "camera": "fixed worksheet view",
+    "conceit": "a quiet household ledger on a paper desk"
+  },
+  "art": {
+    "staging": {
+      "grounding": "not-applicable",
+      "reason": "The play area is a flat DOM worksheet with bowl, pen, ticket and price controls; it has no painted actor or spatial scene to ground."
+    }
+  },
+  "firstlook": {
+    "zh-CN": {
+      "about": "四笔生活账的逐步引导练习",
+      "goal": "把四笔生活账一笔一笔算清楚",
+      "firstAction": "记下这种买法",
+      "confirmed": "记账本里出现第一种买法",
+      "nextAction": "点一下彦凝的碗，换成加肉"
+    }
+  },
+  "claims": {
+    "knowledge": true,
+    "agents": false
+  }
+}

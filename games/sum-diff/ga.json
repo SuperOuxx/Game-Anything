@@ -1,0 +1,42 @@
+{
+  "id": "sum-diff",
+  "title": "刚刚好",
+  "subtitle": "用移多补少解决和差问题",
+  "tagline": "两筐水果一共多少、相差多少，一步一步算出每筐各有多少。",
+  "domain": "小学数学：和差问题",
+  "knowledgeGoal": "看到两个数的和与差，能用移多补少或（和±差）÷2 求出两个数，并用和与差验算。",
+  "genre": "数学操作解谜",
+  "minutes": 8,
+  "entry": "game/index.html",
+  "viewport": { "width": 1100, "height": 760 },
+  "version": "0.1.0",
+  "i18n": {
+    "locales": ["zh-CN", "en"],
+    "default": "zh-CN",
+    "dir": "game/i18n"
+  },
+  "presentation": "dom",
+  "inputWitness": {
+    "version": 2,
+    "cases": [
+      {
+        "id": "drag-and-confirm",
+        "seed": 1,
+        "events": [
+          { "kind": "key", "target": "#split-range", "key": "ArrowRight" },
+          { "kind": "click", "target": "[data-act=\"confirm-split\"]" }
+        ],
+        "expect": { "source": "state", "path": ["solved"], "equals": 1 }
+      }
+    ]
+  },
+  "notext": { "textDriven": true, "endings": "single" },
+  "ux": {
+    "consequences": "preview",
+    "numericMeters": true,
+    "turnLimits": false,
+    "loss": "none"
+  },
+  "world": { "layout": "non-spatial" },
+  "claims": { "knowledge": true, "agents": false }
+}

@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "sessionMinutes": 8,
+  "beats": [
+    {
+      "id": "drag",
+      "kind": "teach",
+      "intendedDifficulty": 1,
+      "rules": ["K1", "K3", "K4"],
+      "newConcepts": ["拖动分隔观察和不变、差成对变化"],
+      "goal": "两关拖动：把总数分成两份，让相差刚好是题目说的数。第一关数字小，第二关数字稍大。",
+      "minutes": 2
+    },
+    {
+      "id": "guided",
+      "kind": "teach",
+      "intendedDifficulty": 2,
+      "rules": ["K1", "K2", "K4"],
+      "newConcepts": ["拖动线段图拿走与补回差", "看图填总数并填写符号、结果写算式"],
+      "goal": "一关：把甲多出的部分拖到暂存区；在图上填出甲乙一共剩下的数量；填写运算符号和结果，写出减、除、加三道算式，发现甲 = 乙；再把暂存部分拖回甲。",
+      "minutes": 2.5
+    },
+    {
+      "id": "fade",
+      "kind": "practise",
+      "intendedDifficulty": 2,
+      "rules": ["K1", "K2", "K4"],
+      "newConcepts": [],
+      "goal": "一关只留两个空：平分后多少、补回后甲多少。线段图还在。",
+      "minutes": 1.5
+    },
+    {
+      "id": "formula",
+      "kind": "practise",
+      "intendedDifficulty": 3,
+      "rules": ["K2", "K4"],
+      "newConcepts": ["（和 + 差）÷ 2 与（和 − 差）÷ 2"],
+      "goal": "一关直接用两条算式求甲和乙。",
+      "minutes": 1.5
+    },
+    {
+      "id": "word",
+      "kind": "test",
+      "intendedDifficulty": 3,
+      "rules": ["K1", "K2", "K4"],
+      "newConcepts": [],
+      "goal": "一关只有应用题文字；需要时可以自己打开线段图。",
+      "minutes": 1
+    }
+  ]
+}
