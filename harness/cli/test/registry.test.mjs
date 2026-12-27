@@ -8,7 +8,7 @@ import test from 'node:test';
 import { playableIdentity } from '../lib/blind.mjs';
 import { checkEntry, checkEntryShape, checkRegistry, detachedEvidenceDigest, evidenceSet, pendingEvidence, PORTFOLIO_SUITES, packageDigest,
   playerCheckResults, suiteApplicability, verificationPlan, verificationProblems } from '../lib/registry.mjs';
-import { changedPackages, machinePortions } from '../../../.github/verify-games.mjs';
+import { changedPackages, gameShard, machinePortions } from '../../../.github/verify-games.mjs';
 
 const profiles = JSON.parse(readFileSync(new URL('./fixtures/diff-catalogue/manifests.json', import.meta.url), 'utf8'));
 
@@ -273,13 +273,16 @@ test('the CLI rejects the retired verification flag with a migration message', (
   assert.match(result.stderr, /--legacy has been removed.*--profile portfolio/);
 });
 
-test('catalogue rejects each claim opt-out and a single-language submission', (t) => {
+test('published training still needs agent evidence but does not imply teaching', (t) => {
   const { root, entry, manifest, put, refresh } = setup(t);
-  for (const claim of ['knowledge', 'agents']) {
-    put('ga.json', { ...manifest, claims: { [claim]: false } });
-    refresh();
-    assert.match(errors(entry, root), new RegExp(`catalogue requires claims[.]${claim} to be true`));
-  }
+  put('ga.json', { ...manifest, claims: { knowledge: false } });
+  refresh();
+  assert.equal(errors(entry, root), '');
+  assert.match(errors({ ...entry, verification: { ...entry.verification, targets: ['teaching'] } }, root),
+    /required capability did not pass: teaching/);
+  put('ga.json', { ...manifest, claims: { agents: false } });
+  refresh();
+  assert.match(errors(entry, root), /published training capabilities require/);
   put('ga.json', { ...manifest, i18n: { default: 'en', locales: ['en'] } });
   refresh();
   assert.match(errors(entry, root), /portfolio requires both en and zh-CN/);
@@ -375,7 +378,7 @@ test('public registry refuses private rule sources and requires both portfolio l
 test('ga publish writes an entry checkRegistry accepts and leaves the registry intact on rejection', (t) => {
   const { root, dir, entry, manifest, report, put } = setup(t, { level: 'reviewed' });
   const registry = path.join(root, 'registry.json');
-  const publish = (...args) => ga('publish', dir, '--registry', registry, ...args);
+  const publish = (...args) => ga('publish', dir, '--registry', registry, '--level', 'auto', ...args);
   const originalDigest = report.buildDigest;
   unlinkSync(registry);
   delete manifest.original;
@@ -413,10 +416,13 @@ test('ga publish writes an entry checkRegistry accepts and leaves the registry i
   assert.equal(readFileSync(registry, 'utf8'), bytes);
 });
 
-test('public publish and registry checks require a complete, current play-first decision at both levels', (t) => {
+test('auto and reviewed keep current grading and visual review without requiring owner play', (t) => {
   const { root, dir, evidenceDir, entry, decision, put, refresh } = setup(t, { level: 'reviewed', writeRegistry: false });
   const registry = path.join(root, 'registry.json');
   const publish = (level) => ga('publish', dir, '--registry', registry, '--level', level);
+  delete decision.ownerAcceptance;
+  put('qa/acceptance.json', decision);
+  refresh();
   for (const level of ['auto', 'reviewed']) {
     const published = publish(level);
     assert.equal(published.status, 0, published.stdout + published.stderr);
@@ -431,7 +437,6 @@ test('public publish and registry checks require a complete, current play-first 
     ['below floor', /visuals grade C is below B/, (row) => { row.grades.visuals = 'C'; }],
     ['missing grade', /stability grade is missing, pending or invalid/, (row) => { delete row.grades.stability; }],
     ['pending visual review', /visual review requires a passing verdict/, (row) => { row.visualReview.verdict = 'pending'; }],
-    ['pending owner acceptance', /owner acceptance requires a passing verdict/, (row) => { row.ownerAcceptance.verdict = 'pending'; }],
   ];
   for (const [name, message, change] of cases) {
     if (change) {
@@ -553,7 +558,36 @@ test('identifies changed package files and registry-only pin changes', () => {
   const targets = changedPackages(before, after, ['registry.json', 'games/pond/game/scene.mjs', 'games/city/ga.json'], () => true);
   assert.deepEqual([...targets.packages], [['games/pond', game], ['games/city', null]]);
   assert.deepEqual(targets.standalone, [added]);
+  const tooling = ['harness/cli/lib/arena.mjs', '.github/verify-games.mjs'];
+  const unchanged = changedPackages(before, before, tooling, () => true);
+  assert.equal(unchanged.packages.size, 0);
+  assert.deepEqual(unchanged.standalone, []);
+  const mixed = changedPackages(before, after, [...tooling, 'registry.json', 'games/pond/game/scene.mjs'], () => true);
+  assert.deepEqual([...mixed.packages], [['games/pond', game]]);
+  assert.deepEqual(mixed.standalone, [added]);
+  const peers = changedPackages(before, before, ['gamehub/catalog.config.json'], () => true);
+  assert.deepEqual([...peers.packages], [['games/pond', game]]);
+  assert.deepEqual(peers.standalone, [ext]);
   assert.deepEqual(changedPackages(before, before, ['README.md'], () => true).standalone, []);
+});
+
+test('verification shards cover every unlisted game once and keep registry checks together', () => {
+  const listed = { id: 'pond' };
+  const paths = Array.from({ length: 16 }, (_, i) => 'games/demo-' + i);
+  const games = new Map(paths.map(name => [name, null]));
+  games.set('games/pond', listed);
+  assert.deepEqual(gameShard(games, 0, 1), games);
+  const seen = [];
+  for (let i = 0; i < 8; i++) {
+    const shard = gameShard(games, i, 8);
+    assert.equal(shard.get('games/pond'), listed);
+    assert.equal(shard.size, 3);
+    for (const [dir, entry] of shard) if (!entry) seen.push(dir);
+  }
+  assert.deepEqual(seen.sort(), paths.sort());
+  for (const [index, count] of [[0, 0], [-1, 2], [2, 2], [0, 1.5], [NaN, 2]]) {
+    assert.throws(() => gameShard(games, index, count), /Invalid game verification shard/);
+  }
 });
 
 test('separates hybrid review requirements without relaxing their automated checks', () => {
@@ -680,7 +714,7 @@ test('publish and registry check share an explicit staging root for existing sta
   const file = path.join(local.root, 'registry.json');
   const original = JSON.stringify({ version: 1, games: [pinned.entry] });
   writeFileSync(file, original);
-  const publish = (...flags) => ga('publish', local.dir, '--registry', file, ...flags);
+  const publish = (...flags) => ga('publish', local.dir, '--registry', file, '--level', 'auto', ...flags);
   const missing = publish();
   assert.equal(missing.status, 1, missing.stderr);
   assert.match(missing.stdout, /court-rally:.*community-sources/);

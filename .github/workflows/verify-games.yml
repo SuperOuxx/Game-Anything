@@ -4,8 +4,61 @@ on:
     branches: [main]
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      shards: ${{ steps.count.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: .github
+      # Only read Git paths and trusted base metadata here. Never load submission code.
+      - id: count
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: |
+          read -r _ base head extra < <(git rev-list --parents -n 1 HEAD)
+          [[ "$head" == "$HEAD_SHA" && -z "$extra" ]]
+          git merge-base --is-ancestor "$base" "refs/remotes/origin/$BASE_REF"
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          import subprocess
+          def git(*args):
+              return subprocess.check_output(["git", *args])
+          files = set(git("diff", "--name-only", "--no-renames", "-z", "HEAD^1", "HEAD").split(b"\0"))
+          registry = json.loads(git("show", "HEAD^1:registry.json"))
+          roots = [b"games/"] + [row["source"]["path"].encode() + b"/" for row in registry["games"]
+                                if row["source"]["kind"] == "in-repo"]
+          inputs = {b"registry.json", b"gamehub/catalog.config.json", b".github/workflows/verify-games.yml",
+                    b".github/verify-games.mjs", b".github/game-verifier.Dockerfile", b".github/gitleaks-games.toml",
+                    b".github/check-verifier-environment.mjs", b".github/prepare-clinic-evidence.mjs"}
+          affected = bool(files & inputs) or any(f.startswith(tuple(roots)) for f in files)
+          dirs = {p.split(b"/", 2)[1] for p in files if p.startswith(b"games/") and p.count(b"/") >= 2}
+          print("shards=" + json.dumps(list(range(max(1, min(len(dirs), 8)))) if affected else []))
+          PY
+      # The full verifier already scans the commit range. Keep that coverage on lighter PRs too.
+      - name: Scan non-game changes with the base branch rules
+        if: steps.count.outputs.shards == '[]'
+        run: |
+          rules="$(mktemp -d)"
+          git show HEAD^1:.github/gitleaks-games.toml > "$rules/gitleaks.toml"
+          (cd "$rules" && GOBIN="$rules" go install github.com/zricethezav/gitleaks/v8@v8.24.3)
+          "$rules/gitleaks" git --redact=100 --no-banner --config "$rules/gitleaks.toml" \
+            --gitleaks-ignore-path "$rules" --ignore-gitleaks-allow --log-opts HEAD^1..HEAD .
   verify-games:
+    needs: plan
+    if: needs.plan.outputs.shards != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -48,9 +101,11 @@ jobs:
             harness/core
             harness/py
             harness/feedback
+            harness/reuse
             harness/evaluation
             harness/tools
             modes
+            integrations
             gamehub
       - uses: actions/setup-node@v5
         with:
@@ -66,19 +121,39 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/ga-build/harness/cli"
           cp -R harness/cli/ga.mjs harness/cli/lib "$RUNNER_TEMP/ga-build/harness/cli/"
-          cp -R harness/py harness/core harness/tools harness/evaluation harness/feedback harness/agent-api "$RUNNER_TEMP/ga-build/harness/"
-          cp -R modes "$RUNNER_TEMP/ga-build/"
+          cp -R harness/py harness/core harness/tools harness/evaluation harness/feedback harness/reuse harness/agent-api "$RUNNER_TEMP/ga-build/harness/"
+          cp -R modes integrations "$RUNNER_TEMP/ga-build/"
           cp -R gamehub "$RUNNER_TEMP/ga-build/"
           cp -R package.json npm-shrinkwrap.json .github "$RUNNER_TEMP/ga-build/"
-          docker build --tag ga-game-verifier \
+          docker build --platform linux/amd64 --tag ga-game-verifier \
             --file .github/game-verifier.Dockerfile "$RUNNER_TEMP/ga-build"
+      - name: Inventory browser channels (each package requires its own channel)
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/ga-evidence"
+          docker run --rm --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --pids-limit 768 --shm-size 1g \
+            --tmpfs /tmp:exec,size=2g --user "$(id -u):$(id -g)" \
+            ga-game-verifier node .github/check-verifier-environment.mjs --inventory \
+            | tee "$RUNNER_TEMP/ga-evidence/environment.json"
       - name: Verify registry and changed games
         working-directory: verifier
         env:
           BASE_SHA: ${{ steps.base.outputs.sha }}
+          GA_GAME_SHARD: ${{ matrix.shard }}
+          GA_GAME_SHARDS: ${{ strategy.job-total }}
           GA_RELEASE_EVIDENCE_ROOT: ${{ vars.GA_RELEASE_EVIDENCE_ROOT }}
         run: |
           submission="$GITHUB_WORKSPACE/submission"
+          if [[ -z "$GA_RELEASE_EVIDENCE_ROOT" ]]; then
+            export GA_RELEASE_EVIDENCE_ROOT="$RUNNER_TEMP/ga-release"
+            if [[ -f .github/prepare-release-evidence.mjs ]]; then
+              node .github/prepare-release-evidence.mjs "$GA_RELEASE_EVIDENCE_ROOT" "$submission"
+            else
+              # The rollout PR still uses the older trusted base; never run its submitted scripts.
+              node .github/prepare-clinic-evidence.mjs "$GA_RELEASE_EVIDENCE_ROOT"
+            fi
+          fi
           mkdir "$RUNNER_TEMP/ga-stage"
           node .github/verify-games.mjs ci "$BASE_SHA" \
             "$RUNNER_TEMP/ga-stage" "$RUNNER_TEMP/ga-evidence" "$submission"
@@ -92,6 +167,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: game-verification
+          name: ${{ strategy.job-total == 1 && 'game-verification' || format('game-verification-{0}', matrix.shard) }}
           path: ${{ runner.temp }}/ga-evidence/
           if-no-files-found: ignore

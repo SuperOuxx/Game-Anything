@@ -7,7 +7,7 @@ import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { shootRound, buildBoard, worldSuite } from '../lib/art.mjs';
-import { outcome, dominance, restart, spec } from '../../evaluation/suites.mjs';
+import { controls, outcome, dominance, restart, spec } from '../../evaluation/suites.mjs';
 import { playableIdentity } from '../lib/blind.mjs';
 import { AGENT_SCRIPT, loadPackage, openBrowser, openGame, serve } from '../../core/runtime.mjs';
 import { checkAudioCompanion, record, trustedStep } from '../../feedback/record.mjs';
@@ -30,7 +30,7 @@ async function fixture(t, name) {
   return { pkg, browser, base: server.base, server, agentScript: AGENT_SCRIPT, thresholds: pkg.thresholds, shotsDir: pkg.path('qa', 'shots') };
 }
 
-test('every launch game ships the player Restart marker', () => {
+test('every launch game ships a player Restart marker or an accessible native restart button', () => {
   const { firstParty } = readCatalogConfig(root);
   assert.ok(firstParty.length > 0, 'the launch catalogue is empty');
   for (const id of firstParty) {
@@ -43,7 +43,11 @@ test('every launch game ships the player Restart marker', () => {
       .filter((entry) => entry.isFile() && /\.m?js$/.test(entry.name))
       .some(({ name }) => /setAttribute\('data-ga-ui',\s*'restart'\)/
         .test(readFileSync(pkg.path('game', name), 'utf8')));
-    assert.ok(hasMarker, `${id} is missing the player Restart marker`);
+    // A native restart control can declare its identity and keyboard shortcut
+    // directly. The renovation browser tests exercise it on desktop and mobile.
+    const nativeRestart = /<button\b(?=[^>]*\bid="restart")(?=[^>]*\baria-label="[^"]+")(?=[^>]*\baria-keyshortcuts="R")[^>]*>/.test(html)
+      && /\$\(['"]restart['"]\)\.onclick\s*=\s*\(\)\s*=>/.test(html);
+    assert.ok(hasMarker || nativeRestart, `${id} is missing the player Restart marker`);
   }
 });
 
@@ -106,6 +110,20 @@ test('opening-only shots work before the page implements the Game API', async (t
   writeFileSync(pkg.path('ga.json'), JSON.stringify({ ...manifest, entry: 'game/missing.html' }));
   await assert.rejects(exec(process.execPath, [path.join(root, 'harness/cli/ga.mjs'), 'shots', pkg.root, '--opening']),
     { code: 2, stderr: /opening returned HTTP 404/ });
+});
+
+test('path shots name the missing quiet search method once and stay silent when the game has it', async (t) => {
+  const { pkg } = await fixture(t, 'toy');
+  const { manifest } = pkg, entry = pkg.path(manifest.entry), html = readFileSync(entry, 'utf8');
+  writeFileSync(pkg.path('ga.json'), JSON.stringify({ ...manifest, playtest: { ...manifest.playtest, episodes: 2, rollouts: 2, rolloutDepth: 4 } }));
+  const shots = () => exec(process.execPath, [path.join(root, 'harness/cli/ga.mjs'), 'shots', pkg.root]);
+  const missing = await shots();
+  assert.equal(missing.stderr.match(/has no withoutNotifications\(run\)/g)?.length, 1, missing.stderr);
+  assert.doesNotMatch(missing.stdout, /withoutNotifications/);
+  writeFileSync(entry, html.replace('restore:(s)=>', 'withoutNotifications:(run)=>run(),restore:(s)=>'));
+  const quiet = await shots();
+  assert.match(quiet.stderr, /browser episodes informed: 2\/2/);
+  assert.doesNotMatch(quiet.stderr, /withoutNotifications/);
 });
 
 test('verify reports the playable file that changed while a suite was running', async (t) => {
@@ -485,4 +503,95 @@ test('legacy held-out replay starts fresh, requires a terminal and detects a dif
       assert.equal(changed.mismatchAt, 0);
     }
   }
+});
+
+test('speculative wins cannot override live losses, and planning is opt-in', async t => {
+  const page = await browser.newPage();
+  t.after(() => page.close());
+  await page.addScriptTag({ content: AGENT_SCRIPT });
+  const records = await page.evaluate(() => {
+    let state, predictions = 0;
+    window.__GA__ = {
+      reset: () => { state = { turn: 0 }; },
+      state: () => state,
+      legalActions: () => [{ id: 'play' }, { id: 'wait', idle: true }],
+      status: () => state.turn ? 'lost' : 'playing',
+      snapshot: () => ({ ...state }),
+      restore: snap => { state = { ...snap }; },
+      step: () => { state.turn++; },
+      actionTags: () => [],
+    };
+    window.GAME_RULES = {
+      apply: (s, a) => { predictions++; a.id = 'forged'; s.predicted = true; },
+      status: s => s.predicted ? 'won' : 'playing',
+    };
+    const run = opts => window.__GA_AGENTS__.episode('informed', 1,
+      { rollouts: 2, rolloutDepth: 2, maxSteps: 2, keepTrace: true, ...opts });
+    const ordinary = run({});
+    const before = predictions;
+    const planned = run({ planningModel: 'rules' });
+    return { before, predictions, ordinary, planned, state };
+  });
+  assert.equal(records.before, 0);
+  assert.equal(records.predictions, 4);
+  assert.deepEqual(records.state, { turn: 1 });
+  for (const record of [records.ordinary, records.planned]) {
+    assert.equal(record.error, null);
+    assert.equal(record.status, 'lost');
+    assert.equal(record.steps, 1);
+    assert.ok(['play', 'wait'].includes(record.trace[0]));
+  }
+});
+
+test('native menu controls reject a running clock behind a pause screen', async t => {
+  const ctx = await fixture(t, 'toy');
+  ctx.pkg.manifest.platforms = ['desktop'];
+  ctx.pkg.manifest.controlWitness = {
+    ready: 'body[data-screen=ready]', playing: 'body[data-screen=playing]', paused: 'body[data-screen=paused]',
+    start: ['begin'], pause: ['hold'], resume: ['go'], reset: ['home'],
+  };
+  const file = ctx.pkg.path(ctx.pkg.manifest.entry);
+  const html = `<!doctype html><body data-screen="ready">
+    <button id="begin">Start</button><button id="hold">Pause</button>
+    <button id="go">Resume</button><button id="home">Reset</button>
+    <script>
+      const menu = document.body.dataset;
+      for (const [id, screen] of Object.entries({begin:'playing',hold:'paused',go:'playing',home:'ready'})) {
+        document.getElementById(id).onclick = () => { menu.screen = screen; };
+      }
+      onkeydown = e => {
+        if (e.key === 'Escape') menu.screen = menu.screen === 'paused' ? 'playing' : 'paused';
+      };
+      window.__GA__ = {version:1, state:() => ({turn:0}), status:() => 'playing'};
+    </script>`;
+  writeFileSync(file, html);
+  const healthy = await controls(ctx);
+  assert.equal(healthy.status, 'PASS', healthy.summary);
+  writeFileSync(file, html.replace('turn:0', "turn:menu.screen === 'paused' ? performance.now() : 0"));
+  const broken = await controls(ctx);
+  assert.equal(broken.status, 'FAIL', broken.summary);
+  assert.match(broken.summary, /advanced while paused/);
+});
+
+test('native touch reaches the button and rejects covered or disabled targets', async t => {
+  const { tapVisibleTarget } = await import('../lib/cold-input.mjs');
+  const page = await browser.newPage({ hasTouch: true, viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
+  t.after(() => page.close());
+  await page.setContent(`<button id="start"><span>Start</span></button>
+    <div hidden style="position:fixed;inset:0"></div>
+    <script>
+      window.touches = 0;
+      document.querySelector('button').addEventListener('touchstart', event => {
+        if (event.isTrusted) window.touches++;
+      });
+    </script>`);
+  const target = page.locator('button');
+  await tapVisibleTarget(page, target);
+  assert.equal(await page.evaluate(() => window.touches), 1);
+  await page.locator('div').evaluate(el => { el.hidden = false; });
+  await assert.rejects(tapVisibleTarget(page, target), /touch target is unavailable/);
+  await page.locator('div').evaluate(el => { el.hidden = true; });
+  await target.evaluate(el => { el.disabled = true; });
+  await assert.rejects(tapVisibleTarget(page, target), /touch target is unavailable/);
+  assert.equal(await page.evaluate(() => window.touches), 1);
 });

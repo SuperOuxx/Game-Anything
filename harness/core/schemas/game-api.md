@@ -1,6 +1,6 @@
 # Game API (`window.__GA__`, version 1)
 
-Every Game-Anything game exposes this object as soon as its rules and initial state are ready.
+Games opting into browser agent checks expose this object when their rules and initial state are ready.
 The view can finish drawing after the API is available. Browser rules checks use this API.
 Rendering and input checks also inspect or operate the live page. Inputs and returned data are
 plain JSON.
@@ -23,6 +23,7 @@ window.__GA__ = {
   progress(),           // 0..1 heuristic of how close the player is to winning (for search agents)
   snapshot(),           // JSON copy of everything needed to resume
   restore(snap),        // resume from a snapshot exactly
+  withoutNotifications(run), // optional: call run() and return its result with view updates paused (see Quiet search)
   actionTags(action),   // knowledge tags for an action: ['K1:follow'], ['K2:violate'], [] ...
   phase(),              // id of the beat being played now, matching design/levels.json beats[].id
 };
@@ -39,6 +40,42 @@ Use requirement source `domain` when a result depends on a real
 rule. Older contracts may use `learning`. In the internal rule map, use `player` for the
 intended player. Existing maps may use `learner`. Keep rule IDs, requirements, owner words,
 and replays intact when changing metadata.
+
+## Quiet search
+
+Browser search plays many simulated moves through the live API before each real move. When
+the view redraws on every `step` or `restore`, those moves can take minutes and use gigabytes
+of memory. Games on the shared kernel already pause the view with `withoutNotifications(run)`.
+A game with its own engine can add the same method:
+
+```js
+let quiet = false;
+const changed = () => { if (!quiet) redraw(); }; // step, restore and reset call this
+function withoutNotifications(run) {
+  const previous = quiet;
+  quiet = true;
+  try { return run(); } finally { quiet = previous; }
+}
+```
+
+`run` is synchronous. The search restores its starting snapshot before `run` returns, so the
+view stays correct without an extra redraw. The method is optional. Without it the search
+still runs. `ga shots` then prints one notice, and so does `ga verify` with `--only` or
+`--details`.
+
+## Optional search model
+
+By default, browser search tries moves through the live API and restores snapshots.
+For costly simulations, set `playtest.planningModel` to `"rules"` in `ga.json` to
+evaluate hypothetical moves on a fresh clone of the current observation at each decision.
+Supply pure `window.GAME_RULES` functions `actions(state)`, `status(state)`,
+`progress(state)` and optionally `tags(state, action)`. The model's `apply(state, action)`
+mutates only the copied state. The planner increments its numeric `turn` after each move.
+
+The model can approximate physics. Only live legal actions can be selected, and
+`window.__GA__.step` commits the chosen move. Episode results, tags and subsequent
+observations come from the live API. The model does not change the episode count,
+rollout budget or checks for invalid states.
 
 ## Rules
 
@@ -172,7 +209,7 @@ player or NPC role, projected head and pixel height, current pose, pose revision
 action ID for a visible reaction. Return the depth basis from the same projection used to
 draw the world. Anchor portrait dialogue to the visible speaker. The `life` gate samples
 normal-speed play, checks responses within 300 ms, and looks for barks and a reciprocal
-NPC conversation. The witness belongs to the view. [Life kit and witness contract](../../../modes/guided/skills/ga-build/kit/life/README.md#gate-witness)
+NPC conversation. The witness belongs to the view. [Life kit and witness contract](../../../integrations/skills/ga-build/kit/life/README.md#gate-witness)
 
 Use `life.dialogueSampleStartMs` to locate a longer staged opening's dialogue beat.
 It adds a 3,600 ms idle dialogue sample starting at the declared offset on a fresh
@@ -354,12 +391,15 @@ and receives any rules reward for the final transition.
 
 Verification reports record `evidenceSet: {id, version, buildDigest}`. The harness
 chooses applicable live-input and replay evidence from manifest capabilities.
-Missing required evidence is pending. All packages use the six-check flow plus `spec`.
-Claims default to true. `claims.knowledge: false` permits omitting `knowledgeGoal` and makes `groundTruth` inapplicable.
+Missing required evidence is pending. Ordinary games can use the
+[player path](../../README.md#player-verification) without this API or a training contract.
+The following defaults describe the advanced Harness path without a player route.
 An enabled knowledge claim requires a nonempty `knowledgeGoal`.
-
-`claims.agents: false` makes `determinism` and `env` inapplicable. Portfolio release
-verification requires both claims and both English and Simplified Chinese.
+`claims.knowledge: false` disables teaching checks while retaining held-out task
+coverage for a training environment. A declared environment needs evidence even
+when the browser agent is optional. Published training capability IDs require
+environment, determinism and training evidence. Public catalogue entries need
+both English and Simplified Chinese.
 [Verification and manifest settings](../../README.md#default-verification)
 
 The default verification browser is selected by `GA_BROWSER_ENGINE=chromium`. Set `GA_BROWSER_ENGINE` to `firefox`

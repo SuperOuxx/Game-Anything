@@ -12,9 +12,12 @@ import { catalogueProblems } from './art.mjs';
 import { stylePackDigest, styleReview } from './styles.mjs';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
-import { declaredLocaleProblems, localeConfig, manifestOptionsProblems, portfolioLocaleProblems, shippedLocale } from './presentation.mjs';
+import { runtimeDigest } from './preview-runtime.mjs';
+import { gamePlatforms, declaredLocaleProblems, localeConfig, manifestOptionsProblems, portfolioLocaleProblems, shippedLocale } from './presentation.mjs';
 import { productionContract } from './production.mjs';
 import { externalEvidenceDirectory, packageLayoutProblems, releaseEvidenceDirectory } from './package-layout.mjs';
+
+import { basicQualifications, basicSuites, nativePlayer, playerSuites, qualifications, requiredCapabilities, requestedCapabilities } from './qualifications.mjs';
 
 const schema = JSON.parse(readFileSync(new URL('../../core/schemas/registry.schema.json', import.meta.url)));
 // Classification also used by the community verifier to distinguish machine and review evidence.
@@ -44,7 +47,15 @@ function claimResult(manifest, suite, portfolio = false) {
   const claim = suite === 'coverage' ? manifest.claims?.agents === false ? 'agents'
     : !manifest.coverage?.content?.length ? 'knowledge' : undefined : CLAIMS_BY_SUITE[suite];
   if (!claim || manifest.claims?.[claim] !== false) return;
-  if (!portfolio && suite === 'env' && Object.hasOwn(manifest, 'env')) return;
+  if (claim === 'knowledge' && suite === 'coverage' && manifest.env && manifest.claims?.agents !== false) return;
+  if (claim === 'knowledge') portfolio = false;
+  if (suite === 'env' && Object.hasOwn(manifest, 'env') && (!portfolio || nativePlayer(manifest))) return;
+  if (nativePlayer(manifest)) {
+    const requested = requestedCapabilities(manifest);
+    if ((suite === 'determinism' && requested.determinism) ||
+        (['coverage', 'mastery'].includes(suite) && requested.training)) return;
+    portfolio = false;
+  }
   return { status: portfolio ? 'FAIL' : 'NOT_APPLICABLE',
     summary: portfolio ? `portfolio requires claims.${claim} to be true` : 'opted out in ga.json claims',
     details: { claim } };
@@ -81,7 +92,7 @@ export function verificationStatus(results) {
   return statuses.every((status) => status === 'NOT_APPLICABLE') ? 'NOT_APPLICABLE' : 'PASS';
 }
 
-export function verificationPlan(manifest, { portfolio = false } = {}) {
+export function verificationPlan(manifest, { portfolio = false, level } = {}) {
   const env = manifest.env;
   const witness = manifest.inputWitness !== undefined;
   const joint = env?.seats?.mode === 'simultaneous';
@@ -90,10 +101,22 @@ export function verificationPlan(manifest, { portfolio = false } = {}) {
   const replay = env?.version === 2 || joint || structured || (env?.seats?.ids?.length ?? 1) > 1;
   const capabilities = [witness && 'live-input', replay && 'environment-replay', structured && 'structured-actions',
     joint && 'joint-actions', clock && 'fixed-clock'].filter(Boolean);
-  const id = ['browser', ...capabilities].join('+');
-  const names = portfolio ? [...simplifiedSuites, ...PORTFOLIO_SUITES] : [...simplifiedSuites, 'experience'];
+  const native = nativePlayer(manifest);
+  const id = [native ? 'player' : 'browser', ...capabilities].join('+');
+  const advanced = portfolio ? [...simplifiedSuites, ...PORTFOLIO_SUITES] : [...simplifiedSuites, 'experience'];
+  const requested = requestedCapabilities(manifest);
+  // A live-input witness or an older API package does not imply a training environment.
+  const names = level === 'basic' ? basicSuites(manifest) : native ? playerSuites(manifest) : advanced.filter(name => {
+    if (!manifest.entry || manifest.env !== undefined) return true;
+    if (name === 'env') return requested.environment || requested.training;
+    if (name === 'determinism') return requested.determinism;
+    if (name === 'mastery' || name === 'coverage') return requested.training;
+    if (name === 'groundTruth') return requested.teaching;
+    if (name === 'audio') return requested.audio;
+    return true;
+  });
   return {
-    id, version: 3, capabilities, names,
+    id: level === 'basic' ? `basic:${id}` : id, version: level === 'basic' ? 1 : native ? 4 : 3, capabilities, names,
     machineNames: names.filter((name) => !REVIEW_GATES.includes(name)),
     witnessIds: Array.isArray(manifest.inputWitness?.cases) ? manifest.inputWitness.cases.map((item) => item?.id) : [],
   };
@@ -217,6 +240,10 @@ export function checkEntryShape(entry) {
   return result(problems);
 }
 
+export function licenseProblems(value) {
+  return shape(value, schema.$defs.game.properties.license, 'license');
+}
+
 export function contributorProblems(value) {
   return shape(value, schema.$defs.game.properties.contributors, 'contributors');
 }
@@ -287,7 +314,9 @@ export function readCatalogConfig(root) {
   const validId = (id) => typeof id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id);
   if (!Array.isArray(config?.firstParty) || !config.firstParty.every(validId) ||
       new Set(config.firstParty).size !== config.firstParty.length ||
-      (config.featured != null && !validId(config.featured))) throw new Error('gamehub/catalog.config.json: invalid firstParty or featured game ID');
+      (config.withdrawn !== undefined && (!Array.isArray(config.withdrawn) || !config.withdrawn.every(validId) ||
+        new Set(config.withdrawn).size !== config.withdrawn.length)) ||
+      (config.featured != null && !validId(config.featured))) throw new Error('gamehub/catalog.config.json: invalid firstParty, withdrawn or featured game ID');
   return config;
 }
 
@@ -465,7 +494,8 @@ export function machinePortions(suites, requirements) {
   return { art: artPass ? 'PASS' : 'FAIL', spec: specPass ? 'PASS' : 'FAIL' };
 }
 export function portfolioGateProblems(manifest, plan, suites, community, level, root) {
-  const gates = level === 'reviewed' ? plan.names : plan.machineNames;
+  const native = nativePlayer(manifest);
+  const gates = level === 'basic' ? basicSuites(manifest) : native ? plan.names.filter(name => name !== 'art' || level === 'reviewed') : level === 'reviewed' ? plan.names : plan.machineNames;
   const problems = [];
   for (const gate of gates) {
     const verdict = suites?.[gate];
@@ -475,7 +505,10 @@ export function portfolioGateProblems(manifest, plan, suites, community, level, 
       problems.push(`verification: ${gate} did not pass`);
     }
   }
-  if (community?.art !== 'PASS' || community?.spec !== 'PASS') {
+  if (level !== 'basic' && native && manifest.style?.pack && suites?.art?.details?.style?.status !== 'PASS') {
+    problems.push('verification: selected style pack did not pass');
+  }
+  if (level !== 'basic' && !native && (community?.art !== 'PASS' || community?.spec !== 'PASS')) {
     problems.push('verification: the machine checks inside art and spec did not pass');
   }
   return problems;
@@ -513,13 +546,50 @@ function structureReplayProblems(root, suites, buildDigest) {
   });
 }
 
-export function verificationProblems(entry, report, buildDigest, plan = verificationPlan({}, { portfolio: true }), manifest = {}, root) {
+function basicEvidenceProblems(root, report, manifest) {
+  const evidence = report?.basicEvidence;
+  if (evidence?.version !== 1 || evidence.buildDigest !== report.buildDigest || !evidence.files?.length ||
+      !Array.isArray(evidence.files)) return ['verification: basic quality needs current browser artifact receipts'];
+  const problems = [];
+  const paths = new Set();
+  let files;
+  try { files = inventory(root, false).files; }
+  catch (error) { return [`verification: basic evidence unreadable: ${error.message}`]; }
+  for (const row of evidence.files) {
+    if (typeof row?.path !== 'string' || !/^qa\/shots\//.test(row.path) ||
+        row.path.split('/').some(part => !part || part === '.' || part === '..' || /[\\:\0]/.test(part)) ||
+        paths.has(row.path) || !/^[a-f0-9]{64}$/.test(row.sha256 ?? '')) {
+      problems.push('verification: invalid or repeated basic browser artifact receipt');
+      continue;
+    }
+    paths.add(row.path);
+    const file = files.get(row.path);
+    if (!file || createHash('sha256').update(readFileSync(file)).digest('hex') !== row.sha256) {
+      problems.push(`verification: basic browser artifact missing or changed: ${row.path}`);
+    }
+  }
+  if (nativePlayer(manifest)) for (const platform of gamePlatforms(manifest)) {
+    const labels = ['opening', ...[0, 1].flatMap(run => [`${run}-start`,
+      ...(manifest.play?.steps ?? []).map((_, i) => `${run}-${i}`)])];
+    for (const label of labels) if (!paths.has(`qa/shots/player-${platform}-${label}.png`)) {
+      problems.push(`verification: missing basic player frame receipt: ${platform}/${label}`);
+    }
+  }
+  else for (const frame of report.shots ?? []) if (!paths.has(frame)) {
+    problems.push(`verification: missing basic route frame receipt: ${frame}`);
+  }
+  return problems;
+}
+
+export function verificationProblems(entry, report, buildDigest, plan = verificationPlan({}, { portfolio: true }), manifest = {}, root, evidenceRoot = root) {
   const problems = [];
   if (report?.version !== 1 || report.game !== entry.id || report.gameVersion !== entry.version ||
     !Number.isFinite(Date.parse(report.at)) || report.digest !== entry.digest || report.status !== 'PASS' || report.infrastructureError) {
     problems.push('verification report must be a passing ga report for this game, version and package digest');
   }
-  if (report?.scope !== 'full' || !['auto', 'reviewed'].includes(report.level) ||
+  if (report?.scope !== 'full' || !['basic', 'auto', 'reviewed'].includes(report.level) ||
+    (entry.verification.level === 'basic' && report.level !== 'basic') ||
+    (entry.verification.level === 'auto' && report.level === 'basic') ||
     (entry.verification.level === 'reviewed' && report.level !== 'reviewed')) {
     problems.push(`verification: run ga verify <dir> --profile portfolio --level ${entry.verification.level}`);
   }
@@ -527,10 +597,32 @@ export function verificationProblems(entry, report, buildDigest, plan = verifica
     problems.push('verification: catalogue submissions require ga verify <dir> --profile portfolio');
   }
   problems.push(...portfolioGateProblems(manifest, plan, report?.suites, report?.community, entry.verification.level, root));
+  const q = qualifications(manifest, report ?? {});
+  for (const key of requiredCapabilities(entry)) {
+    if (q.capabilities[key] !== 'PASS') problems.push('verification: required capability did not pass: ' + key);
+  }
+  if (nativePlayer(manifest)) {
+    const profiles = report?.suites?.player?.details?.profiles;
+    if (!manifest.play?.steps?.length || !Array.isArray(profiles) || !gamePlatforms(manifest).every(platform =>
+      profiles.some(p => p.platform === platform && p.errors?.length === 0 && p.runs?.length === 2 &&
+        p.runs.every(run => run.length === manifest.play.steps.length && run.every((item, i) =>
+          item.step === i && item.observed === manifest.play.steps[i].expect &&
+          isDeepStrictEqual(item.stroke, manifest.play.steps[i].stroke) &&
+          isDeepStrictEqual(item.alsoVisible, manifest.play.steps[i].alsoVisible) && item.hash))))) {
+      problems.push('verification: missing current player input observations');
+    }
+  }
   if (buildDigest !== undefined && report?.buildDigest !== buildDigest) {
     problems.push('verification: stale or missing playable buildDigest');
   }
-  return [...problems, ...structureReplayProblems(root, report?.suites, buildDigest), ...evidenceSetProblems(plan, report, buildDigest)];
+  if (entry.verification.level === 'basic') {
+    const expected = basicQualifications(manifest, report ?? {});
+    if (!isDeepStrictEqual(report?.qualifications, expected)) problems.push('verification: basic qualifications must match measured safety/playability and leave review and capabilities unverified');
+    if (typeof report?.notVerified !== 'string' || !report.notVerified.trim()) problems.push('verification: basic quality needs its unverified review and capability disclosure');
+    if (report?.runtimeDigest !== runtimeDigest(manifest)) problems.push('verification: basic quality runtime differs from the current manifest');
+    problems.push(...basicEvidenceProblems(evidenceRoot, report, manifest));
+  }
+  return [...problems, ...(entry.verification.level === 'basic' ? [] : structureReplayProblems(root, report?.suites, buildDigest)), ...evidenceSetProblems(plan, report, buildDigest)];
 }
 
 function acceptanceProblems(files, buildDigest) {
@@ -551,7 +643,6 @@ function acceptanceProblems(files, buildDigest) {
   }
   for (const [record, person, name] of [
     ['visualReview', 'reviewer', 'visual review'],
-    ['ownerAcceptance', 'owner', 'owner acceptance'],
   ]) {
     const approval = decision[record];
     if (approval?.verdict !== 'pass') problems.push(`${label}: ${name} requires a passing verdict`);
@@ -562,7 +653,26 @@ function acceptanceProblems(files, buildDigest) {
   return problems;
 }
 
+// Evaluate detached human evidence independently of player and capability results.
+// Public admission rechecks the same files and their digest in the trusted root.
+export function reviewEvidence(pkg, buildDigest) {
+  const evidence = packageInventory(pkg.evidenceRoot).files;
+  const files = packageInventory(pkg.root).files;
+  const missing = ['qa/acceptance.json', 'qa/review.json', 'qa/art-review.json',
+    BLIND_REPORT, 'qa/maintainer-review.json'].filter(file => !evidence.has(file));
+  if (!files.has('requirements.json')) missing.push('requirements.json');
+  if (missing.length) return { status: 'PENDING', problems: missing.map(file => 'Missing ' + file) };
+  try {
+    const problems = [...acceptanceProblems(evidence, buildDigest),
+      ...reviewProblems(pkg.manifest, files, evidence, buildDigest)];
+    return { status: problems.length ? 'FAIL' : 'PASS', problems };
+  } catch (error) {
+    return { status: 'FAIL', problems: [error.message] };
+  }
+}
+
 function reviewProblems(entry, files, evidence, buildDigest) {
+  const manifest = json(requiredFile(files, 'ga.json'));
   const read = (name) => json(requiredFile(evidence, `qa/${name}.json`));
   const spec = read('review');
   const art = read('art-review');
@@ -586,10 +696,16 @@ function reviewProblems(entry, files, evidence, buildDigest) {
   }))) {
     problems.push('reviewed requires an evidenced built verdict for every visual and play requirement');
   }
-  if (art.verdict !== 'pass' || blind.isolated !== true || blind.reachedEnding !== true ||
+  if (art.verdict !== 'pass' || blind.isolated !== true || (manifest.play?.mode === 'open' ? blind.completedLoop !== true : blind.reachedEnding !== true) ||
     blind.pack?.game !== entry.id || blind.pack.version !== entry.version ||
     !Array.isArray(blind.issues) || blind.issues.some((issue) => ['P0', 'P1'].includes(issue.severity))) {
-    problems.push('reviewed requires a passing art review and blind pack play with an ending and no P0/P1');
+    problems.push('reviewed requires a passing art review and blind pack play with an ending or completed open loop and no P0/P1');
+  }
+  if (nativePlayer(manifest) &&
+    (maintainer.buildDigest !== buildDigest || spec.session?.buildDigest !== buildDigest ||
+      art.session?.buildDigest !== buildDigest || sessions.some(name =>
+        String(name).trim().toLowerCase() === String(maintainer.maintainer).trim().toLowerCase()))) {
+    problems.push('reviewed player release requires independent, build-bound review records');
   }
   if (maintainer.verdict !== 'pass' || typeof maintainer.maintainer !== 'string' || !maintainer.maintainer.trim() ||
     !Number.isFinite(Date.parse(maintainer.at)) || maintainer.game !== entry.id || maintainer.version !== entry.version) {
@@ -654,10 +770,11 @@ export function portfolioPeers(pkg, standaloneRoot) {
   }
 }
 
-export function checkEntry(entry, root, { standaloneRoot = root, registry, peers,
+export function checkEntry(entry, root, { standaloneRoot = root, registry, peers, includeQualifications = false,
   evidenceRoot = path.join(root, '.ga-tmp', 'release-evidence') } = {}) {
   const checked = checkEntryShape(entry);
   if (!checked.ok) return checked;
+  let admitted;
   const problems = [];
   try {
     const dir = packagePath(entry, entry.source.kind === 'standalone' ? standaloneRoot : root);
@@ -679,9 +796,9 @@ export function checkEntry(entry, root, { standaloneRoot = root, registry, peers
     }
     const languages = localeConfig(dir, manifest);
     problems.push(...manifestOptionsProblems(manifest), ...declaredLocaleProblems(manifest.i18n),
-      ...portfolioLocaleProblems(languages));
-    for (const claim of ['knowledge', 'agents']) {
-      if (manifest.claims?.[claim] === false) problems.push(`catalogue requires claims.${claim} to be true`);
+      ...(entry.verification.level === 'basic' ? [] : portfolioLocaleProblems(languages)));
+    if (entry.capabilities.length && !nativePlayer(manifest) && manifest.claims?.agents === false) {
+      problems.push('published training capabilities require the declared environment and agent checks');
     }
     if (!peers) {
       const current = registry ?? readRegistry(root);
@@ -689,7 +806,7 @@ export function checkEntry(entry, root, { standaloneRoot = root, registry, peers
       if (invalid.length) problems.push(...invalid);
       peers = invalid.length ? [] : cataloguePeers(current.games, root, standaloneRoot);
     }
-    problems.push(...catalogueProblems(dir, manifest, peers.filter((peer) =>
+    if (entry.verification.level !== 'basic') problems.push(...catalogueProblems(dir, manifest, peers.filter((peer) =>
       peer.dir !== dir && peer.name !== entry.id)));
     for (const key of ['id', 'title', 'version', 'entry', 'cover']) {
       if (entry[key] !== manifest[key]) problems.push(`${key} differs from ga.json`);
@@ -707,8 +824,10 @@ export function checkEntry(entry, root, { standaloneRoot = root, registry, peers
     requiredFile(files, entry.cover);
     if (!statSync(requiredFile(files, entry.license.file)).size) problems.push('code licence file is empty');
     problems.push(...checkAssetLicenses(dir, manifest, inventory));
-    const ids = manifest.env?.capabilities?.map((item) => item.id);
-    if (!ids?.length || new Set(ids).size !== ids.length ||
+    const ids = manifest.env?.capabilities?.map((item) => item.id) ?? [];
+    if (entry.verification.level === 'basic') {
+      if (entry.capabilities.length || entry.verification.targets?.length) problems.push('basic listings cannot advertise unverified capabilities or verification targets');
+    } else if ((manifest.env !== undefined && !ids.length) || new Set(ids).size !== ids.length ||
       JSON.stringify([...ids].sort()) !== JSON.stringify([...entry.capabilities].sort())) {
       problems.push('capabilities must match ga.json env.capabilities');
     }
@@ -723,10 +842,10 @@ export function checkEntry(entry, root, { standaloneRoot = root, registry, peers
     if (report.evidenceDigest !== packageDigest(evidenceDir, { files: evidence })) {
       problems.push('verification: detached evidence changed since verification');
     }
-    problems.push(...verificationProblems(entry, report, buildDigest, verificationPlan(manifest, { portfolio: true }), manifest, dir));
-    problems.push(...acceptanceProblems(evidence, buildDigest));
+    problems.push(...verificationProblems(entry, report, buildDigest, verificationPlan(manifest, { portfolio: true, level: entry.verification.level }), manifest, dir, evidenceDir));
+    if (entry.verification.level !== 'basic') problems.push(...acceptanceProblems(evidence, buildDigest));
     const pack = manifest.style?.pack;
-    if (pack || files.has('game/style-pack/entry.css')) {
+    if (entry.verification.level !== 'basic' && (pack || files.has('game/style-pack/entry.css'))) {
       const diagnostics = (report.suites?.art ?? report.hybridSuites?.art)?.details;
       const styleRoot = fileURLToPath(new URL('../../../', import.meta.url));
       const packDigest = pack && stylePackDigest(styleRoot, pack);
@@ -746,10 +865,18 @@ export function checkEntry(entry, root, { standaloneRoot = root, registry, peers
       }
     }
     if (entry.verification.level === 'reviewed') problems.push(...reviewProblems(entry, files, evidence, buildDigest));
+    if (includeQualifications && !problems.length) {
+      const measured = entry.verification.level === 'basic' ? basicQualifications(manifest, report) : qualifications(manifest, report);
+      // Publish only targets the registry requested and revalidated. Unrequested
+      // diagnostics, even passing ones, never authorize reuse.
+      admitted = { game: entry.id, buildDigest, digest: entry.digest, safety: 'PASS', playability: 'PASS',
+        review: entry.verification.level === 'reviewed' ? 'PASS' : 'PENDING',
+        capabilities: Object.fromEntries(requiredCapabilities(entry).map(key => [key, measured.capabilities[key]])) };
+    }
   } catch (error) {
     problems.push(error.message);
   }
-  return result(problems);
+  return result(problems, admitted ? { qualifications: admitted } : {});
 }
 
 export function checkPreviewEntry(entry, root) {
@@ -805,13 +932,13 @@ export function registryAdmission(root, { standaloneRoot = root, name = 'registr
   try { peers = preview ? [] : cataloguePeers(entries, root, standaloneRoot); }
   catch (error) { return result([error.message], { accepted, entries, count: entries.length }); }
   for (const entry of entries) {
-    const checked = preview ? checkPreviewEntry(entry, root) : checkEntry(entry, root, { standaloneRoot, peers, evidenceRoot });
+    const checked = preview ? checkPreviewEntry(entry, root) : checkEntry(entry, root, { standaloneRoot, peers, evidenceRoot, includeQualifications: true });
     if (preview && entries.filter((row) => row?.id === entry?.id).length > 1) {
       checked.problems.push('duplicate game id');
     }
     if (checked.problems.length) problems.push(...checked.problems.map((problem) => `${entry?.id ?? name}: ${problem}`));
     else accepted.push({ entry, directory: checked.directory ?? packagePath(entry, entry.source.kind === 'standalone' ? standaloneRoot : root),
-      manifest: checked.manifest });
+      manifest: checked.manifest, ...(checked.qualifications && { qualifications: checked.qualifications }) });
   }
   return result(problems, { accepted, entries, count: entries.length });
 }

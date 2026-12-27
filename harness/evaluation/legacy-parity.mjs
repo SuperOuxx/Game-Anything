@@ -1,3 +1,4 @@
+import { installRenovationTasks } from '../agent-api/js/renovation.mjs';
 import { isDeepStrictEqual } from 'node:util';
 import { randomMove } from '../agent-api/baselines/policy.mjs';
 import { seededRandom } from '../agent-api/js/env-runtime.mjs';
@@ -5,6 +6,7 @@ import { saveReplay } from '../cli/lib/replay.mjs';
 
 // Use the live browser API, including its real reset. Never install a second simulator in the page.
 export async function replayLegacyTask(page, env, descriptor, maxSteps, replay, expectedSuccess) {
+  if (env.renovation) await page.evaluate(installRenovationTasks);
   let view = env.reset(descriptor);
   const task = env.snapshot().task;
   const random = seededRandom(descriptor.seed);

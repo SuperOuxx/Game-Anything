@@ -29,7 +29,7 @@ const statePath = (path) => Array.isArray(path) && path.length > 0
 
 function declarationProblems(decl) {
   const p = [];
-  if (!decl) return ['ga.json has no "env" block (observation and action spaces, capabilities, tasks): see modes/guided/skills/ga-environment'];
+  if (!decl) return ['ga.json has no "env" block (observation and action spaces, capabilities, tasks): see integrations/skills/ga-environment'];
   if (![1, 2].includes(decl.version)) p.push('env.version must be 1 or 2');
   if (!decl.observationSpace) p.push('env.observationSpace is missing');
   if (!decl.actionSpace || typeof decl.actionSpace !== 'object') p.push('env.actionSpace is missing');
@@ -227,6 +227,17 @@ function pairedDecline(easierOnly, harderOnly) {
   return 2 * tail;
 }
 
+// Every tier reuses the same held-out seed permutation and policy RNG seeds.
+// Compare total wins within each seed, so each contributes at most one sign.
+export function baselineCompetence(informed, random) {
+  const margins = informed[0].map((_, i) => informed.reduce((sum, wins, tier) =>
+    sum + Number(wins[i]) - Number(random[tier][i]), 0));
+  const informedOnly = margins.filter((margin) => margin > 0).length;
+  const randomOnly = margins.filter((margin) => margin < 0).length;
+  const pValue = informedOnly > randomOnly ? pairedDecline(informedOnly, randomOnly) : 1;
+  return { informedOnly, randomOnly, pValue };
+}
+
 function assessWindow(curves, outcomes, problems) {
   const witnesses = [];
   for (const [name, curve] of Object.entries(curves)) {
@@ -313,12 +324,9 @@ async function checkWindow(env, difficulties, maxSteps, scenario, problems, { pk
     // beat legal-random play on the same seeds across the ladder (paired sign test, p < 0.05). Only on the
     // main (first) scenario: later scenarios may be ablations, such as shuffled rules, where it should not.
     if (useDeclared && main) {
-      const mine = outcomes.informed.flat(), theirs = outcomes.random.flat();
-      const informedOnly = mine.filter((win, i) => win && !theirs[i]).length;
-      const randomOnly = theirs.filter((win, i) => win && !mine[i]).length;
-      const pValue = informedOnly > randomOnly ? pairedDecline(informedOnly, randomOnly) : 1;
-      competence = { informedOnly, randomOnly, pValue };
-      if (pValue >= 0.05) problems.push(`baseline: the declared informed policy does not beat random play on the same seeds (${informedOnly} seeds only it wins, ${randomOnly} only random wins, p=${pValue.toFixed(3)}); fix the policy or the rules before trusting checks that use it`);
+      competence = baselineCompetence(outcomes.informed, outcomes.random);
+      const { informedOnly, randomOnly, pValue } = competence;
+      if (pValue >= 0.05) problems.push(`baseline: the declared informed policy does not beat random play on the same seeds (${informedOnly} seeds favor it, ${randomOnly} favor random, p=${pValue.toFixed(3)}); fix the policy or the rules before trusting checks that use it`);
     }
   }
   try {
@@ -877,6 +885,15 @@ export async function envSuite(ctx) {
           }
         }
       } finally { await context.close(); }
+      // A view listener can crash after a successful state transition.
+      // Check after closing so the last step's queued errors are included.
+      if (agentReady) {
+        const uncaught = [...new Set(errors.filter(message => message.startsWith('pageerror:')))];
+        if (uncaught.length) {
+          details.browserErrors = uncaught;
+          problems.push(`browser environment replay raised ${uncaught[0]}`);
+        }
+      }
     }
 
     const failureSummary = [...problems.slice(0, 2), ...qualityProblems.flatMap((group) => group.slice(0, 1))].join(' · ');

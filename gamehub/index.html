@@ -16,6 +16,7 @@
       <h1 class="brand"><a id="brand-link" href="./"><span class="seal" aria-hidden="true">G</span><span id="brand-name">GameHub</span></a></h1>
       <nav class="site-nav" aria-label="GameHub">
         <a href="#games" data-copy="navGames">Games</a>
+        <a href="#components" id="parts-nav" hidden></a>
         <a href="#ai" id="ai-nav" data-copy="navAi" hidden>For AI players</a>
         <a href="#submit" data-copy="navSubmit">Submit a game</a>
       </nav>
@@ -40,6 +41,8 @@
           <span id="game-count" class="game-count" role="status"></span>
         </div>
         <div class="shelf-tools" id="shelf-tools" hidden>
+          <label class="visually-hidden" for="game-search" data-copy="searchLabel">Search games by title or topic</label>
+          <input id="game-search" class="game-search" type="search" placeholder="Search by title or topic" autocomplete="off">
           <div class="chips" id="genre-filter" role="group" hidden></div>
           <div class="sorter" id="sorter" role="group"></div>
         </div>
@@ -47,6 +50,8 @@
       <p id="status" class="status" data-copy="loading">Loading games…</p>
       <div id="catalog" class="catalog" hidden></div>
     </section>
+
+    <section class="shell parts" id="components" hidden></section>
 
     <section class="ai-players" id="ai" aria-labelledby="ai-heading" hidden>
       <div class="shell ai-layout">

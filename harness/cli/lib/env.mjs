@@ -1,7 +1,7 @@
+import { installRenovationTasks, renovationRulesHash } from '../../agent-api/js/renovation.mjs';
 import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { realpath } from 'node:fs/promises';
-import path from 'node:path';
 import { createInterface } from 'node:readline';
 import vm from 'node:vm';
 import { MessageChannel, receiveMessageOnPort, Worker, workerData } from 'node:worker_threads';
@@ -249,7 +249,7 @@ async function openEnvWorker(sources, manifest, identity, pixelSource) {
 
 export async function loadEnv(dir) {
   const root = await realpath(dir);
-  const { openPackageFile } = await import('../../core/runtime.mjs');
+  const { openPackageFile } = await import('../../core/package-file.mjs');
   async function read(parts, optional = false) {
     let opened;
     try { opened = await openPackageFile(root, parts); }
@@ -276,13 +276,15 @@ export async function loadEnv(dir) {
     read(['ga.json']), read(['game', 'ga-kernel.js']), read(['game', 'rules.js']),
   ]);
   const manifest = JSON.parse(manifestText);
+  const renovation = manifest.id === 'wreck-it' && createHash('sha256').update(sources[1]).digest('hex') === renovationRulesHash;
+  if (renovation) sources[1] += '\n;(' + installRenovationTasks.toString() + ')();';
   const pixelSource = manifest.env?.pixels?.version === 1 ? await read(['game', 'ga-pixels.js'], true) : undefined;
   const digest = createHash('sha256')
     .update(JSON.stringify([sources, manifest.env ?? null, ...(pixelSource === undefined ? [] : [pixelSource])])).digest('hex');
   const identity = Object.freeze({ id: manifest.id, version: manifest.version, digest });
   const openPeer = () => openEnvWorker(sources, manifest, identity, pixelSource);
   const env = await openPeer();
-  return { ...env, openPeer };
+  return { ...env, openPeer, renovation };
 }
 
 const MAX_REQUEST = 4 * 1024 * 1024;
@@ -358,7 +360,7 @@ function protocol(env) {
           if (op.startsWith('pixels.')) {
             check(env.enqueue, 'Pixel-v1 requires a native environment');
             result = env.enqueue(op, args)();
-          } else result = env[op](...args);
+          } else result = await env[op](...args);
           break;
         }
         case 'legal': result = env.legal(p.seat); break;

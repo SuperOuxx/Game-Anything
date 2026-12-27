@@ -5,7 +5,7 @@ import path from 'node:path';
 import { describeProvider, loadProviders, resolveParams } from '../cli/lib/providers/index.mjs';
 import { FILE_LIMIT, MEDIA } from '../cli/lib/providers/media.mjs';
 
-// Source policy. Three art lines reach the same bar (modes/guided/skills/ga-art-direction/references/art-lines.md):
+// Source policy. Three art lines reach the same bar (integrations/skills/ga-art-direction/references/art-lines.md):
 // - code line: drawn by the game's own code (canvas / SVG / WebGL / procedural). Every host.
 // - open line: open-licence asset sets and open-source implementations (pack / reuse).
 // - gen line: output from an enabled image or video tool, with every asset guided by one hero
@@ -71,7 +71,7 @@ export function loadManifest(pkg) {
 // A standalone package can be the workspace root. A catalogued game uses the nearest
 // enclosing workspace's consolidated notices.
 function rootNoticeSections(pkg) {
-  for (let dir = path.resolve(pkg.path()); ; dir = path.dirname(dir)) {
+  for (let dir = path.resolve(pkg.root ?? pkg.path()); ; dir = path.dirname(dir)) {
     const file = path.join(dir, 'THIRD_PARTY_NOTICES.md');
     if (lstatSync(file, { throwIfNoEntry: false })?.isFile()) {
       return readFileSync(file, 'utf8').split(/^## /m).slice(1);

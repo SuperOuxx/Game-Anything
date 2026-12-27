@@ -1,6 +1,6 @@
 <div align="center">
 
-English · [简体中文](README_zh.md)
+English · [简体中文](README_zh.md) · [Türkçe](README_tr.md) · [Português (Brasil)](README_pt-BR.md) · [한국어](README_ko.md)
 
 <img src="assets/readme/avatar.webp" width="96" height="96" alt="Game-Anything logo">
 
@@ -14,13 +14,19 @@ English · [简体中文](README_zh.md)
 
 <p><a href="https://agx.cool/"><img src="assets/readme/agx-mark.svg" height="28" align="absmiddle" alt="AGX logo"></a> <a href="https://agx.cool/"><b>AGX: Agent-native Gaming Platform for Learning</b></a></p>
 
+<p align="center">
+  <a href="https://trendshift.io/repositories/399204"><img src="https://trendshift.io/api/badge/trendshift/repositories/399204/daily" height="55" alt="Trendshift daily ranking"/></a>
+</p>
+
 <!-- BEGIN SITE BADGES -->
 
 [![Node.js 20.10 or later](https://img.shields.io/badge/Node.js-20.10%2B-339933?style=flat&logo=nodedotjs&logoColor=white)][node-requirement] [![Python 3.10 or later](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat&logo=python&logoColor=white)][python-requirement] [![CI workflow](https://img.shields.io/github/actions/workflow/status/HKUDS/Game-Anything/test.yml?style=flat&logo=githubactions&logoColor=white&label=CI)][ci-workflow] [![MIT License](https://img.shields.io/badge/License-MIT-yellow?style=flat)][project-license] [![npm version](https://img.shields.io/npm/v/game-anything?style=flat&logo=npm&logoColor=white)](https://www.npmjs.com/package/game-anything)
 
 <!-- END SITE BADGES -->
 
-[![Play on GameHub](https://img.shields.io/badge/Play-on%20GameHub-D97706?style=flat&logo=googlechrome&logoColor=white)][gamehub] [![Make your own](https://img.shields.io/badge/Make-your%20own-57534E?style=flat&logo=gnubash&logoColor=white)](#make-your-own-game) [![WeChat Group](https://img.shields.io/badge/WeChat-Join%20Group-07C160?style=flat&logo=wechat&logoColor=white)](#wechat-group)
+[![Play on GameHub](https://img.shields.io/badge/Play-on%20GameHub-D97706?style=flat&logo=googlechrome&logoColor=white)][gamehub] [![Asset Library](https://img.shields.io/badge/Asset%20Library-0F766E?style=flat&logo=files&logoColor=white)](https://agx.cool/#/gamehub/assets) [![Make your own](https://img.shields.io/badge/Make-your%20own-57534E?style=flat&logo=gnubash&logoColor=white)](#make-your-own-game) [![WeChat Group](https://img.shields.io/badge/WeChat-Join%20Group-07C160?style=flat&logo=wechat&logoColor=white)](#wechat-group)
+
+[![Follow on X – Track the latest progress](https://img.shields.io/badge/Follow%20on%20X-Track%20the%20latest%20progress-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/Warren_Wu1)
 
 [Learn by Playing](#learn-by-playing) · [Build Your Own Game](#make-your-own-game) · [Explore GameHub](#gamehub-build-a-game-submit-a-pr-share-it-with-everyone) · [Quick Start](#quick-start) · [AI Practice](#ai-practice)
 
@@ -59,7 +65,7 @@ Identify <strong>hearsay, leading questions, and relevance</strong> through cour
 
 ## What You Can Learn with Game-Anything
 
-Explore these subjects in [21 browser games](#games-already-on-gamehub).
+Explore these subjects in [22 browser games][gamehub].
 <table>
 <tr>
 <td>🤖 <strong>Mathematics, AI and Computer Science</strong></td>
@@ -81,24 +87,88 @@ In [Twelve Months at the Bank][play-monetary], you set interest rates. What if y
 
 ## 📰 News
 
-- **2026-12-14** 🎮 **[Five new games on GameHub](#games-already-on-gamehub)** bring the collection to **21**. Fly through twelve paintings to music by Grieg and Satie in [A Flight Through Van Gogh][play-brushwalk], or make up a tune in [Pip Sings][play-reef] and catch the note the octopus changes.
+- **2026-12-27** 🧩 **Use [one `ga` CLI](integrations/skills/ga-project/SKILL.md) to develop and test Godot 4, Unity 6 and Unreal Engine 5 projects.** Preview or undo edits and [replay inputs to reproduce bugs and pinpoint stalls](harness/cli/lib/production/README.md). The experimental 32-district Godot benchmark still exceeds its frame and streaming budgets under load.
+
+  📦 Choose from [five standalone SDKs](harness/cli/lib/project/production/README.md#single-package-and-tests). Tune combos with Gameplay, generate islands with World and retarget animations in Blender with Art. Narrative finds dead ends in branching stories. Economy shows when players first run short of funds and how much they need. Teams can [pack the CLI for offline use](harness/cli/lib/project/production/README.md#offline-cli-for-a-team) on matching systems. The SDK checks files and digests before writing a bundle.
+
+  ⛴️ **Rescue the crew or chase the boat?** In the [Godot campaign](harness/cli/lib/project/README.md#build-a-bilingual-campaign), switch between English and Chinese, then resume either route without paying the ferry fare twice. Thanks to [@TAN-Yiyang](https://github.com/TAN-Yiyang) for [#104](https://github.com/HKUDS/Game-Anything/pull/104), included in [#109](https://github.com/HKUDS/Game-Anything/pull/109).
+
+  🧰 Filter editable components by engine and check commercial use rights in [GameHub](gamehub/README.md#editable-components), then [pin a version and import community code](gamehub/README.md#install-a-web-component-from-agx) from [AGX](https://agx.cool/#/gamehub/assets?type=source&cat=component) with credits and licenses intact. Run `ga component audit` to see which local files changed.
+
+  🎭 **Folio adds 15 interactive scenes and 15 illustrations.** Open the curtains in [Peacock Theatre](harness/reuse/community/folio-palazzo) and move the pointer to guide the dancer across the stage. Thanks to [@TAN-Yiyang](https://github.com/TAN-Yiyang) for sharing all 30 works under the MIT license in [#110](https://github.com/HKUDS/Game-Anything/pull/110).
+
+  🛠️ **Agent API fixes.** In Python, you can reuse an action object after `VecEnv.step_selected()` returns without changing the queued action ([#107](https://github.com/HKUDS/Game-Anything/pull/107)). The JavaScript client now reports the 4 MiB request limit over both stdio and HTTP and continues with the next request ([#108](https://github.com/HKUDS/Game-Anything/pull/108)). Thanks to [@asahikiko](https://github.com/asahikiko) for both fixes.
+
+  🔒 [Report a vulnerability privately](https://github.com/HKUDS/Game-Anything/security/advisories/new) on GitHub.
+
+- **2026-12-26** 🕹️ **Play with friends on different networks.** Start a real-time co-op or turn-based game with `ga online init` and share a temporary invitation link via [Cloudflare or Pinggy](#play-with-a-friend-on-another-computer). Friends join in a browser and have 30 seconds to reconnect. Use [`ga online add`](integrations/skills/ga-online/SKILL.md) to preview multiplayer changes while keeping the original rules and single-player mode. With [`ga environment`](integrations/skills/ga-environment/SKILL.md), package a headless Godot scene or standalone rules as a versioned task and replay the same inputs in JavaScript and Python to check success, failure and the step limit. ([#105](https://github.com/HKUDS/Game-Anything/pull/105))
+
+- **2026-12-25** 🎮 **Reproduce bugs in fewer frames and catch brief stalls.** In our Godot test, [the replay tool](harness/cli/lib/production/README.md#automated-play-and-reproduction) shortened a 64-frame button hold to 15 frames while still reproducing the bug. [Per-zone timing budgets](harness/cli/lib/production/README.md#performance-comparison-and-optimization) caught a faster build that exceeded the 12 ms limit on one move in all five runs. The [economy audit](harness/cli/lib/project/README.md#audit-a-game-economy) also flags the first purchase a player can’t afford and lets you preview and undo CSV edits ([#100](https://github.com/HKUDS/Game-Anything/pull/100)).
+
+<details>
+<summary>View earlier updates</summary>
+
+- **2026-12-24** 🛠️ **Edit existing [Godot 4, Unity 6 and Unreal Engine 5 projects](integrations/skills/ga-project/SKILL.md).** Preview, apply or roll back changes. For browser games, invite an [independent AI player](integrations/HOSTS.md) and replay the same inputs after an edit. We also added [30 editable components](https://agx.cool/#/gamehub/assets).
+
+- **2026-12-23** 🚂 **20 playable Canvas scenes to remix.** In [鲸落驿](harness/reuse/community/folio-whalefall), collect three sparks, light the signal and board the night train. Thanks to [@TAN-Yiyang](https://github.com/TAN-Yiyang) for contributing all 20 scenes in [#93](https://github.com/HKUDS/Game-Anything/pull/93). Search for `鲸落驿` with `find_parts` to try the demo and edit the code.
+
+**Can you beat level two by repeating level one?** The [level design guide](integrations/skills/ga-level-design/SKILL.md) shows how to test where players need a new strategy. In the [Three Glass Jars experiment](eval/independent-player/README.md), a pour preview let a fresh AI player predict when the water would stop. Changing the second target made the repeated opening strategy fail.
+
+**Testing and release.** [Production tools](harness/cli/lib/production/README.md) automate playtests, reproduce bugs, tune balance, compare performance and check builds. [GameHub](gamehub/README.md#community-scenes-in-agx-assets) now opens community demos offline and checks for a visible canvas and a text change after a click before including them.
+
+**30 editable game components** · [Sound, 3D and simulation](eval/code-to-anything/README.md) · [Three.js models](eval/three-atelier/README.md) · [Interactive art](eval/interactive-arts/README.md)
+
+- **2026-12-22** 🧠 **Teaching AI to design better games.** We've unified [38 specialist Skills](integrations/skills) in a shared library. [Playable examples](integrations/skills/ga-game-design/SKILL.md#pick-one-question-from-play) cover six design challenges across core mechanics, control feel, level progression, enemy behavior, economy balance and replayability. Your agent can [replay the same moves under different rules](integrations/skills/ga-game-design/references/tide-review.md), compare outcomes and refine the gameplay.
+
+**2026-12-22** **🧩 Design first, remix when needed.** Your agent now sees asset suggestions only when it searches for something specific, giving original ideas room to develop. Explore [six editable components with interactive previews](harness/reuse/examples/salvage/README.md) and [seven playable level design studies](harness/reuse/examples/valley/README.md) built from 20 reusable code assets. [Browse the GameHub asset library](https://agx.cool/#/gamehub/assets)
+
+- **2026-12-21** 🚀 **[Game-Anything v0.1.4](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.4) — From one sentence to a playable game.** We've rebuilt the game creation harness around specialist Skills and native MCP tools. Describe the game you imagine and let your coding agent take it from there.
+
+  **🎨 Code to Anything.** Why build everything from scratch? Your agent can discover, preview and remix editable code from [GameHub](https://agx.cool/#/gamehub/assets), from procedural 3D worlds and animated characters to lighting, visual effects and gameplay mechanics.
+
+  **🎮 Play, learn, improve.** Your agent can play its own game, inspect what happens on screen, invite an independent AI playtester and replay the same actions after a fix. Verified fixes and component reuse experience carry over to future projects.
+
+- **2026-12-20** ⚡ **Will the fuse blow or will the wire catch fire?** The [update under review](https://github.com/HKUDS/Game-Anything/pull/85) previews the current before you connect a shop in Light the Town. It also distinguishes a blown fuse from a wire fire ([@khalad007](https://github.com/khalad007), [#81](https://github.com/HKUDS/Game-Anything/pull/81)). Both Light the Town and Ten Winters keep keyboard focus on the next action and give phone controls more room.
+
+  The same update adds Thai to 16 games ([@ai9tui](https://github.com/ai9tui), [#62](https://github.com/HKUDS/Game-Anything/pull/62)) and Brazilian Portuguese to Light the Town ([@SrCortez](https://github.com/SrCortez), [#73](https://github.com/HKUDS/Game-Anything/pull/73)).
+
+  **For contributors.** When you push another commit to a pull request, [CI checks the full diff against the base branch](https://github.com/HKUDS/Game-Anything/pull/86). This fixes a checkout error that could stop tests before they started.
+
+- **2026-12-19** 🕹️ **Ask your assistant to build a game and try it in a browser.** Direct requests now start in Native. Choose Guided to review the design in stages. From source, [`ga kit`](harness/reuse/COMPONENTS.md) adds offline 3D scenes, drag controls or inventory. With [`play-host`](harness/README.md#local-playtesting) configured, your assistant can hold several keys, drag an object and show you screenshots along the way in desktop or phone emulation.
+
+- **2026-12-18** 🎬 **[Five new scene packs on GameHub](https://agx.cool/#/gamehub/assets).** Preview [Autumn at the Vermilion Gate](https://agx.cool/#/gamehub/assets/6fa62b6449cc1666), then download the rain sounds, three 3D models or the source code to change the camera angles.
+
+  **Try your game as soon as the first round works.** In Native and Guided modes, your agent now shares a local play link while it builds the rest of the game. Full verification still runs before formal delivery. The README is also available in [Korean](README_ko.md) ([@leedoe](https://github.com/leedoe), [#75](https://github.com/HKUDS/Game-Anything/pull/75)).
+
+- **2026-12-17** 🌍 **Read Game-Anything in four languages.** [Türkçe](README_tr.md) ([@shiwng](https://github.com/shiwng), [#44](https://github.com/HKUDS/Game-Anything/pull/44)) and [Português (Brasil)](README_pt-BR.md) ([@SrCortez](https://github.com/SrCortez), [#34](https://github.com/HKUDS/Game-Anything/pull/34)) join English and Simplified Chinese. The [GameHub][gamehub] catalog now separates a game’s first listing from its latest update and includes play time and player modes when available ([@xiao-zi-chen](https://github.com/xiao-zi-chen), [#31](https://github.com/HKUDS/Game-Anything/pull/31)).
+
+  **What blew the fuse?** In [Light the Town][play-circuits], the current labels show which loads were connected when the fuse blew. In [Ten Winters][play-ecology], a hay drop that tramples the meadow no longer triggers an overgrazing warning ([@Flolu82](https://github.com/Flolu82), [#67](https://github.com/HKUDS/Game-Anything/pull/67), [#68](https://github.com/HKUDS/Game-Anything/pull/68)). We also rewrote 142 Simplified Chinese lines across the 16 launch games (Haozhe Wu, [#70](https://github.com/HKUDS/Game-Anything/pull/70)).
+
+  **For developers.** PettingZoo parallel games now ask only active players for a move on the first turn. The policy comparison counts each held-out seed once across difficulty levels ([@Chen17-sq](https://github.com/Chen17-sq), [#71](https://github.com/HKUDS/Game-Anything/pull/71), [#72](https://github.com/HKUDS/Game-Anything/pull/72)). On Windows, `ga shots` now saves frame paths with forward slashes ([@Flolu82](https://github.com/Flolu82), [#69](https://github.com/HKUDS/Game-Anything/pull/69)).
+
+- **2026-12-16** 🏗️ **Two new games on [GameHub][gamehub].** In [WRECK IT!][play-wreck-it], take out two columns and three walls without tipping the café, then try seven more contracts, Survival or Sandbox ([@TAN-Yiyang](https://github.com/TAN-Yiyang), [#65](https://github.com/HKUDS/Game-Anything/pull/65)). In [Clinic Scheduler](https://os-clinic.gameanything.cc/game/index.html?lang=en), call the next patient while lab results are pending and decide when an emergency should interrupt a visit, just as an operating system schedules processes ([@Wait-Again](https://github.com/Wait-Again), [#55](https://github.com/HKUDS/Game-Anything/pull/55)). Run cards and difficulty curves now credit wins to the right policy even when seats change order ([@Chen17-sq](https://github.com/Chen17-sq), [#66](https://github.com/HKUDS/Game-Anything/pull/66)). New review tests catch stale playthrough reports and unanswered feedback ([@shiwng](https://github.com/shiwng), [#47](https://github.com/HKUDS/Game-Anything/pull/47)).
+
+- **2026-12-15** 🔎 **Bilingual search for [GameHub][gamehub]** is one of 12 PRs from nine contributors we merged into `main` today. Search by title or topic in English or Chinese without switching the lobby language. For example, “circuits” and “点亮小镇” both find [Light the Town][play-circuits] ([@TAN-Yiyang](https://github.com/TAN-Yiyang), [#57](https://github.com/HKUDS/Game-Anything/pull/57)). On phones, Hang, Chain and Bigger fuse each have a tap target of at least 44 × 44 pixels, with 8 pixels or more between them ([@SrCortez](https://github.com/SrCortez), [#52](https://github.com/HKUDS/Game-Anything/pull/52)).
+
+  **Building and testing games.** The 3D starter’s ramp has a flat, evenly lit slope ([@HEOJUNFO](https://github.com/HEOJUNFO), [#54](https://github.com/HKUDS/Game-Anything/pull/54)). Mistype a suite in `ga verify --only` and the CLI lists the valid names ([@XAE-A-Xii](https://github.com/XAE-A-Xii), [#58](https://github.com/HKUDS/Game-Anything/pull/58)). New tests cover test sharding, input validation and key art prompts ([@shiwng](https://github.com/shiwng), [#45](https://github.com/HKUDS/Game-Anything/pull/45), [#46](https://github.com/HKUDS/Game-Anything/pull/46), [#48](https://github.com/HKUDS/Game-Anything/pull/48)).
+
+  **Agent evaluation.** `ga arena` scores each player by seat ID even when results arrive in a different order ([@ZiyanZhuang](https://github.com/ZiyanZhuang), [#59](https://github.com/HKUDS/Game-Anything/pull/59)), and tied A/B scores give an exact zero difference ([@Egbertjing](https://github.com/Egbertjing), [#63](https://github.com/HKUDS/Game-Anything/pull/63)). PettingZoo samples legal moves on each turn ([@Bortlesboat](https://github.com/Bortlesboat), [#56](https://github.com/HKUDS/Game-Anything/pull/56)). VecEnv rejects duplicate workers before a batch starts, and a setup timeout no longer carries over the previous task’s model calls ([@Chen17-sq](https://github.com/Chen17-sq), [#60](https://github.com/HKUDS/Game-Anything/pull/60), [#61](https://github.com/HKUDS/Game-Anything/pull/61)).
+
+- **2026-12-14** 🎮 **[Five new games on GameHub][gamehub]** bring the collection to **21**. Fly through twelve paintings to music by Grieg and Satie in [A Flight Through Van Gogh][play-brushwalk], or make up a tune in [Pip Sings][play-reef] and catch the note the octopus changes.
 
   **[v0.1.3 is on npm](https://www.npmjs.com/package/game-anything) — One command, two ways to build a game.** Run `npx --yes game-anything@latest init` in a new folder, then open it in your coding assistant. The installer sets up Chromium, an isolated Python environment, audio checks and FFmpeg while preserving your workspace instructions. [Quick start](#quick-start) · [v0.1.3 release notes](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.3)
 
-  **Try both modes introduced in [v0.1.2](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.2).** Give your agent the same brief twice — “Get the ferry home before low tide.” In [Native](modes/native/workflow.md), the agent designs how players read the water, steer and hear a warning. In [Guided](modes/guided/SKILL.md), you choose the mechanics, review the art direction and play the first scene before the full build.
+  **Try both modes introduced in [v0.1.2](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.2).** Give your agent the same brief twice — “Get the ferry home before low tide.” In [Native](modes/native/workflow.md), the agent designs how players read the water, steer and hear a warning. In [Guided](modes/guided/creation.md), you choose the mechanics, review the art direction and play the first scene before the full build.
 
   **Compare the two builds.** Start separate projects with `--mode native` and `--mode guided`. Both use the same tools to record a losing run, check keyboard and touch controls, and review what newcomers see and hear. Each project remembers its mode when you come back. [Try the ferry example](#choose-a-creation-mode)
 
   **3D tools and community fixes.** The Three.js starter gains procedural props, lighting and physics helpers. Import models from Blender or export Godot and Unity projects to the web. This release brings together 30 merged PRs and work from 18 contributors, including fixes for Windows installation, GameHub keyboard focus and in-game language switching. [Changelog](CHANGELOG.md)
 
-- **2026-12-13** 🎨 **84 offline assets for your first playable scene** — Browse 13 categories with [`ga art studio`](modes/guided/skills/game-anything/references/generated-art.md#offline-studio), from animated characters and 3D props to sound cues. Use `ga art plan` to list what the first move needs, then run `ga art assemble` to connect the assets to your game and review a screenshot of the scene.
+- **2026-12-13** 🎨 **84 offline assets for your first playable scene** — Browse 13 categories with [`ga art studio`](integrations/skills/game-anything/references/generated-art.md#offline-studio), from animated characters and 3D props to sound cues. Use `ga art plan` to list what the first move needs, then run `ga art assemble` to connect the assets to your game and review a screenshot of the scene.
   You can also export animation sheets with fixed frame positions, turn video clips into sprite sheets with FFmpeg, or use optional providers for images (Nano Banana 3), video (HappyWan and Seedance) and visual feedback (MiniMax M4).
 
 - **2026-12-12** 🛠️ **Eleven community fixes from eight contributors** — Street Band's Play again starts with no leftover result, and Twelve Months at the Bank and Auntie Chen's Pills now switch every line to the new language, patient names included ([@XAE-A-Xii](https://github.com/XAE-A-Xii), [#38](https://github.com/HKUDS/Game-Anything/pull/38), [#39](https://github.com/HKUDS/Game-Anything/pull/39), [#40](https://github.com/HKUDS/Game-Anything/pull/40), [#41](https://github.com/HKUDS/Game-Anything/pull/41), which also makes `ga init` refuse game ids that are not lowercase slugs). Truss Me! keeps drawing when an agent crosses into the next site within one move batch ([@StAr1e](https://github.com/StAr1e), [#32](https://github.com/HKUDS/Game-Anything/pull/32); [@Komorebi-GZM](https://github.com/Komorebi-GZM), [#37](https://github.com/HKUDS/Game-Anything/pull/37)), and the runner's shadow in the 3D starter lies flat on the ramp ([@HEOJUNFO](https://github.com/HEOJUNFO), [#49](https://github.com/HKUDS/Game-Anything/pull/49)).
   For agents and checks: `VecEnv.step_selected` checks every index before stepping ([@TAN-Yiyang](https://github.com/TAN-Yiyang), [#50](https://github.com/HKUDS/Game-Anything/pull/50)), the Verifiers adapter reports the reward collected so far ([@hccccc01333](https://github.com/hccccc01333), [#36](https://github.com/HKUDS/Game-Anything/pull/36)), `ga arena` refuses fixed seeds that start the same game twice ([@ZiyanZhuang](https://github.com/ZiyanZhuang), [#43](https://github.com/HKUDS/Game-Anything/pull/43)), and `ga verify` no longer reports a template's readouts as covered or runs the game clock while replaying a recorded run ([@xblover](https://github.com/xblover), [#35](https://github.com/HKUDS/Game-Anything/pull/35)).
-
-<details>
-<summary>Earlier news</summary>
 
 - **2026-12-11** 🧱 **Pick the game, the look and the topic separately, and checks that play the game** — Each genre template is now a material: you choose how it plays, how it looks and what it teaches on their own, and every 2D template comes with three art styles that change how things are drawn, not just their colours. `ga verify` now listens to the sound along a real play-through, plays the game by keyboard and by touch, and checks that each level changes what the player decides. Games that keep a save offer Continue or Restart after a refresh, and `ga export` turns a game into one file a teacher can send to students, played through offline once before it is handed over.
   Agents train on the same games: held-out tasks now differ from the training ones, so a policy that only memorizes the opening no longer passes.
@@ -140,7 +210,7 @@ Game-Anything follows a simple learning loop:
 
 This creates a continuous loop: **Learn → Build → Play → Reflect → Improve**
 
-Every game is also an environment where AI agents train under the same rules. See [AI Practice](#ai-practice).
+Games can also offer AI agents a training environment under the same rules. See [AI Practice](#ai-practice).
 
 ## AGX: Online Agent-Native Gaming for Learning
 
@@ -185,23 +255,49 @@ Every game is also an environment where AI agents train under the same rules. Se
 
 [GameHub guide](gamehub/README.md) · [Submission guide](CONTRIBUTING.md#submission-steps)
 
-### Games Already on GameHub
-
-Pick a cover to play one of the five new games in your browser. Turn on sound for **Pip Sings**.
-
-| [<img src="games/brushwalk/store/keyart-3x4.webp" width="156" alt="A Flight Through Van Gogh">][play-brushwalk] | [<img src="games/reef/store/keyart-3x4.jpg" width="156" alt="Pip Sings">][play-reef] | [<img src="games/sky/store/keyart-3x4.jpg" width="156" alt="Air Mail">][play-sky] | [<img src="games/garden/store/keyart-3x4.jpg" width="156" alt="Three Glass Jars">][play-garden] | [<img src="games/relay/store/keyart-3x4.jpg" width="156" alt="Relay 09">][play-relay] |
-| :---: | :---: | :---: | :---: | :---: |
-| [A Flight Through Van Gogh][play-brushwalk]<br>5 min | [Pip Sings][play-reef]<br>3 min | [Air Mail][play-sky]<br>3 min | [Three Glass Jars][play-garden]<br>5 min | [Relay 09][play-relay]<br>5 min |
-
 The original 16 games are also available for [agent training](#agent-training).
 
 [![The 16 launch games](assets/readme/cover-wall.webp)][gamehub]
 
+### [GameHub Asset Library](https://agx.cool/#/gamehub/assets)
+
+Click a scene to watch the film, listen to its soundtrack or download the source code.
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/6fa62b6449cc1666"><img src="assets/readme/scenes/raincourt.webp" alt="Autumn at the Vermilion Gate" width="100%"><br><b>Autumn at the Vermilion Gate</b></a>
+</td>
+<td width="50%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/632063c170008f07"><img src="assets/readme/scenes/sunset.webp" alt="Late Summer Tram" width="100%"><br><b>Late Summer Tram</b></a>
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="33%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/d639bdf81032bd15"><img src="assets/readme/scenes/lujiazui.webp" alt="Lujiazui · Huangpu River at Night" width="100%"><br><b>Lujiazui · Huangpu River at Night</b></a>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/d270804fd1e3f460"><img src="assets/readme/scenes/cascade.webp" alt="Forest Cascade" width="100%"><br><b>Forest Cascade</b></a>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://agx.cool/#/gamehub/assets/9ecd81f37565b79d"><img src="assets/readme/scenes/watertown.webp" alt="Lanterns on the Canal" width="100%"><br><b>Lanterns on the Canal</b></a>
+</td>
+</tr>
+</table>
+
 ### Mods for Games You Already Own
 
-Mods add one real rule to a game you already play, in your own save or world. Each GameHub download is marked untested until someone plays it through in the game. [Build and install one](modes/guided/skills/ga-mod/SKILL.md)
+Mods add one real rule to a game you already play, in your own save or world. Each GameHub download is marked untested until someone plays it through in the game. [Build and install one](integrations/skills/ga-mod/SKILL.md)
 
 ## Make Your Own Game
+
+Describe your game in a trusted workspace. Your host edits the game. Use [design references](integrations/skills/ga-game-design/SKILL.md) and [MCP tools](integrations/HOSTS.md) to explore components, play and retest as needed. The following modes are optional for existing projects and explicit workflows.
+
+<details>
+<summary>Optional Native and Guided workflows for existing projects</summary>
 
 ### Choose a creation mode
 
@@ -210,7 +306,7 @@ Suppose you want a game about tides. Should the player steer a ship through a na
 | Mode | What happens after you describe the game |
 | --- | --- |
 | [Native](modes/native/workflow.md) | The agent starts with your brief and an empty project. It chooses the rules, engine, controls, visuals and sound. |
-| [Guided](modes/guided/SKILL.md) | Review the design, style and first playable scene with the agent. It can draw on [templates](modes/guided/templates/) and [style packs](modes/guided/style-packs/). |
+| [Guided](modes/guided/creation.md) | Review the design, style and first playable scene with the agent. It can draw on [templates](modes/guided/templates/) and [style packs](modes/guided/style-packs/). |
 
 After [installation](#quick-start), run these commands in your workspace. To try Guided instead, replace `native` with `guided`.
 
@@ -221,7 +317,7 @@ npx --no-install ga next harbor
 
 `start` records the brief. Give the next step to your coding agent to build the game. To compare both modes on the same brief, repeat the first command with a new directory and `--mode guided --again`.
 
-Both modes share [capture, review and verification](harness/README.md). Projects remember their mode across revisions. Older workflows default to Guided. With `--mode auto`, [routing](modes/routing.json) checks `--model`, then `GA_MODEL`, then `CODEX_MODEL`. The two Astra aliases select Native. Other models default to Guided.
+New flows in both modes can deliver after `ga verify <dir> --profile portfolio --level basic` passes package safety, licensing and real playability. Personal owner play is optional; independent review and additional capabilities remain separately reported. Both modes share [capture, review and verification](harness/README.md). Projects remember their mode across revisions. Older workflows default to Guided. With `--mode auto`, [routing](modes/routing.json) checks `--model`, then `GA_MODEL`, then `CODEX_MODEL`. The two Astra aliases select Native. Other models default to Guided.
 
 ### A Guided walkthrough
 
@@ -256,9 +352,9 @@ A request like this became **Big-O Warehouse**. To play it, install the dependen
 | 8 | **Pack.** Run `ga pack my-game` to make store media. |
 | 9 | **Publish.** Run `ga publish my-game` to register a verified game for the catalogue. [Submission requirements](CONTRIBUTING.md#submission-steps) |
 
-#### The Six Checks
+#### Verification and the six advanced checks
 
-`ga verify` runs one flow. It takes locales, platforms and orientation from the game's declaration. Rule fidelity and agent support are on by default. Set `claims.knowledge` or `claims.agents` to `false` in `ga.json` to opt out of the corresponding checks.
+`ga verify` separates package safety, playability, human review and optional capabilities. For a browser game, [describe the player actions](harness/README.md#player-verification) in `ga.json`. No agent API or training environment is required. The advanced Harness groups its diagnostics into six checks.
 
 | Check | What it looks at |
 | --- | --- |
@@ -269,7 +365,9 @@ A request like this became **Big-O Warehouse**. To play it, install the dependen
 | The domain's rules decide outcomes | Rule sources and whether removing a deciding rule changes an outcome (`groundTruth`). |
 | Replays reliably and agents can train | Seeded repeat runs, the environment API and improvement over a frozen baseline on held-out tasks (`mastery`). |
 
-Run `ga verify my-game --details` for the individual results, including the separate requirements check. The optional `ga verify my-game --profile portfolio` adds the production record (`production`), catalogue comparisons and art evidence. The catalogue requires both claims and both English and Simplified Chinese. [Verification contract](harness/README.md#default-verification)
+Run `ga verify my-game --details` for individual results. Use `--profile portfolio --level auto` for catalogue machine checks. Public listings require English, Simplified Chinese and current acceptance evidence. Agent and teaching qualifications require their own evidence. [Verification contract](harness/README.md#player-verification)
+
+</details>
 
 </details>
 
@@ -283,9 +381,9 @@ With Node.js 20.10+ and npm, open a terminal in a new folder and run
 npx --yes game-anything@latest init
 ```
 
-Open that folder in your coding assistant and ask it to make a game in Native or Guided mode. Run `npx --no-install ga doctor --require-browser` there to inspect the installation. Use `ga init <dir>` to create a game from a starter.
+Open the trusted workspace in your coding assistant and describe a game. See [host configuration](integrations/HOSTS.md). Run `npx --no-install ga doctor --require-browser` there to inspect the installation. Use `ga init <dir>` to create a game from a starter.
 
-Setup downloads the CLI dependencies, headless Chromium, Python 3.12 if needed, audio tools, Gymnasium and FFmpeg. It uses an existing `uv` or downloads a checksum-verified copy on supported systems. Keep `.ga-tmp/` and `node_modules/` local. Existing workspace instructions are preserved. If interrupted, rerun the same command. To create a separate workspace, use `npx --yes game-anything@latest setup my-game-studio`.
+A fresh installation prepares browser dependencies, Chromium, specialist skills and host configuration. For Python audio analysis, Gymnasium and FFmpeg, run `npx --no-install game-anything setup .` in the workspace. Full setup uses an existing `uv` or downloads a checksum-verified copy on supported systems and prepares Python 3.12 as needed. Reinstalling updates an existing full environment. Keep `.ga-tmp/` and `node_modules/` local.
 
 ### Install from Source
 
@@ -327,11 +425,16 @@ cd "$workspace"
 
 On Windows, run it from Git Bash or WSL. Every tool can build games; with automated review, `ga session --run` starts the independent reviewer there, and a model host can serve as the first-look and visual judge.
 
-Open the workspace in your tool and say “Use `ga-start` to make a game about …”. The installer puts `ga` and the skills in the workspace. The rest of this README uses `ga` as shorthand for `npx --no-install ga` there. [Host setup](integrations/HOSTS.md)
+Open the workspace in your tool and say “Make a game about …”. The installer puts `ga` and the skills in the workspace. The rest of this README uses `ga` as shorthand for `npx --no-install ga` there. [Host setup](integrations/HOSTS.md)
 
 The installer also downloads Chromium so the agent can screenshot and check what it builds. If that download fails, run `npx --no-install playwright install chromium` in the workspace.
 
 ### Play Your First Build
+
+Describe a game in your coding assistant and open its local preview. Try “Make a game about market day.” Watch what changes after your first action and tell the assistant what you noticed.
+
+<details>
+<summary>Optional template demonstration using the CLI</summary>
 
 1. In the installed workspace, make a bakery shift from the room-management template.
 
@@ -349,13 +452,31 @@ The installer also downloads Chromium so the agent can screenshot and check what
 
 3. Open the address it prints. Follow the tickets through the workstations and finish the shift. Add `?lang=en` or `?lang=zh-CN` to switch languages.
 
+</details>
+
+### Play with a friend on another computer
+
+Only the host needs the installed tools. For two computers on one trusted network run these commands.
+
+```sh
+npx --no-install ga online init harbor live
+npx --no-install ga online check harbor
+npx --no-install ga online host harbor --lan
+```
+
+Open the printed URL, create a private room and copy its invitation. Your friend opens the link in a browser and joins. Keep the terminal open. For local testing omit `--lan`. For different networks install cloudflared and replace `--lan` with `--tunnel` to temporarily expose the game site through Cloudflare.
+
+With OpenSSH installed, `--pinggy` provides a temporary public Pinggy tunnel. Both tunnel modes check the public endpoint before printing a link.
+
+Use `turn` for a turn-based starter. Edit `harbor/online/game.mjs` and `ui.mjs` for your own rules and presentation. See the [authoring guide](integrations/skills/ga-online/SKILL.md) for existing games and proxy hosting.
+
 ## What's Inside
 
 [Native](modes/native/) and [Guided](modes/guided/) share the [runtime](harness/core/), [production tools](harness/tools/), [media feedback](harness/feedback/) and [evaluation](harness/evaluation/).
 
 | Layer | What it does |
 | --- | --- |
-| [Skills](modes/guided/skills/) | The studio handbook. Start with `game-anything` or [ga-start](modes/guided/skills/ga-start/). The skills cover design, narrative, art, animation, audio, interface, accessibility, localisation, build, domain rules, agent environments, playtesting and release. |
+| [Specialist skills](integrations/skills/) | Choose design, art, motion, sound, economics, level design or debugging knowledge directly. [Gameplay review](integrations/skills/ga-game-design/SKILL.md) includes a playable comparison. |
 | [`ga` CLI](harness/cli/) | Create, check and package games, run agent environments and register releases. |
 | [Kits](modes/guided/) | Choose a look and a template, then declare the game’s contract.<br>[Styles](modes/guided/style-packs/) · [Genre templates](modes/guided/templates/) · [Engine templates](modes/guided/starters/) · [Schemas](harness/core/schemas/) |
 | [Agent API](harness/agent-api/) | Use the [JavaScript client](harness/agent-api/js/) or [`Python` client](harness/agent-api/python/). The [baselines](harness/agent-api/baselines/) include random, greedy, Q-learning and PPO policies. |
@@ -363,7 +484,7 @@ The installer also downloads Chromium so the agent can screenshot and check what
 
 | Task | Start here |
 | --- | --- |
-| Make a game from your own rules or source | Install the `ga-start` skill and describe the game. [Quick start](#quick-start) |
+| Make a game from your own rules or source | Install the workspace and describe the game. [Quick start](#quick-start) |
 | Try a template or choose a look | `ga init` or `ga styles --serve` |
 | Preview and check a build | `ga serve` and `ga verify` |
 | Run the game as an agent environment | `ga env` and `ga arena`. [Agent training](#agent-training) |
@@ -380,11 +501,11 @@ The installer also downloads Chromium so the agent can screenshot and check what
 | `ga styles --serve` | A local preview of style packs you can play. |
 | `ga serve <dir>` | An address to open in a browser. |
 | `ga checkpoint <dir> style\|greybox` | A review page for the style or the first two minutes. |
-| `ga verify <dir>` | Six checks and a report at `qa/verification.json`. |
+| `ga verify <dir>` | Qualification results and a report at `qa/verification.json`. |
 | `ga pack <dir>` | Store covers and, with `--gif`, a gameplay clip. |
 | `ga publish <dir>` | A registry entry when the game's release checks pass. |
 | `ga hub --root .` | A local GameHub catalogue. |
-| `ga mod init\|remix\|release` | Build an always-on enhancement for your save or add one alongside an existing mod, then publish it for GameHub downloads. [Supported games and install guide](modes/guided/skills/ga-mod/SKILL.md) |
+| `ga mod init\|remix\|release` | Build an always-on enhancement for your save or add one alongside an existing mod, then publish it for GameHub downloads. [Supported games and install guide](integrations/skills/ga-mod/SKILL.md) |
 
 <details>
 <summary>Agent, review and maintenance commands</summary>
@@ -418,6 +539,7 @@ The game declares observations, actions, difficulty and seed splits in `ga.json`
 
 | Command | What you get |
 | --- | --- |
+| `ga environment init <dir>` | [Author, check and pack a replayable task](integrations/skills/ga-environment/SKILL.md) for JS and Python. |
 | `ga env <dir>` | A session over JSON Lines, or loopback HTTP with `--http <port>`. |
 | `ga arena <dir>` | Results from policy runs on fixed and held-out tasks. |
 | `ga window <dir>` | The difficulty tiers where a policy wins 20–80% of its runs. |
@@ -474,7 +596,7 @@ with GymEnv(command=["npx", "--no-install", "ga", "env", "first-game"]) as env:
 
 ## What You Can Learn
 
-How far should you aim into a crosswind? How can you split water evenly without measuring marks? Here’s what you can try in each of the [21 games][gamehub].
+How far should you aim into a crosswind? How can you split water evenly without measuring marks? Here’s what you can try in each of the [22 games][gamehub].
 
 <table>
 <tr><th>Field</th><th>Game</th><th>What you learn</th></tr>
@@ -502,7 +624,7 @@ How far should you aim into a crosswind? How can you split water evenly without 
 </table>
 
 <details>
-<summary>See all 21 games</summary>
+<summary>See all 22 games</summary>
 
 | Cover | Game and domain |
 | --- | --- |
@@ -527,6 +649,7 @@ How far should you aim into a crosswind? How can you split water evenly without 
 | [<img src="assets/readme/covers/traffic.en.webp" width="78" alt="Green Wave store cover">][play-traffic] | **Green Wave** · [Play][play-traffic]<br>*Traffic signal timing* · Time the green lights so morning queues clear. |
 | [<img src="assets/readme/covers/triage.en.webp" width="78" alt="Who&#x27;s Next store cover">][play-triage] | **Who's Next** · [Play][play-triage]<br>*Emergency triage* · Read the signs and decide which patient should be seen first. |
 | [<img src="assets/readme/covers/weather.en.webp" width="78" alt="Tomorrow&#x27;s Sky store cover">][play-weather] | **Tomorrow's Sky** · [Play][play-weather]<br>*Weather forecasting* · Read clouds, wind and pressure, then raise tomorrow’s forecast flag. |
+| [<img src="games/wreck-it/store/cover-3x4.en.webp" width="78" alt="WRECK IT!">][play-wreck-it] | **WRECK IT!** · [Play][play-wreck-it]<br>Remove parts of a café without tipping it over. · [TAN-Yiyang](https://github.com/TAN-Yiyang) |
 
 </details>
 
@@ -610,13 +733,13 @@ AGX · Cloudflare · OpenAI · GPT Image · ImageGen · VideoGen · ElevenLabs �
 
 ## WeChat Group
 
-Join **AGX 平台交流群 6** to discuss game creation, share your experience and suggest improvements. Scan the QR code with WeChat, or click the image to view it at full size.
+Join **AGX 平台交流群 7** to discuss game creation, share your experience and suggest improvements. Scan the QR code with WeChat, or click the image to view it at full size.
 
 <p align="center">
-<a href="https://github.com/HKUDS/Game-Anything/blob/main/assets/readme/wechat-group.png"><img src="assets/readme/wechat-group.png" width="360" alt="WeChat QR code for AGX community group 6"></a>
+<a href="https://github.com/HKUDS/Game-Anything/blob/main/assets/readme/wechat-group.png"><img src="assets/readme/wechat-group.png" width="360" alt="WeChat QR code for AGX community group 7"></a>
 </p>
 
-QR code valid **before December 17, 2026**.
+QR code valid **before December 23, 2026**.
 
 ## Contributing
 
@@ -658,6 +781,7 @@ The project uses the [`MIT` License](LICENSE). Bundled components carry their ow
 [play-traffic]: https://traffic.gameanything.cc/game/index.html?lang=en
 [play-triage]: https://triage.gameanything.cc/game/index.html?lang=en
 [play-weather]: https://weather.gameanything.cc/game/index.html?lang=en
+[play-wreck-it]: https://wreck-it.gameanything.cc/game/launch.html?lang=en
 
 <!-- END SITE LINKS -->
 
