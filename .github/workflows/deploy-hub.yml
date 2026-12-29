@@ -14,6 +14,7 @@ on:
       - 'mod-releases/**'
       - 'harness/cli/lib/**'
       - 'harness/core/**'
+      - 'harness/capabilities/**'
       - 'harness/tools/**'
       - 'harness/evaluation/**'
       - 'harness/feedback/**'
@@ -77,6 +78,11 @@ jobs:
         env:
           BEFORE_SHA: ${{ github.event.before }}
         run: |
+          # Removal checks need the exact previous registry, even after a branch rewrite.
+          if [[ "$BEFORE_SHA" =~ ^[0-9a-f]{40}$ && ! "$BEFORE_SHA" =~ ^0+$ ]] &&
+             ! git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "$BEFORE_SHA"
+          fi
           node --input-type=module <<'JS'
           import { appendFileSync } from 'node:fs';
           import { execFileSync } from 'node:child_process';
@@ -106,7 +112,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/ga-build/harness/cli"
           cp -R harness/cli/ga.mjs harness/cli/lib "$RUNNER_TEMP/ga-build/harness/cli/"
-          cp -R harness/py harness/core harness/tools harness/evaluation harness/feedback harness/reuse harness/agent-api "$RUNNER_TEMP/ga-build/harness/"
+          cp -R harness/py harness/core harness/capabilities harness/tools harness/evaluation harness/feedback harness/reuse harness/agent-api "$RUNNER_TEMP/ga-build/harness/"
           cp -R modes integrations "$RUNNER_TEMP/ga-build/"
           cp -R gamehub "$RUNNER_TEMP/ga-build/"
           cp -R package.json npm-shrinkwrap.json .github "$RUNNER_TEMP/ga-build/"

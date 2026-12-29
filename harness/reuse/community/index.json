@@ -3217,6 +3217,1599 @@
       "sourcePage": "harness/reuse/community/folio-atlas-bear",
       "provenance": "community/folio-atlas-bear/provenance.json",
       "demo": "community/folio-atlas-bear/demo.html"
+    },
+    {
+      "id": "folio-lotus-lab",
+      "kind": "scene",
+      "entry": "community/folio-lotus-lab/index.mjs",
+      "description": "萤石温室 · 游境 · 巨型花卉 植物园 夜景 botanical greenhouse",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 催开夜花 / 收起花瓣",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/water.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-lotus-lab",
+      "sourceName": "萤石温室",
+      "sourcePage": "harness/reuse/community/folio-lotus-lab",
+      "provenance": "community/folio-lotus-lab/provenance.json",
+      "demo": "community/folio-lotus-lab/demo.html"
+    },
+    {
+      "id": "folio-cypress",
+      "kind": "scene",
+      "entry": "community/folio-cypress/index.mjs",
+      "description": "柏林尽头 · 游境 · 森林 溪流 露营 萤火虫 forest clearing",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 唤起流萤 / 熄灭光群",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/water.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-cypress",
+      "sourceName": "柏林尽头",
+      "sourcePage": "harness/reuse/community/folio-cypress",
+      "provenance": "community/folio-cypress/provenance.json",
+      "demo": "community/folio-cypress/demo.html"
+    },
+    {
+      "id": "folio-paper-sea",
+      "kind": "scene",
+      "entry": "community/folio-paper-sea/index.mjs",
+      "description": "鲸骨沙洲 · 游境 · 化石 荒岛 沙滩 骨架 fossil reef",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 潮汐上涨 / 退潮",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/water.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-paper-sea",
+      "sourceName": "鲸骨沙洲",
+      "sourcePage": "harness/reuse/community/folio-paper-sea",
+      "provenance": "community/folio-paper-sea/provenance.json",
+      "demo": "community/folio-paper-sea/demo.html"
+    },
+    {
+      "id": "folio-platform-nine",
+      "kind": "scene",
+      "entry": "community/folio-platform-nine/index.mjs",
+      "description": "一个人的候车厅 · 游境 · 火车 车站 夜晚 长椅 时钟 waiting room railway",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 到站 / 发车",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-platform-nine",
+      "sourceName": "一个人的候车厅",
+      "sourcePage": "harness/reuse/community/folio-platform-nine",
+      "provenance": "community/folio-platform-nine/provenance.json",
+      "demo": "community/folio-platform-nine/demo.html"
+    },
+    {
+      "id": "folio-skyfarm",
+      "kind": "scene",
+      "entry": "community/folio-skyfarm/index.mjs",
+      "description": "牧云山谷 · 游境 · 山谷 气球 花田 morning hot air balloon",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 升空 / 下降",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-skyfarm",
+      "sourceName": "牧云山谷",
+      "sourcePage": "harness/reuse/community/folio-skyfarm",
+      "provenance": "community/folio-skyfarm/provenance.json",
+      "demo": "community/folio-skyfarm/demo.html"
+    },
+    {
+      "id": "folio-dragon-kiln",
+      "kind": "scene",
+      "entry": "community/folio-dragon-kiln/index.mjs",
+      "description": "龙窑开炉 · 游境 · 制瓷 工坊 陶器 kiln pottery workshop",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 揭开窑门 / 合上",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-dragon-kiln",
+      "sourceName": "龙窑开炉",
+      "sourcePage": "harness/reuse/community/folio-dragon-kiln",
+      "provenance": "community/folio-dragon-kiln/provenance.json",
+      "demo": "community/folio-dragon-kiln/demo.html"
+    },
+    {
+      "id": "folio-sushi",
+      "kind": "scene",
+      "entry": "community/folio-sushi/index.mjs",
+      "description": "月台回转寿司 · 游境 · 日本 寿司 店铺 conveyor sushi",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 启动传送带 / 停止",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-sushi",
+      "sourceName": "月台回转寿司",
+      "sourcePage": "harness/reuse/community/folio-sushi",
+      "provenance": "community/folio-sushi/provenance.json",
+      "demo": "community/folio-sushi/demo.html"
+    },
+    {
+      "id": "folio-hive",
+      "kind": "scene",
+      "entry": "community/folio-hive/index.mjs",
+      "description": "琥珀蜂巢 · 游境 · 琥珀 蜂巢 蜜蜂 蜂蜜 honey comb",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 滴落花蜜 / 停止",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-hive",
+      "sourceName": "琥珀蜂巢",
+      "sourcePage": "harness/reuse/community/folio-hive",
+      "provenance": "community/folio-hive/provenance.json",
+      "demo": "community/folio-hive/demo.html"
+    },
+    {
+      "id": "folio-roulette",
+      "kind": "scene",
+      "entry": "community/folio-roulette/index.mjs",
+      "description": "深红桌布 · 游境 · 复古 机械轮盘 大厅 roulette",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 掷球 / 归位",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-roulette",
+      "sourceName": "深红桌布",
+      "sourcePage": "harness/reuse/community/folio-roulette",
+      "provenance": "community/folio-roulette/provenance.json",
+      "demo": "community/folio-roulette/demo.html"
+    },
+    {
+      "id": "folio-redline",
+      "kind": "scene",
+      "entry": "community/folio-redline/index.mjs",
+      "description": "赤道观景舱 · 游境 · 太空站 地球 宇宙飞船 spacecraft cockpit",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 解锁舷窗 / 闭合遮光板",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-redline",
+      "sourceName": "赤道观景舱",
+      "sourcePage": "harness/reuse/community/folio-redline",
+      "provenance": "community/folio-redline/provenance.json",
+      "demo": "community/folio-redline/demo.html"
+    },
+    {
+      "id": "folio-shutter",
+      "kind": "scene",
+      "entry": "community/folio-shutter/index.mjs",
+      "description": "古镇照相馆 · 游境 · 老照片 暗房 老式相机 photography studio",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 拉开暗帘 / 合上",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-shutter",
+      "sourceName": "古镇照相馆",
+      "sourcePage": "harness/reuse/community/folio-shutter",
+      "provenance": "community/folio-shutter/provenance.json",
+      "demo": "community/folio-shutter/demo.html"
+    },
+    {
+      "id": "folio-starlit-diner",
+      "kind": "scene",
+      "entry": "community/folio-starlit-diner/index.mjs",
+      "description": "星港餐吧 · 游境 · 复古 未来 太空 餐吧 neon space diner",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 送上特餐 / 用餐结束",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-starlit-diner",
+      "sourceName": "星港餐吧",
+      "sourcePage": "harness/reuse/community/folio-starlit-diner",
+      "provenance": "community/folio-starlit-diner/provenance.json",
+      "demo": "community/folio-starlit-diner/demo.html"
+    },
+    {
+      "id": "folio-barber",
+      "kind": "illustration",
+      "entry": "community/folio-barber/index.mjs",
+      "description": "午夜理发师 · 插画 · 爵士 复古 海报 人物 barber portrait",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 转动灯柱 / 打烊",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-barber",
+      "sourceName": "午夜理发师",
+      "sourcePage": "harness/reuse/community/folio-barber",
+      "provenance": "community/folio-barber/provenance.json",
+      "demo": "community/folio-barber/demo.html"
+    },
+    {
+      "id": "folio-deep-diver",
+      "kind": "illustration",
+      "entry": "community/folio-deep-diver/index.mjs",
+      "description": "珊瑚潜水员 · 插画 · 复古铜盔 章鱼 舷窗 水下 diver octopus",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 接通探照灯 / 关闭",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-deep-diver",
+      "sourceName": "珊瑚潜水员",
+      "sourcePage": "harness/reuse/community/folio-deep-diver",
+      "provenance": "community/folio-deep-diver/provenance.json",
+      "demo": "community/folio-deep-diver/demo.html"
+    },
+    {
+      "id": "folio-ronin",
+      "kind": "illustration",
+      "entry": "community/folio-ronin/index.mjs",
+      "description": "赤面将军 · 插画 · 战国 甲胄 武将 盔甲 warrior armor",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 落下鬼面 / 卸面",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-ronin",
+      "sourceName": "赤面将军",
+      "sourcePage": "harness/reuse/community/folio-ronin",
+      "provenance": "community/folio-ronin/provenance.json",
+      "demo": "community/folio-ronin/demo.html"
+    },
+    {
+      "id": "folio-railqueen",
+      "kind": "illustration",
+      "entry": "community/folio-railqueen/index.mjs",
+      "description": "铁道女王 · 插画 · 蒸汽朋克 机械 女王 侧脸 steampunk portrait",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 鸣笛 / 出站",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-railqueen",
+      "sourceName": "铁道女王",
+      "sourcePage": "harness/reuse/community/folio-railqueen",
+      "provenance": "community/folio-railqueen/provenance.json",
+      "demo": "community/folio-railqueen/demo.html"
+    },
+    {
+      "id": "folio-macaw",
+      "kind": "illustration",
+      "entry": "community/folio-macaw/index.mjs",
+      "description": "蓝金岛主 · 插画 · 鹦鹉 热带 雨林 纸拼贴 tropical parrot",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 展开冠羽 / 收起",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-macaw",
+      "sourceName": "蓝金岛主",
+      "sourcePage": "harness/reuse/community/folio-macaw",
+      "provenance": "community/folio-macaw/provenance.json",
+      "demo": "community/folio-macaw/demo.html"
+    },
+    {
+      "id": "folio-koi-kite",
+      "kind": "illustration",
+      "entry": "community/folio-koi-kite/index.mjs",
+      "description": "追风燕子 · 插画 · 燕子 风筝 春日 民俗 swallow kite",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 拉紧风筝线 / 松线",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-koi-kite",
+      "sourceName": "追风燕子",
+      "sourcePage": "harness/reuse/community/folio-koi-kite",
+      "provenance": "community/folio-koi-kite/provenance.json",
+      "demo": "community/folio-koi-kite/demo.html"
+    },
+    {
+      "id": "folio-baroque",
+      "kind": "illustration",
+      "entry": "community/folio-baroque/index.mjs",
+      "description": "骷髅与鲁特琴 · 插画 · 静物 油画 寓意 vanitas lute skull",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 摇曳烛影 / 收光",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-baroque",
+      "sourceName": "骷髅与鲁特琴",
+      "sourcePage": "harness/reuse/community/folio-baroque",
+      "provenance": "community/folio-baroque/provenance.json",
+      "demo": "community/folio-baroque/demo.html"
+    },
+    {
+      "id": "folio-tengu",
+      "kind": "illustration",
+      "entry": "community/folio-tengu/index.mjs",
+      "description": "海风鸦使 · 插画 · 乌鸦 信使 和风 crow raven",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 抖开羽扇 / 收拢",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-tengu",
+      "sourceName": "海风鸦使",
+      "sourcePage": "harness/reuse/community/folio-tengu",
+      "provenance": "community/folio-tengu/provenance.json",
+      "demo": "community/folio-tengu/demo.html"
+    },
+    {
+      "id": "folio-pelican",
+      "kind": "illustration",
+      "entry": "community/folio-pelican/index.mjs",
+      "description": "邮差鹈鹕 · 插画 · 海鸟 航空邮政 邮票 pelican post",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 交付信件 / 收回",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-pelican",
+      "sourceName": "邮差鹈鹕",
+      "sourcePage": "harness/reuse/community/folio-pelican",
+      "provenance": "community/folio-pelican/provenance.json",
+      "demo": "community/folio-pelican/demo.html"
+    },
+    {
+      "id": "folio-thunder-cat",
+      "kind": "illustration",
+      "entry": "community/folio-thunder-cat/index.mjs",
+      "description": "雷纹虎 · 插画 · 老虎 雷电 纹章 tiger heraldry",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 咆哮 / 合口",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-thunder-cat",
+      "sourceName": "雷纹虎",
+      "sourcePage": "harness/reuse/community/folio-thunder-cat",
+      "provenance": "community/folio-thunder-cat/provenance.json",
+      "demo": "community/folio-thunder-cat/demo.html"
+    },
+    {
+      "id": "folio-mandolin",
+      "kind": "illustration",
+      "entry": "community/folio-mandolin/index.mjs",
+      "description": "石榴乐师 · 插画 · 流浪乐师 侧颜 民谣 musician",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 拨弦 / 停奏",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-mandolin",
+      "sourceName": "石榴乐师",
+      "sourcePage": "harness/reuse/community/folio-mandolin",
+      "provenance": "community/folio-mandolin/provenance.json",
+      "demo": "community/folio-mandolin/demo.html"
+    },
+    {
+      "id": "folio-saint",
+      "kind": "illustration",
+      "entry": "community/folio-saint/index.mjs",
+      "description": "珐琅圣骑 · 插画 · 骑士 珐琅 护甲 paladin helm",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 出鞘 / 归鞘",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-saint",
+      "sourceName": "珐琅圣骑",
+      "sourcePage": "harness/reuse/community/folio-saint",
+      "provenance": "community/folio-saint/provenance.json",
+      "demo": "community/folio-saint/demo.html"
+    },
+    {
+      "id": "folio-pomegranate",
+      "kind": "illustration",
+      "entry": "community/folio-pomegranate/index.mjs",
+      "description": "籽里的宇宙 · 插画 · 石榴 植物 图鉴 pomegranate",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 分开果壳 / 拼合",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-pomegranate",
+      "sourceName": "籽里的宇宙",
+      "sourcePage": "harness/reuse/community/folio-pomegranate",
+      "provenance": "community/folio-pomegranate/provenance.json",
+      "demo": "community/folio-pomegranate/demo.html"
+    },
+    {
+      "id": "folio-sundial-dog",
+      "kind": "illustration",
+      "entry": "community/folio-sundial-dog/index.mjs",
+      "description": "逐日灵缇 · 插画 · 灵缇 跑步 速度 运动海报 greyhound sprint",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 冲刺 / 缓行",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-sundial-dog",
+      "sourceName": "逐日灵缇",
+      "sourcePage": "harness/reuse/community/folio-sundial-dog",
+      "provenance": "community/folio-sundial-dog/provenance.json",
+      "demo": "community/folio-sundial-dog/demo.html"
+    },
+    {
+      "id": "folio-sunmask",
+      "kind": "illustration",
+      "entry": "community/folio-sunmask/index.mjs",
+      "description": "太阳祭司 · 插画 · 祭司 面具 羽毛 feather priest",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 召唤羽冠 / 收冠",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-sunmask",
+      "sourceName": "太阳祭司",
+      "sourcePage": "harness/reuse/community/folio-sunmask",
+      "provenance": "community/folio-sunmask/provenance.json",
+      "demo": "community/folio-sunmask/demo.html"
+    },
+    {
+      "id": "folio-ringmaster",
+      "kind": "illustration",
+      "entry": "community/folio-ringmaster/index.mjs",
+      "description": "马戏团的狮王 · 插画 · 马戏团 狮子 杂技 circus lion",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 扔起彩球 / 抱球",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-ringmaster",
+      "sourceName": "马戏团的狮王",
+      "sourcePage": "harness/reuse/community/folio-ringmaster",
+      "provenance": "community/folio-ringmaster/provenance.json",
+      "demo": "community/folio-ringmaster/demo.html"
+    },
+    {
+      "id": "folio-croissant",
+      "kind": "illustration",
+      "entry": "community/folio-croissant/index.mjs",
+      "description": "黄油小偷 · 插画 · 老鼠 可颂 厨房 mouse croissant",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 偷走面包 / 归还",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-croissant",
+      "sourceName": "黄油小偷",
+      "sourcePage": "harness/reuse/community/folio-croissant",
+      "provenance": "community/folio-croissant/provenance.json",
+      "demo": "community/folio-croissant/demo.html"
+    },
+    {
+      "id": "folio-racing-silk",
+      "kind": "illustration",
+      "entry": "community/folio-racing-silk/index.mjs",
+      "description": "火线弯道 · 插画 · 赛车头盔 海报 racing helmet",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),state}",
+      "exampleCall": [
+        "create",
+        "const art=create(canvas); art.walk(.54,.4); art.draw(1/60);"
+      ],
+      "effect": "移动指针 · 放下护目镜 / 升起",
+      "dependencies": [
+        "Canvas 2D",
+        "community/folio-paint/tools.mjs",
+        "community/folio-paint/viewer.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-racing-silk",
+      "sourceName": "火线弯道",
+      "sourcePage": "harness/reuse/community/folio-racing-silk",
+      "provenance": "community/folio-racing-silk/provenance.json",
+      "demo": "community/folio-racing-silk/demo.html"
+    },
+    {
+      "id": "folio-boreal",
+      "kind": "effect",
+      "entry": "community/folio-boreal/index.mjs",
+      "description": "玻璃极夜 · 光影 · 冰湖 雪山 苍穹 aurora CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 极光风暴 / 平息",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-boreal",
+      "sourceName": "玻璃极夜",
+      "sourcePage": "harness/reuse/community/folio-boreal",
+      "provenance": "community/folio-boreal/provenance.json",
+      "demo": "community/folio-boreal/demo.html"
+    },
+    {
+      "id": "folio-ejecta",
+      "kind": "effect",
+      "entry": "community/folio-ejecta/index.mjs",
+      "description": "日珥爆发 · 光影 · 恒星 光球 日冕 plasma solar flare CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 触发耀斑 / 返回宁静",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-ejecta",
+      "sourceName": "日珥爆发",
+      "sourcePage": "harness/reuse/community/folio-ejecta",
+      "provenance": "community/folio-ejecta/provenance.json",
+      "demo": "community/folio-ejecta/demo.html"
+    },
+    {
+      "id": "folio-hypha",
+      "kind": "effect",
+      "entry": "community/folio-hypha/index.mjs",
+      "description": "夜光菌丝 · 光影 · 地下菌群 生物荧光 微距 bioluminescence CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 释放孢子 / 收回",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-hypha",
+      "sourceName": "夜光菌丝",
+      "sourcePage": "harness/reuse/community/folio-hypha",
+      "provenance": "community/folio-hypha/provenance.json",
+      "demo": "community/folio-hypha/demo.html"
+    },
+    {
+      "id": "folio-ion-run",
+      "kind": "effect",
+      "entry": "community/folio-ion-run/index.mjs",
+      "description": "光栅航道 · 光影 · 霓虹 隧道 飞行 hyperspace CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 折跃 / 巡航",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-ion-run",
+      "sourceName": "光栅航道",
+      "sourcePage": "harness/reuse/community/folio-ion-run",
+      "provenance": "community/folio-ion-run/provenance.json",
+      "demo": "community/folio-ion-run/demo.html"
+    },
+    {
+      "id": "folio-dust-sea",
+      "kind": "effect",
+      "entry": "community/folio-dust-sea/index.mjs",
+      "description": "赤沙双日 · 光影 · 沙丘 背光 双星 desert planet CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 沙暴逼近 / 风停",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-dust-sea",
+      "sourceName": "赤沙双日",
+      "sourcePage": "harness/reuse/community/folio-dust-sea",
+      "provenance": "community/folio-dust-sea/provenance.json",
+      "demo": "community/folio-dust-sea/demo.html"
+    },
+    {
+      "id": "folio-limbo",
+      "kind": "effect",
+      "entry": "community/folio-limbo/index.mjs",
+      "description": "无尽回廊 · 光影 · 分形 建筑 光廊 kaleidoscope corridor CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 旋转空间 / 归正",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-limbo",
+      "sourceName": "无尽回廊",
+      "sourcePage": "harness/reuse/community/folio-limbo",
+      "provenance": "community/folio-limbo/provenance.json",
+      "demo": "community/folio-limbo/demo.html"
+    },
+    {
+      "id": "folio-abyssal",
+      "kind": "effect",
+      "entry": "community/folio-abyssal/index.mjs",
+      "description": "潜航日志 · 光影 · 海洋 焦散 日光束 深蓝 underwater caustics CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 下潜 / 重浮",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-abyssal",
+      "sourceName": "潜航日志",
+      "sourcePage": "harness/reuse/community/folio-abyssal",
+      "provenance": "community/folio-abyssal/provenance.json",
+      "demo": "community/folio-abyssal/demo.html"
+    },
+    {
+      "id": "folio-callisto",
+      "kind": "effect",
+      "entry": "community/folio-callisto/index.mjs",
+      "description": "环影凌日 · 光影 · 土星 气态巨行星 行星环 eclipse gas giant CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 加速公转 / 常速",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-callisto",
+      "sourceName": "环影凌日",
+      "sourcePage": "harness/reuse/community/folio-callisto",
+      "provenance": "community/folio-callisto/provenance.json",
+      "demo": "community/folio-callisto/demo.html"
+    },
+    {
+      "id": "folio-opal",
+      "kind": "effect",
+      "entry": "community/folio-opal/index.mjs",
+      "description": "玻璃潮汐 · 光影 · 肥皂泡 薄膜干涉 折射 iridescent bubbles CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 分散光谱 / 合束",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-opal",
+      "sourceName": "玻璃潮汐",
+      "sourcePage": "harness/reuse/community/folio-opal",
+      "provenance": "community/folio-opal/provenance.json",
+      "demo": "community/folio-opal/demo.html"
+    },
+    {
+      "id": "folio-fireworks",
+      "kind": "effect",
+      "entry": "community/folio-fireworks/index.mjs",
+      "description": "百川焰夜 · 光影 · 节庆 港湾 烟花 烟火 fireworks CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 万花齐放 / 稀疏焰火",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-fireworks",
+      "sourceName": "百川焰夜",
+      "sourcePage": "harness/reuse/community/folio-fireworks",
+      "provenance": "community/folio-fireworks/provenance.json",
+      "demo": "community/folio-fireworks/demo.html"
+    },
+    {
+      "id": "folio-obsidian",
+      "kind": "effect",
+      "entry": "community/folio-obsidian/index.mjs",
+      "description": "熔岩脉搏 · 光影 · 地壳 玄武岩 裂纹 火花 volcanic magma CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 火山喷发 / 降温",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-obsidian",
+      "sourceName": "熔岩脉搏",
+      "sourcePage": "harness/reuse/community/folio-obsidian",
+      "provenance": "community/folio-obsidian/provenance.json",
+      "demo": "community/folio-obsidian/demo.html"
+    },
+    {
+      "id": "folio-downpour",
+      "kind": "effect",
+      "entry": "community/folio-downpour/index.mjs",
+      "description": "雨中的末班车 · 光影 · 水滴 车灯 夜景 wet glass bokeh CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 擦去水雾 / 玻璃起雾",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-downpour",
+      "sourceName": "雨中的末班车",
+      "sourcePage": "harness/reuse/community/folio-downpour",
+      "provenance": "community/folio-downpour/provenance.json",
+      "demo": "community/folio-downpour/demo.html"
+    },
+    {
+      "id": "folio-icebloom",
+      "kind": "effect",
+      "entry": "community/folio-icebloom/index.mjs",
+      "description": "六角冰晶 · 光影 · 冰花 霜 雪片 microscope snowflake CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 二次结晶 / 解冻",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-icebloom",
+      "sourceName": "六角冰晶",
+      "sourcePage": "harness/reuse/community/folio-icebloom",
+      "provenance": "community/folio-icebloom/provenance.json",
+      "demo": "community/folio-icebloom/demo.html"
+    },
+    {
+      "id": "folio-gyroid",
+      "kind": "effect",
+      "entry": "community/folio-gyroid/index.mjs",
+      "description": "珍珠骨塔 · 光影 · 极小曲面 反射 镂空 雕塑 gyroid CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 内部镀金 / 退镀",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-gyroid",
+      "sourceName": "珍珠骨塔",
+      "sourcePage": "harness/reuse/community/folio-gyroid",
+      "provenance": "community/folio-gyroid/provenance.json",
+      "demo": "community/folio-gyroid/demo.html"
+    },
+    {
+      "id": "folio-starforge",
+      "kind": "effect",
+      "entry": "community/folio-starforge/index.mjs",
+      "description": "星云锻炉 · 光影 · 星云 深空 星际 dust nebula CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 穿入星云 / 返回",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-starforge",
+      "sourceName": "星云锻炉",
+      "sourcePage": "harness/reuse/community/folio-starforge",
+      "provenance": "community/folio-starforge/provenance.json",
+      "demo": "community/folio-starforge/demo.html"
+    },
+    {
+      "id": "folio-liquid",
+      "kind": "effect",
+      "entry": "community/folio-liquid/index.mjs",
+      "description": "翻银之海 · 光影 · 波浪 水面 反射 ocean waves CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 风起 / 息风",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-liquid",
+      "sourceName": "翻银之海",
+      "sourcePage": "harness/reuse/community/folio-liquid",
+      "provenance": "community/folio-liquid/provenance.json",
+      "demo": "community/folio-liquid/demo.html"
+    },
+    {
+      "id": "folio-jelly",
+      "kind": "effect",
+      "entry": "community/folio-jelly/index.mjs",
+      "description": "水母回声 · 光影 · 触须 浮游生物 深海 medusa jellyfish CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 生物发光 / 入眠",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-jelly",
+      "sourceName": "水母回声",
+      "sourcePage": "harness/reuse/community/folio-jelly",
+      "provenance": "community/folio-jelly/provenance.json",
+      "demo": "community/folio-jelly/demo.html"
+    },
+    {
+      "id": "folio-moire",
+      "kind": "effect",
+      "entry": "community/folio-moire/index.mjs",
+      "description": "万花织机 · 光影 · 衍射 经纬 纺织 丝绸 moire textile CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 松开经线 / 绷紧",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-moire",
+      "sourceName": "万花织机",
+      "sourcePage": "harness/reuse/community/folio-moire",
+      "provenance": "community/folio-moire/provenance.json",
+      "demo": "community/folio-moire/demo.html"
+    },
+    {
+      "id": "folio-corona-lens",
+      "kind": "effect",
+      "entry": "community/folio-corona-lens/index.mjs",
+      "description": "水晶日晷 · 光影 · 光谱 棱镜 折射 prism glass CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 加厚棱镜 / 减薄",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-corona-lens",
+      "sourceName": "水晶日晷",
+      "sourcePage": "harness/reuse/community/folio-corona-lens",
+      "provenance": "community/folio-corona-lens/provenance.json",
+      "demo": "community/folio-corona-lens/demo.html"
+    },
+    {
+      "id": "folio-vortex",
+      "kind": "effect",
+      "entry": "community/folio-vortex/index.mjs",
+      "description": "龙卷风眼 · 光影 · 天气 云墙 灾变 storm tornado CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 风暴增幅 / 减弱",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-vortex",
+      "sourceName": "龙卷风眼",
+      "sourcePage": "harness/reuse/community/folio-vortex",
+      "provenance": "community/folio-vortex/provenance.json",
+      "demo": "community/folio-vortex/demo.html"
+    },
+    {
+      "id": "folio-ribbons",
+      "kind": "effect",
+      "entry": "community/folio-ribbons/index.mjs",
+      "description": "引力弦乐 · 光影 · 光丝 粒子 谐振 strings harmonics CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 展开谐波 / 收束",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-ribbons",
+      "sourceName": "引力弦乐",
+      "sourcePage": "harness/reuse/community/folio-ribbons",
+      "provenance": "community/folio-ribbons/provenance.json",
+      "demo": "community/folio-ribbons/demo.html"
+    },
+    {
+      "id": "folio-tidepool",
+      "kind": "effect",
+      "entry": "community/folio-tidepool/index.mjs",
+      "description": "浅滩里的金子 · 光影 · 水下 焦散 砂金 ripples sand caustic CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 漩涡 / 回流",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-tidepool",
+      "sourceName": "浅滩里的金子",
+      "sourcePage": "harness/reuse/community/folio-tidepool",
+      "provenance": "community/folio-tidepool/provenance.json",
+      "demo": "community/folio-tidepool/demo.html"
+    },
+    {
+      "id": "folio-lighthouse-beam",
+      "kind": "effect",
+      "entry": "community/folio-lighthouse-beam/index.mjs",
+      "description": "守夜人之光 · 光影 · 灯塔 海岸 风浪 lighthouse night CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 增强灯束 / 平息灯光",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-lighthouse-beam",
+      "sourceName": "守夜人之光",
+      "sourcePage": "harness/reuse/community/folio-lighthouse-beam",
+      "provenance": "community/folio-lighthouse-beam/provenance.json",
+      "demo": "community/folio-lighthouse-beam/demo.html"
+    },
+    {
+      "id": "folio-orchid-silk",
+      "kind": "effect",
+      "entry": "community/folio-orchid-silk/index.mjs",
+      "description": "兰花晶格 · 光影 · 数学 花形 晶格 fractal polar CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 绽放 / 收缩",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-orchid-silk",
+      "sourceName": "兰花晶格",
+      "sourcePage": "harness/reuse/community/folio-orchid-silk",
+      "provenance": "community/folio-orchid-silk/provenance.json",
+      "demo": "community/folio-orchid-silk/demo.html"
+    },
+    {
+      "id": "folio-blackopal",
+      "kind": "effect",
+      "entry": "community/folio-blackopal/index.mjs",
+      "description": "黑曜魔方 · 光影 · 分形 立方体 门格海绵 menger fractal CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 切开内核 / 闭合",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-blackopal",
+      "sourceName": "黑曜魔方",
+      "sourcePage": "harness/reuse/community/folio-blackopal",
+      "provenance": "community/folio-blackopal/provenance.json",
+      "demo": "community/folio-blackopal/demo.html"
+    },
+    {
+      "id": "folio-ringside",
+      "kind": "effect",
+      "entry": "community/folio-ringside/index.mjs",
+      "description": "晨昏边境 · 光影 · 高空 行星 晨昏线 辉光 orbit earth CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 推进天际 / 返回",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-ringside",
+      "sourceName": "晨昏边境",
+      "sourcePage": "harness/reuse/community/folio-ringside",
+      "provenance": "community/folio-ringside/provenance.json",
+      "demo": "community/folio-ringside/demo.html"
+    },
+    {
+      "id": "folio-neon-fog",
+      "kind": "effect",
+      "entry": "community/folio-neon-fog/index.mjs",
+      "description": "霓虹长街 · 光影 · 城市 透视 赛博朋克 neon alley CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 急速驶入 / 缓行",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-neon-fog",
+      "sourceName": "霓虹长街",
+      "sourcePage": "harness/reuse/community/folio-neon-fog",
+      "provenance": "community/folio-neon-fog/provenance.json",
+      "demo": "community/folio-neon-fog/demo.html"
+    },
+    {
+      "id": "folio-inkblot",
+      "kind": "effect",
+      "entry": "community/folio-inkblot/index.mjs",
+      "description": "青花流墨 · 光影 · 流体 水彩 流墨 ink diffusion CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 染朱 / 退朱",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-inkblot",
+      "sourceName": "青花流墨",
+      "sourcePage": "harness/reuse/community/folio-inkblot",
+      "provenance": "community/folio-inkblot/provenance.json",
+      "demo": "community/folio-inkblot/demo.html"
+    },
+    {
+      "id": "folio-cometfall",
+      "kind": "effect",
+      "entry": "community/folio-cometfall/index.mjs",
+      "description": "流火之丘 · 光影 · 夜空 射星 荒原 meteor shower CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 召来星雨 / 偃息",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-cometfall",
+      "sourceName": "流火之丘",
+      "sourcePage": "harness/reuse/community/folio-cometfall",
+      "provenance": "community/folio-cometfall/provenance.json",
+      "demo": "community/folio-cometfall/demo.html"
+    },
+    {
+      "id": "folio-nighttrain",
+      "kind": "effect",
+      "entry": "community/folio-nighttrain/index.mjs",
+      "description": "时间裂隙 · 光影 · 粒子加速器 电弧 能量 裂隙 electric arc CG",
+      "api": "create(canvas) → {draw(dt),walk(u,v),action(),dispose()}",
+      "exampleCall": [
+        "create",
+        "const effect=create(canvas); effect.walk(.54,.4); effect.draw(1/60); // Call effect.dispose() on exit."
+      ],
+      "effect": "移动指针 · 对撞 / 脱离",
+      "dependencies": [
+        "WebGL2",
+        "community/folio-cinema/lens.mjs"
+      ],
+      "previewSteps": [
+        "button",
+        900
+      ],
+      "license": "MIT",
+      "sourceId": "local-folio-nighttrain",
+      "sourceName": "时间裂隙",
+      "sourcePage": "harness/reuse/community/folio-nighttrain",
+      "provenance": "community/folio-nighttrain/provenance.json",
+      "demo": "community/folio-nighttrain/demo.html"
     }
   ]
 }
